@@ -9,6 +9,7 @@ package thredds.cataloggen.config;
 import thredds.catalog.MetadataConverterIF;
 import thredds.catalog.InvDataset;
 import thredds.catalog.ServiceType;
+import thredds.catalog.XMLEntityResolver;
 import org.jdom2.*;
 import org.jdom2.input.*;
 import org.jdom2.output.*;
@@ -63,8 +64,7 @@ public class CatGenConfigMetadataFactory implements MetadataConverterIF {
     // @todo This isn't used anywhere. Remove?
     Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder(true);
-      builder.setExpandEntities(false);
+      SAXBuilder builder = new XMLEntityResolver(true).getSAXBuilder();
       doc = builder.build(urlString);
     } catch (JDOMException e) {
       log.error("CatGenConfigMetadataFactory parsing error= \n" + e.getMessage());

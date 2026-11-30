@@ -1848,7 +1848,7 @@ public class ThreddsMetadata {
    *         java.net.MalformedURLException, java.io.IOException {
    *         Document doc;
    *         try {
-   *         SAXBuilder builder = new SAXBuilder(true);
+   *         SAXBuilder builder = new XMLEntityResolver(true).getSAXBuilder();
    *         doc = builder.build(urlString);
    *         }
    *         catch (JDOMException e) {
