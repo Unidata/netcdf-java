@@ -21,6 +21,7 @@ import java.util.List;
 import ucar.nc2.dataset.CoordSysBuilder;
 import ucar.nc2.dataset.CoordTransBuilder;
 import ucar.nc2.ft.FeatureDatasetFactoryManager;
+import ucar.nc2.internal.xml.SafeXml;
 
 /**
  * Read Runtime Configuration.
@@ -42,8 +43,7 @@ public class RuntimeConfigParser {
   public static void read(InputStream is, StringBuilder errlog) throws IOException {
 
     Document doc;
-    SAXBuilder saxBuilder = new SAXBuilder();
-    saxBuilder.setExpandEntities(false);
+    SAXBuilder saxBuilder = SafeXml.newSAXBuilder();
     try {
       doc = saxBuilder.build(is);
     } catch (JDOMException e) {

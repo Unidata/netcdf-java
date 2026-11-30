@@ -1,7 +1,8 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
+
 package ucar.nc2.iosp.bufr.tables;
 
 import com.google.re2j.Matcher;
@@ -10,6 +11,7 @@ import java.nio.charset.StandardCharsets;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import ucar.nc2.iosp.bufr.Descriptor;
 import ucar.nc2.iosp.bufr.MessageScanner;
 import ucar.nc2.iosp.bufr.TableLookup;
@@ -809,8 +811,7 @@ public class BufrTables {
   private static void readBmetTableB(InputStream ios, TableB b) throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(ios);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());

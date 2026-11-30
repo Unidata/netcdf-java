@@ -18,6 +18,7 @@ import javax.annotation.Nullable;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import ucar.nc2.wmo.Util;
 
 /**
@@ -169,8 +170,7 @@ public class WmoCodeFlagTables {
 
       org.jdom2.Document doc;
       try {
-        SAXBuilder builder = new SAXBuilder();
-        builder.setExpandEntities(false);
+        SAXBuilder builder = SafeXml.newSAXBuilder();
         doc = builder.build(ios);
       } catch (JDOMException e) {
         throw new IOException(e.getMessage());
