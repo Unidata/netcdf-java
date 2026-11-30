@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -28,6 +28,7 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.output.XMLOutputter;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 
 /**
  * Factory for FeatureDataset using cdmrFeature protocol.
@@ -117,11 +118,7 @@ public class CdmrFeatureDataset {
   private static org.jdom2.Document getCapabilities(String endpoint) throws IOException {
     org.jdom2.Document doc;
     try (InputStream in = CdmRemote.sendQuery(null, endpoint, "req=capabilities")) {
-      SAXBuilder builder = new SAXBuilder();
-      // this is the same as builder.setFeature("http://xml.org/sax/features/external-general-entities", false);
-      builder.setExpandEntities(false);
-      builder.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-      builder.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(in); // LOOK closes in when done ??
 
     } catch (Throwable t) {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -12,6 +12,7 @@ import java.util.List;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import ucar.nc2.wmo.Util;
 import ucar.unidata.util.StringUtil2;
 
@@ -177,8 +178,7 @@ public class WmoXmlReader {
   static void readWmoXmlTableB(InputStream ios, TableB b) throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(ios);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());
@@ -394,8 +394,7 @@ public class WmoXmlReader {
   static void readWmoXmlTableD(InputStream ios, TableD tableD) throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(ios);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());

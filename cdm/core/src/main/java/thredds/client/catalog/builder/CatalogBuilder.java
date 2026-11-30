@@ -1,13 +1,15 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
+
 package thredds.client.catalog.builder;
 
 import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.Namespace;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import thredds.client.catalog.*;
 import ucar.nc2.constants.CDM;
 import ucar.nc2.constants.DataFormatType;
@@ -359,8 +361,7 @@ public class CatalogBuilder {
 
   private void readXML(String location) {
     try {
-      SAXBuilder saxBuilder = new SAXBuilder();
-      saxBuilder.setExpandEntities(false);
+      SAXBuilder saxBuilder = SafeXml.newSAXBuilder();
       Document jdomDoc = saxBuilder.build(location);
       readCatalog(jdomDoc.getRootElement());
     } catch (Exception e) {
@@ -370,8 +371,7 @@ public class CatalogBuilder {
 
   private void readXML(URI uri) {
     try {
-      SAXBuilder saxBuilder = new SAXBuilder();
-      saxBuilder.setExpandEntities(false);
+      SAXBuilder saxBuilder = SafeXml.newSAXBuilder();
       Document jdomDoc = saxBuilder.build(uri.toURL());
       readCatalog(jdomDoc.getRootElement());
     } catch (Exception e) {
@@ -382,8 +382,7 @@ public class CatalogBuilder {
   private void readXMLfromString(String catalogAsString) {
     try {
       StringReader in = new StringReader(catalogAsString);
-      SAXBuilder saxBuilder = new SAXBuilder(); // LOOK non-validating
-      saxBuilder.setExpandEntities(false);
+      SAXBuilder saxBuilder = SafeXml.newSAXBuilder(); // LOOK non-validating
       Document jdomDoc = saxBuilder.build(in);
       readCatalog(jdomDoc.getRootElement());
     } catch (Exception e) {
@@ -393,8 +392,7 @@ public class CatalogBuilder {
 
   private void readXML(InputStream stream) {
     try {
-      SAXBuilder saxBuilder = new SAXBuilder();
-      saxBuilder.setExpandEntities(false);
+      SAXBuilder saxBuilder = SafeXml.newSAXBuilder();
       Document jdomDoc = saxBuilder.build(stream);
       readCatalog(jdomDoc.getRootElement());
     } catch (Exception e) {
@@ -1080,8 +1078,7 @@ public class CatalogBuilder {
   }
 
   private Element readMetadataFromUrl(java.net.URI uri) throws java.io.IOException {
-    SAXBuilder saxBuilder = new SAXBuilder();
-    saxBuilder.setExpandEntities(false);
+    SAXBuilder saxBuilder = SafeXml.newSAXBuilder();
     Document doc;
     try {
       doc = saxBuilder.build(uri.toURL());

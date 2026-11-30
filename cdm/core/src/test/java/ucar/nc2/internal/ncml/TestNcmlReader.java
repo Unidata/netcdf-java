@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.internal.ncml;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -19,6 +24,7 @@ import ucar.nc2.dataset.NetcdfDatasets;
 import ucar.nc2.dataset.VariableDS;
 import ucar.nc2.ncml.TestEnhanceStandardizer;
 import ucar.nc2.ncml.TestNcmlRead;
+import ucar.nc2.internal.xml.SafeXml;
 import ucar.unidata.util.test.TestDir;
 
 public class TestNcmlReader {
@@ -100,8 +106,7 @@ public class TestNcmlReader {
   private static Element getNcmlElement(String filename) throws IOException, JDOMException {
     final String ncml = TestNcmlRead.topDir + filename;
 
-    SAXBuilder saxBuilder = new SAXBuilder();
-    saxBuilder.setExpandEntities(false);
+    SAXBuilder saxBuilder = SafeXml.newSAXBuilder();
     Document jdomDoc = saxBuilder.build(ncml);
     return jdomDoc.getRootElement();
   }

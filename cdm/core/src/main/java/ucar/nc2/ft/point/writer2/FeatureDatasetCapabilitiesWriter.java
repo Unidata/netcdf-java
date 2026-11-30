@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -16,6 +16,7 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
 import ucar.ma2.DataType;
@@ -210,8 +211,7 @@ public class FeatureDatasetCapabilitiesWriter {
   //
 
   public Document readCapabilitiesDocument(InputStream in) throws JDOMException, IOException {
-    SAXBuilder builder = new SAXBuilder();
-    builder.setExpandEntities(false);
+    SAXBuilder builder = SafeXml.newSAXBuilder();
     return builder.build(in);
   }
 

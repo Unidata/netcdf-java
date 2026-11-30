@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2022 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -45,6 +45,7 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import thredds.inventory.MFile;
 
 /**
@@ -512,8 +513,7 @@ public class GridDatasetInv {
     InputStream is = new BufferedInputStream(new ByteArrayInputStream(xmlString));
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(is);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage() + " reading from XML ");
