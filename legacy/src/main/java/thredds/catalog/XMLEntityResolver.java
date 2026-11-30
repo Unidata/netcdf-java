@@ -249,6 +249,14 @@ public class XMLEntityResolver implements org.xml.sax.EntityResolver {
      * "http://www.unidata.ucar.edu/projects/THREDDS/xml/CatalogGenConfig.0.5.dtd");
      */
 
+    // resolveEntity() never fetches unknown schemas, so every schema used for validation must be mapped locally.
+    // catalog 1.0.7 schema, used by getExternalSchemas()
+    initEntity("https://schemas.unidata.ucar.edu/thredds/InvCatalog.1.0.7.xsd",
+        "/resources/thredds/schemas/InvCatalog.1.0.7.xsd",
+        "https://schemas.unidata.ucar.edu/thredds/InvCatalog.1.0.7.xsd");
+    // catalog 1.0 schema, imported by queryCapability.0.4.xsd
+    entityHash.put("https://schemas.unidata.ucar.edu/thredds/InvCatalog.1.0.xsd",
+        entityHash.get("https://schemas.unidata.ucar.edu/thredds/InvCatalog.1.0.7.xsd"));
   }
 
   private static boolean hasXerces = true;
@@ -397,6 +405,10 @@ public class XMLEntityResolver implements org.xml.sax.EntityResolver {
    * }
    */
 
+  private static final String EXTERNAL_GENERAL_ENTITIES = "http://xml.org/sax/features/external-general-entities";
+  private static final String EXTERNAL_PARAMETER_ENTITIES = "http://xml.org/sax/features/external-parameter-entities";
+  private static final String LOAD_EXTERNAL_DTD = "http://apache.org/xml/features/nonvalidating/load-external-dtd";
+
   private SAXBuilder saxBuilder;
   private StringBuilder warnMessages = new StringBuilder();
   private StringBuilder errMessages = new StringBuilder();
@@ -412,6 +424,14 @@ public class XMLEntityResolver implements org.xml.sax.EntityResolver {
     }
     saxBuilder.setEntityResolver(this);
     saxBuilder.setExpandEntities(false);
+    // XXE hardening. DOCTYPEs are still allowed because this parser may validate, but every external DTD,
+    // entity or schema goes through resolveEntity(), which only returns bundled local copies. External
+    // parameter and general entities are never expanded.
+    saxBuilder.setFeature(EXTERNAL_GENERAL_ENTITIES, false);
+    saxBuilder.setFeature(EXTERNAL_PARAMETER_ENTITIES, false);
+    if (!validate) {
+      saxBuilder.setFeature(LOAD_EXTERNAL_DTD, false);
+    }
   }
 
   public SAXBuilder getSAXBuilder() {
@@ -448,8 +468,9 @@ public class XMLEntityResolver implements org.xml.sax.EntityResolver {
       }
     }
 
-    logger.debug(" *** not resolved");
-    return null;
+    // Never let the parser fetch an unknown DTD, entity or schema itself (XXE): resolve it to an empty document.
+    logger.debug(" *** not resolved, using empty entity for systemId={}", systemId);
+    return new MyInputSource("");
   }
 
 

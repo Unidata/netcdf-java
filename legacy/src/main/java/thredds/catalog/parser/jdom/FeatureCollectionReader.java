@@ -2,6 +2,7 @@ package thredds.catalog.parser.jdom;
 
 import org.jdom2.Element;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -25,8 +26,7 @@ public class FeatureCollectionReader {
 
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(filename);
     } catch (Exception e) {
       System.out.printf("Error parsing featureCollection %s err = %s", filename, e.getMessage());
@@ -58,8 +58,7 @@ public class FeatureCollectionReader {
     File cat = new File(catFilename);
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(cat);
     } catch (Exception e) {
       e.printStackTrace();
