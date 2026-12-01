@@ -29,6 +29,7 @@ permalink: upgrade.html
 
 Point release notes:
 * [5.11.0](https://github.com/Unidata/netcdf-java/releases/tag/v5.11.0){:target="_blank"} (_2026-09-30_)
+* [5.11.1](https://github.com/Unidata/netcdf-java/releases/tag/v5.11.0){:target="_blank"} (__)
 
 This release expands data capabilities by adding GRIB2 template 3.33 and RRFS aerosol product support, upgrading NCEP GRIB2 tables to v37.0.0, and improving xpublish DAP2 compatibility.
 It also optimizes GRIB decoding performance and memory efficiency through lazy coordinate generation, array reuse, and consolidated scaled value decoding, alongside Gradle and dependency updates.
