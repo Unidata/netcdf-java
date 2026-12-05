@@ -57,6 +57,8 @@ public class Grib1Customizer implements GribTables {
         return new FnmocTables(tables);
       case 60:
         return new NcarTables(tables);
+      case 98:
+        return new EcmwfTables(tables);
       default:
         return new Grib1Customizer(center, tables);
     }
