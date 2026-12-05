@@ -34,7 +34,7 @@ class EcmwfTables extends Grib1Customizer {
     if (forecasts > 1) {
       int referenceInterval = end - start;
       if (indicator == 128) {
-        CalendarPeriod unit = GribUtils.getCalendarPeriod(pds.getTimeUnit());
+        CalendarPeriod unit = GribUtils.getCalendarPeriod(convertTimeUnit(pds.getTimeUnit()));
         if (unit.getField() == CalendarPeriod.Field.Month || unit.getField() == CalendarPeriod.Field.Year) {
           throw new IllegalArgumentException("ECMWF GRIB1 indicator 128 requires a fixed-duration time unit");
         }
