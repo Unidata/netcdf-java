@@ -1,6 +1,6 @@
 ---
 title: CDM File Types
-last_updated: 2018-10-10
+last_updated: 2026-12-05
 sidebar: netcdfJavaTutorial_sidebar
 toc: false
 permalink: file_types.html
@@ -44,7 +44,7 @@ To register your format/IOServiceProvider, or to send corrections and additions 
 | McIDASArea | McIDAS area file | `cdm-mcidas` | <http://www.ssec.wisc.edu/mcidas/doc/misc_doc/area2.html> |
 | McIDASGrid | McIDAS grid file | `cdm-mcidas` | <http://www.ssec.wisc.edu/mcidas/doc/prog_man/2006>  <http://www.ssec.wisc.edu/mcidas/doc/prog_man/2006/formats-20.html#22077> |
 | ncstream | NetCDF streaming protocol | `cdm-core` | |
-| ncstreamRemote | Remote NetCDF streaming protocol | `cdm-core` | |
+| ncstreamRemote | Remote NetCDF streaming protocol | `cdm-core` | [CdmRemote datasets](dataset_urls.html#cdmremote-datasets) |
 | NetCDF | NetCDF classic format | `cdm-core` | <https://www.unidata.ucar.edu/software/netcdf/index.html> |
 | NetCDF-4 | NetCDF-4 format on HDF5 | `cdm-core` | <https://www.unidata.ucar.edu/software/netcdf/index.html> |
 | NEXRAD2 | NEXRAD Level-II Base Data | `cdm-radial` | <http://www.ncdc.noaa.gov/oa/radar/radarresources.html> <http://www.tsc.com/SETS/_3TDWR.htm> |
@@ -58,7 +58,7 @@ To register your format/IOServiceProvider, or to send corrections and additions 
 | UAMIV | CAMx UAM-IV formatted files | `cdm-radial` | <http://www.camx.com/> |
 | UniversalRadarFormat | Universal Radar Format | `cdm-radial` | <ftp://ftp.sigmet.com/outgoing/manuals/program/cuf.pdf> |
 | USPLN | US Precision Lightning Network | `cdm-misc` | <http://www.uspln.com/> |
-| Vis5D | Vis5D grid file | `cdm-vs5d` | <http://www.ssec.wisc.edu/~billh/vis5d.html>|
+| Vis5D | Vis5D grid file | `cdm-vis5d` | <http://www.ssec.wisc.edu/~billh/vis5d.html> |
 | Zarr | Zarr v2 dataset | `cdm-zarr` | [Reading Zarr](reading_zarr.html) |
 
 The `cdm-s3` module provides [access to datasets on object stores](dataset_urls.html#object-stores). The underlying format determines the file type ID.
