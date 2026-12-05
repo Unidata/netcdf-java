@@ -369,6 +369,8 @@ public class NetcdfFile implements FileCacheable, Closeable {
    *        <ol>
    *        <li>local netcdf-3 filename (with a file: prefix or no prefix)
    *        <li>remote netcdf-3 filename (with an http: prefix)
+   *        <li>small remote file downloaded entirely into memory (use {@code slurp://host/path} in place of
+   *        {@code http://host/path}; memory use grows with file size)
    *        <li>local netcdf-4 filename (with a file: prefix or no prefix)
    *        <li>local hdf-5 filename (with a file: prefix or no prefix)
    *        <li>local iosp filename (with a file: prefix or no prefix)
