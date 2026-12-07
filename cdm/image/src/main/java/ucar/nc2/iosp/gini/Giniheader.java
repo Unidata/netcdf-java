@@ -801,6 +801,10 @@ class Giniheader {
   String gini_GetPhysElemID(int phys_elem, int ent_id) {
     String name;
     switch (phys_elem) {
+      case 24:
+      case 32:
+        name = ent_id == 99 ? "Reflectivity" : "Unknown";
+        break;
       case 1:
         name = "VIS";
         break;
@@ -904,6 +908,9 @@ class Giniheader {
   // ??
   String getPhysElemUnits(int phys_elem, int ent_id) {
     switch (phys_elem) {
+      case 24:
+      case 32:
+        return ent_id == 99 ? "dBz" : "Unknown";
       case 1:
       case 3:
       case 2:
@@ -991,7 +998,7 @@ class Giniheader {
       case 23:
         return "Microburst Potential Index";
       case 24:
-        return "Derived Convective Inhibition";
+        return ent_id == 99 ? "National Base Reflectivity Composite (Unidata)" : "Derived Convective Inhibition";
       case 25:
         if (ent_id == 99)
           return "1km National Hybrid Hydrometeor Classification Composite (Unidata)";
@@ -1028,7 +1035,7 @@ class Giniheader {
         else
           return "Surface Wetness";
       case 32:
-        return "Ice concentrations";
+        return ent_id == 99 ? "National Base Reflectivity Composite (Unidata)" : "Ice concentrations";
       case 33:
         return "Ice type";
       case 34:
@@ -1088,6 +1095,9 @@ class Giniheader {
 
   String getPhysElemSummary(int phys_elem, int ent_id) {
     switch (phys_elem) {
+      case 24:
+      case 32:
+        return ent_id == 99 ? "Nexrad Level 3 National Base Reflectivity Composite" : "unknown";
       case 1:
         return "Satellite Product Imager Visible";
       case 2:
