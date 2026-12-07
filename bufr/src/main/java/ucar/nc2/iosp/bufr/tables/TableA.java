@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -7,6 +7,7 @@ package ucar.nc2.iosp.bufr.tables;
 
 import org.jdom2.Element;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.List;
@@ -40,8 +41,7 @@ public class TableA {
     try (InputStream is = CodeFlagTables.class.getResourceAsStream(filename)) {
 
       HashMap<Integer, Descriptor> map = new HashMap<>(100);
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       org.jdom2.Document tdoc = builder.build(is);
       org.jdom2.Element root = tdoc.getRootElement();
 

@@ -190,6 +190,12 @@ public class DOM4Parser implements Dap4Parser {
     try {
       DocumentBuilderFactory domfactory = DocumentBuilderFactory.newInstance();
       domfactory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+      // XXE hardening: reject DOCTYPEs and never resolve external entities or DTDs
+      domfactory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
+      domfactory.setFeature("http://xml.org/sax/features/external-general-entities", false);
+      domfactory.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+      domfactory.setFeature("http://apache.org/xml/features/nonvalidating/load-external-dtd", false);
+      domfactory.setXIncludeAware(false);
       DocumentBuilder dombuilder = domfactory.newDocumentBuilder();
       StringReader rdr = new StringReader(input);
       InputSource src = new InputSource(rdr);

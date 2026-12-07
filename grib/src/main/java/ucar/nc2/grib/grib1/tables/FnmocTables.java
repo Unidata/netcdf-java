@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -9,6 +9,7 @@ import javax.annotation.Nullable;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import ucar.nc2.grib.GribResourceReader;
 import ucar.nc2.grib.coord.VertCoordType;
 import java.io.IOException;
@@ -74,8 +75,7 @@ public class FnmocTables extends Grib1Customizer {
   @Nullable
   private Map<Integer, String> readGenProcess(String path) {
     try (InputStream is = GribResourceReader.getInputStream(path)) {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       org.jdom2.Document doc = builder.build(is);
       Element root = doc.getRootElement();
 
@@ -131,8 +131,7 @@ public class FnmocTables extends Grib1Customizer {
   @Nullable
   private HashMap<Integer, VertCoordType> readFnmocTable3(String path) {
     try (InputStream is = GribResourceReader.getInputStream(path)) {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       org.jdom2.Document doc = builder.build(is);
       Element root = doc.getRootElement();
 

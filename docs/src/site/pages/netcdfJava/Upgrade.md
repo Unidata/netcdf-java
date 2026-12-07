@@ -1,6 +1,6 @@
 ---
 title: Upgrading to netCDF-Java version 5.x
-last_updated: 2026-09-30
+last_updated: 2026-12-06
 sidebar: netcdfJavaTutorial_sidebar
 toc: false
 permalink: upgrade.html
@@ -35,11 +35,19 @@ Point release notes:
 
 Point release notes:
 * [5.11.0](https://github.com/Unidata/netcdf-java/releases/tag/v5.11.0){:target="_blank"} (_2026-09-30_)
+* [5.11.1](https://github.com/Unidata/netcdf-java/releases/tag/v5.11.1){:target="_blank"} (_2026-12-07_)
 
 This release expands data capabilities by adding GRIB2 template 3.33 and RRFS aerosol product support, upgrading NCEP GRIB2 tables to v37.0.0, and improving xpublish DAP2 compatibility.
 It also optimizes GRIB decoding performance and memory efficiency through lazy coordinate generation, array reuse, and consolidated scaled value decoding, alongside Gradle and dependency updates.
 Key bug fixes resolve issues in projections and coordinate variable calculations, as well as NcML aggregation errors with pre-enhanced datasets.
 Additionally, the update addresses data parsing bugs involving unpacked min/max values and unsigned variables, as well as fixing the toolsUI Coverage selector.
+
+### security release (5.11.1)
+
+netCDF-java 5.11.1 addresses a security vulnerability related to XML processing (THREDDS client catalogs, NcML documents).
+Maliciously crafted XML documents (THREDDS Client Catalogs, NcML documents, etc.) can lead to local file disclosure and, in server environments, Server-Side Request Forgery (SSRF).
+All users are strongly encouraged to upgrade to this version as soon as possible, as there are no in-place mitigations for this vulnerability.
+Users should continue to remain vigilant and exercise extreme caution when interacting with untrusted data sources and files.
 
 ## netCDF-Java Changes (5.10.x)
 

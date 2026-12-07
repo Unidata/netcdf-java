@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -11,6 +11,7 @@ import org.jdom2.Document;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.FileNotFoundException;
@@ -276,8 +277,7 @@ public class PointConfigXML {
 
       org.jdom2.Document doc;
       try {
-        SAXBuilder builder = new SAXBuilder();
-        builder.setExpandEntities(false);
+        SAXBuilder builder = SafeXml.newSAXBuilder();
         if (debugURL)
           System.out.println(" PointConfig URL = <" + resourceLocation + ">");
         doc = builder.build(is);
@@ -308,8 +308,7 @@ public class PointConfigXML {
 
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       if (debugURL)
         System.out.println(" PointConfig URL = <" + fileLocation + ">");
       doc = builder.build(fileLocation);

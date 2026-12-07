@@ -20,6 +20,7 @@ import thredds.cataloggen.inserter.LatestCompleteProxyDsHandler;
 import org.jdom2.*;
 import org.jdom2.input.*;
 import org.jdom2.output.*;
+import ucar.nc2.internal.xml.SafeXml;
 import java.io.*;
 import java.lang.reflect.Method;
 import java.net.*;
@@ -1172,8 +1173,7 @@ public class InvCatalogFactory10 implements InvCatalogConvertIF, MetadataConvert
 
   private Element readContentFromURL(java.net.URI uri) throws java.io.IOException {
     if (saxBuilder == null) {
-      saxBuilder = new SAXBuilder();
-      saxBuilder.setExpandEntities(false);
+      saxBuilder = SafeXml.newSAXBuilder();
     }
     Document doc;
     try {

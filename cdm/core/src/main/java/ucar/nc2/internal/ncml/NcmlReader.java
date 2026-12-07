@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2025 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -24,6 +24,7 @@ import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.Namespace;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import org.jdom2.output.XMLOutputter;
 import thredds.inventory.MFile;
 import thredds.inventory.MFiles;
@@ -193,8 +194,7 @@ public class NcmlReader {
       throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       if (debugURL) {
         System.out.println(" NetcdfDataset URL = <" + ncmlLocation + ">");
       }
@@ -247,8 +247,7 @@ public class NcmlReader {
 
       org.jdom2.Document doc;
       try {
-        SAXBuilder builder = new SAXBuilder();
-        builder.setExpandEntities(false);
+        SAXBuilder builder = SafeXml.newSAXBuilder();
         if (debugURL) {
           System.out.println(" NetcdfDataset URL = <" + ncmlResourceLocation + ">");
         }
@@ -314,8 +313,7 @@ public class NcmlReader {
       throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(r);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());
@@ -357,8 +355,7 @@ public class NcmlReader {
 
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       if (debugURL) {
         System.out.println(" NetcdfDataset path = <" + mFile.getPath() + ">");
       }
@@ -394,8 +391,7 @@ public class NcmlReader {
    */
   public static String getLocationFromNcml(String ncml) {
     try {
-      final SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      final SAXBuilder builder = SafeXml.newSAXBuilder();
       final org.jdom2.Document doc = builder.build(new StringReader(ncml));
       return getLocation(doc.getRootElement());
     } catch (Exception e) {

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.util.xml;
@@ -7,6 +7,8 @@ package ucar.nc2.util.xml;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
+
 import java.io.IOException;
 
 /**
@@ -27,8 +29,7 @@ public class Parse {
   public static Element readRootElement(String location) throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(location);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());

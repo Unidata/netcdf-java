@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2025 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -21,6 +21,7 @@ import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.Namespace;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import org.jdom2.output.XMLOutputter;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
@@ -103,8 +104,7 @@ public class NcMLReader {
 
       org.jdom2.Document doc;
       try {
-        SAXBuilder builder = new SAXBuilder();
-        builder.setExpandEntities(false);
+        SAXBuilder builder = SafeXml.newSAXBuilder();
         if (debugURL)
           System.out.println(" NetcdfDataset URL = <" + ncmlResourceLocation + ">");
         doc = builder.build(is);
@@ -140,8 +140,7 @@ public class NcMLReader {
   public static void wrapNcML(NetcdfDataset ncDataset, String ncmlLocation, CancelTask cancelTask) throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       if (debugURL)
         System.out.println(" NetcdfDataset URL = <" + ncmlLocation + ">");
       doc = builder.build(ncmlLocation);
@@ -239,8 +238,7 @@ public class NcMLReader {
 
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       if (debugURL)
         System.out.println(" NetcdfDataset URL = <" + url + ">");
       doc = builder.build(url);
@@ -285,8 +283,7 @@ public class NcMLReader {
 
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(ins);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());
@@ -334,8 +331,7 @@ public class NcMLReader {
 
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       doc = builder.build(r);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());

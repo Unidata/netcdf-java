@@ -281,7 +281,6 @@
   <!-- date and time-->
   <xsd:complexType name="timeCoverageType">
     <xsd:sequence>
-      <xsd:attribute name="calendar" type="xsd:string"/>
       <xsd:choice minOccurs="2" maxOccurs="3">
         <xsd:element name="start" type="dateTypeFormatted"/>
         <xsd:element name="end" type="dateTypeFormatted"/>

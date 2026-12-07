@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.iosp.nexrad2;
 
 import ucar.nc2.util.TableParser;
+import ucar.nc2.internal.xml.SafeXml;
 import java.util.HashMap;
 import java.util.List;
 import java.util.StringTokenizer;
@@ -46,8 +47,7 @@ public class NexradStationDB {
     InputStream is = cl.getResourceAsStream("resources/nj22/tables/nexradstns.xml");
 
     Document doc;
-    SAXBuilder saxBuilder = new SAXBuilder();
-    saxBuilder.setExpandEntities(false);
+    SAXBuilder saxBuilder = SafeXml.newSAXBuilder();
     try {
       doc = saxBuilder.build(is);
     } catch (JDOMException e) {

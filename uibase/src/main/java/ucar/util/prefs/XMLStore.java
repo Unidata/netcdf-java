@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -72,6 +72,22 @@ import java.util.Stack;
  */
 
 public class XMLStore {
+  // XXE hardening (uibase does not depend on cdm-core, so this mirrors ucar.nc2.internal.xml.SafeXml)
+  private static final String DISALLOW_DOCTYPE = "http://apache.org/xml/features/disallow-doctype-decl";
+  private static final String EXTERNAL_GENERAL_ENTITIES = "http://xml.org/sax/features/external-general-entities";
+  private static final String EXTERNAL_PARAMETER_ENTITIES = "http://xml.org/sax/features/external-parameter-entities";
+  private static final String LOAD_EXTERNAL_DTD = "http://apache.org/xml/features/nonvalidating/load-external-dtd";
+
+  private static SAXBuilder newSecureSAXBuilder() {
+    SAXBuilder builder = new SAXBuilder();
+    builder.setExpandEntities(false);
+    builder.setFeature(DISALLOW_DOCTYPE, true);
+    builder.setFeature(EXTERNAL_GENERAL_ENTITIES, false);
+    builder.setFeature(EXTERNAL_PARAMETER_ENTITIES, false);
+    builder.setFeature(LOAD_EXTERNAL_DTD, false);
+    builder.setEntityResolver((publicId, systemId) -> new org.xml.sax.InputSource(new StringReader("")));
+    return builder;
+  }
 
   /**
    * Create an XMLStore reading from the specified filename.
@@ -169,6 +185,10 @@ public class XMLStore {
         // get a SAX parser from JAXP layer
         SAXParserFactory factory = SAXParserFactory.newInstance();
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
+        factory.setFeature(DISALLOW_DOCTYPE, true);
+        factory.setFeature(EXTERNAL_GENERAL_ENTITIES, false);
+        factory.setFeature(EXTERNAL_PARAMETER_ENTITIES, false);
+        factory.setFeature(LOAD_EXTERNAL_DTD, false);
         SAXParser saxParser = factory.newSAXParser();
         MySaxHandler handler = new MySaxHandler(convertIS);
 
@@ -215,8 +235,7 @@ public class XMLStore {
   private InputStream convert2XmlDecoder(InputStream is) throws IOException {
     org.jdom2.Document doc;
     try {
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = newSecureSAXBuilder();
       doc = builder.build(is);
     } catch (JDOMException e) {
       throw new IOException(e.getMessage());

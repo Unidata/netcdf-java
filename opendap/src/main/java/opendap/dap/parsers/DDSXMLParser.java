@@ -47,6 +47,7 @@ import java.util.Iterator;
 import org.jdom2.*;
 import org.jdom2.Attribute;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import opendap.dap.*;
 import opendap.util.Debug;
 
@@ -218,11 +219,7 @@ public class DDSXMLParser {
     try {
 
       // get a jdom parser to parse and validate the XML document.
-      SAXBuilder parser = new SAXBuilder();
-      // this is the same as builder.setFeature("http://xml.org/sax/features/external-general-entities", false);
-      parser.setExpandEntities(false);
-      parser.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
-      parser.setFeature("http://xml.org/sax/features/external-parameter-entities", false);
+      SAXBuilder parser = SafeXml.newSAXBuilder();
       // optionally turn on validation
       parser.setFeature("http://apache.org/xml/features/validation/schema", validation);
 

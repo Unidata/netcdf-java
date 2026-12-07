@@ -8,6 +8,7 @@ package ucar.nc2.grib;
 import org.jdom2.Element;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
+import ucar.nc2.internal.xml.SafeXml;
 import ucar.nc2.Attribute;
 import ucar.nc2.constants.CDM;
 import ucar.nc2.dt.GridDataset;
@@ -258,8 +259,7 @@ public class GribVariableRenamer {
         return null;
       }
 
-      SAXBuilder builder = new SAXBuilder();
-      builder.setExpandEntities(false);
+      SAXBuilder builder = SafeXml.newSAXBuilder();
       org.jdom2.Document doc = builder.build(is);
       Element root = doc.getRootElement();
       List<Element> dsElems = root.getChildren("dataset");
