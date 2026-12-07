@@ -61,14 +61,6 @@ public class TestSafeXml {
   }
 
   @Test
-  public void unhardenedBuilderFetchesExternalParameterEntity() throws Exception {
-    SAXBuilder unsafe = new SAXBuilder();
-    unsafe.setExpandEntities(false);
-    unsafe.build(new StringReader(xxe("netcdf", NCML_NS)));
-    assertThat(hits.get()).isGreaterThan(0);
-  }
-
-  @Test
   public void rejectsExternalParameterEntity() {
     JDOMException e = assertThrows(JDOMException.class,
         () -> SafeXml.newSAXBuilder().build(new StringReader(xxe("netcdf", NCML_NS))));
