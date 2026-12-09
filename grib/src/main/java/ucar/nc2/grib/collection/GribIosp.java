@@ -428,7 +428,10 @@ public abstract class GribIosp extends AbstractIOServiceProvider {
             // case MRSTP: // PC: Multiple Runtime Single Time Partition [nruns, 1] (run, 2D) ignore the run, its
             // generated from the 2D in
             dimNames.format("%s ", timeDimName);
-            coordinateAtt.format("ref%s %s ", timeDimName, timeDimName);
+            // Single-run variables use the scalar runtime coordinate, which can be shared
+            // by several distinct valid-time coordinates.
+            String refName = isRunScaler ? run.getName() : "ref" + time.getName();
+            coordinateAtt.format("%s %s ", refName, time.getName());
             break;
 
           case MRC: // GC: Multiple Runtime Collection [nruns, ntimes] (run, 2D) use Both
