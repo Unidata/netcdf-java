@@ -1,22 +1,14 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.iosp.nexrad2;
 
 import ucar.nc2.util.CancelTask;
-import ucar.nc2.util.DiskCache;
 import ucar.unidata.io.RandomAccessFile;
-import ucar.unidata.io.bzip2.BZip2ReadException;
-import ucar.unidata.io.bzip2.CBZip2InputStream;
-import java.io.ByteArrayInputStream;
 import java.io.EOFException;
-import java.io.File;
-import java.io.FileInputStream;
 import java.io.IOException;
-import java.nio.channels.FileLock;
-import java.nio.channels.OverlappingFileLockException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -133,46 +125,15 @@ public class Level2VolumeScan {
       raf.skipBytes(4);
       String BZ = raf.readString(2);
       if (BZ.equals("BZ")) {
-        RandomAccessFile uraf = null;
-        File uncompressedFile = DiskCache.getFileStandardPolicy(raf.getLocation() + ".uncompress");
-
-        if (uncompressedFile.exists() && uncompressedFile.length() > 0) {
-          // see if its locked - another thread is writing it
-          try (FileInputStream fstream = new FileInputStream(uncompressedFile)) {
-            // lock = fstream.getChannel().lock(0, 1, true); // wait till its unlocked
-
-            while (true) { // loop waiting for the lock
-              try {
-                fstream.getChannel().lock(0, 1, true); // wait till its unlocked
-                break;
-
-              } catch (OverlappingFileLockException oe) { // not sure why lock() doesnt block
-                try {
-                  Thread.sleep(100); // msecs
-                } catch (InterruptedException e1) {
-                  break;
-                }
-              }
-            }
-
-          } // Lock is released when the corresponding channel is closed on exit of try()
-          uraf = ucar.unidata.io.RandomAccessFile.acquire(uncompressedFile.getPath());
-
+        // concurrent opens of the same file share one decompression; an existing cache file is always complete
+        Level2Uncompressor.Result uncompressed = Level2Uncompressor.ensureUncompressed(raf);
+        String upath = uncompressed.file.getPath();
+        RandomAccessFile uraf;
+        if (uncompressed.created) {
+          // reopen in read only mode.
+          uraf = new RandomAccessFile(upath, "r");
         } else {
-          try {
-            // nope, gotta uncompress it
-            uncompress(raf, uncompressedFile.getPath());
-            // reopen in read only mode.
-            uraf = new RandomAccessFile(uncompressedFile.getPath(), "r");
-            if (log.isDebugEnabled()) {
-              log.debug("made uncompressed file= " + uncompressedFile.getPath());
-            }
-          } catch (Throwable t) {
-            if (uraf != null) {
-              uraf.close();
-            }
-            throw t;
-          }
+          uraf = RandomAccessFile.acquire(upath);
         }
 
         // switch to uncompressed file
@@ -660,124 +621,6 @@ public class Level2VolumeScan {
 
   public Date getEndDate() {
     return last.getDate();
-  }
-
-  /**
-   * Write equivilent uncompressed version of the inputRaf.
-   *
-   * @param inputRaf file to uncompress
-   * @param ufilename write to this file
-   * @throws IOException on read error
-   */
-  private void uncompress(RandomAccessFile inputRaf, String ufilename) throws IOException {
-
-    FileLock lock = null;
-    boolean needsDelete = false;
-    try (RandomAccessFile outputRaf = new RandomAccessFile(ufilename, "rw")) {
-
-      while (true) { // loop waiting for the lock
-        // an error here doesnt need to delete the uncompressed file.
-        try {
-          lock = outputRaf.getRandomAccessFile().getChannel().lock(0, 1, false);
-          break;
-
-        } catch (OverlappingFileLockException oe) { // not sure why lock() doesnt block
-          try {
-            Thread.sleep(100); // msecs
-          } catch (InterruptedException e1) {
-          }
-        }
-      }
-
-      // otherwise an error means we should delete the uncompressed file.
-      needsDelete = true;
-
-      inputRaf.seek(0);
-      byte[] header = new byte[Level2Record.FILE_HEADER_SIZE];
-      int bytesRead = inputRaf.read(header);
-      if (bytesRead != header.length) {
-        throw new IOException("Error reading NEXRAD2 header -- got " + bytesRead + " rather than" + header.length);
-      }
-      outputRaf.write(header);
-
-      boolean eof = false;
-      int numCompBytes;
-      byte[] ubuff = new byte[40000];
-      byte[] obuff = new byte[40000];
-
-      CBZip2InputStream cbzip2 = new CBZip2InputStream();
-      while (!eof) {
-        try {
-          numCompBytes = inputRaf.readInt();
-          if (numCompBytes == -1) {
-            if (log.isDebugEnabled()) {
-              log.debug("  done: numCompBytes=-1 ");
-            }
-            break;
-          }
-        } catch (EOFException ee) {
-          log.debug("got EOFException");
-          break; // assume this is ok
-        }
-
-        if (log.isDebugEnabled()) {
-          log.debug("reading compressed bytes " + numCompBytes + " input starts at " + inputRaf.getFilePointer()
-              + "; output starts at " + outputRaf.getFilePointer());
-
-        }
-        /*
-         * For some stupid reason, the last block seems to
-         * have the number of bytes negated. So, we just
-         * assume that any negative number (other than -1)
-         * is the last block and go on our merry little way.
-         */
-        if (numCompBytes < 0) {
-          if (log.isDebugEnabled()) {
-            log.debug("last block?" + numCompBytes);
-          }
-          numCompBytes = -numCompBytes;
-          eof = true;
-        }
-        byte[] buf = new byte[numCompBytes];
-        inputRaf.readFully(buf);
-        ByteArrayInputStream bis = new ByteArrayInputStream(buf, 2, numCompBytes - 2);
-
-        cbzip2.setStream(bis);
-        int total = 0;
-        int nread;
-        try {
-          while ((nread = cbzip2.read(ubuff)) != -1) {
-            if (total + nread > obuff.length) {
-              byte[] temp = obuff;
-              obuff = new byte[temp.length * 2];
-              System.arraycopy(temp, 0, obuff, 0, temp.length);
-            }
-            System.arraycopy(ubuff, 0, obuff, total, nread);
-            total += nread;
-          }
-          if (total >= 0) {
-            outputRaf.write(obuff, 0, total);
-          }
-        } catch (BZip2ReadException ioe) {
-          log.warn("Nexrad2IOSP.uncompress ", ioe);
-        }
-        float nrecords = (float) (total / 2432.0);
-        if (log.isDebugEnabled()) {
-          log.debug("  unpacked " + total + " num bytes " + nrecords + " records; ouput ends at "
-              + outputRaf.getFilePointer());
-        }
-      }
-    } catch (Throwable t) {
-      if (needsDelete) {
-        // dont leave bad files around
-        File ufile = new File(ufilename);
-        if (ufile.exists()) {
-          if (!ufile.delete())
-            log.warn("failed to delete bad uncompressed file (IOException)" + ufilename);
-        }
-      }
-      throw t;
-    } // try-with-resource
   }
 
   // check if compressed file seems ok
