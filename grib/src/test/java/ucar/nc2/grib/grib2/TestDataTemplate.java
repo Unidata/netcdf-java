@@ -12,7 +12,11 @@ import ucar.ma2.DataType;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFiles;
 import ucar.nc2.Variable;
+import ucar.unidata.io.InMemoryRandomAccessFile;
+import ucar.unidata.io.RandomAccessFile;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 
 @RunWith(JUnit4.class)
 public class TestDataTemplate {
@@ -91,6 +95,42 @@ public class TestDataTemplate {
 
       Assert.assertEquals(0.36976, data[13], 1e-5);
       Assert.assertTrue(Double.isNaN(data[15]));
+    }
+  }
+
+  // Tests reading data using template 5.50002 (second order packing) with a bitmap.
+  // Synthetic 72 x 37 grid with 268 missing points, written by ecCodes 2.50.0 (packingType grid_second_order).
+  @Test
+  public void testDrs50002Bitmap() throws IOException {
+    final String testfile = "../grib/src/test/data/drs50002_bitmap.grib2";
+    try (NetcdfFile nc = NetcdfFiles.open(testfile)) {
+      Variable var = nc.findVariable("Water_temperature_surface");
+      float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
+
+      Assert.assertEquals(271.14999, data[0], 1e-4);
+      Assert.assertTrue(Float.isNaN(data[370]));
+      Assert.assertEquals(274.84995, data[382], 1e-4);
+      Assert.assertEquals(287.00009, data[2591], 1e-4);
+      Assert.assertTrue(Float.isNaN(data[2663]));
+    }
+  }
+
+  // Template 5.50002 with a bitmap: a number of data points larger than the grid is rejected
+  @Test
+  public void testDrs50002BitmapBadDataPoints() throws IOException {
+    byte[] bytes = Files.readAllBytes(Paths.get("../grib/src/test/data/drs50002_bitmap.grib2"));
+    int drsPos;
+    try (RandomAccessFile raf = new InMemoryRandomAccessFile("good", bytes)) {
+      drsPos = (int) new Grib2RecordScanner(raf).next().getDataRepresentationSection().getStartingPosition();
+    }
+    // section 5, octets 6-9: number of data points
+    bytes[drsPos + 5] = 0x7f;
+    bytes[drsPos + 6] = (byte) 0xff;
+    bytes[drsPos + 7] = (byte) 0xff;
+    bytes[drsPos + 8] = (byte) 0xff;
+    try (RandomAccessFile raf = new InMemoryRandomAccessFile("bad", bytes)) {
+      Grib2Record gr = new Grib2RecordScanner(raf).next();
+      Assert.assertThrows(IllegalStateException.class, () -> gr.readData(raf));
     }
   }
 }

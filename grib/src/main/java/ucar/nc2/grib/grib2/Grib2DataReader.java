@@ -1010,7 +1010,12 @@ public class Grib2DataReader {
 
     reader = new BitReader(raf, raf.getFilePointer());
     int cnt = gdrs.orderOfSPD;
-    int[] data = new int[totalNPoints];
+    // with a bitmap, only dataNPoints values are packed; they are placed on the grid below
+    if (bitmap != null && (dataNPoints < 0 || dataNPoints > totalNPoints)) {
+      throw new IllegalStateException("Bad number of data points " + dataNPoints + " for grid length " + totalNPoints);
+    }
+    int n = (bitmap == null) ? totalNPoints : dataNPoints;
+    int[] data = new int[n];
     for (int i = 0; i < gdrs.p1; i++) {
       if (groupWidth[i] > 0) {
 
@@ -1039,7 +1044,7 @@ public class Grib2DataReader {
     switch (gdrs.orderOfSPD) {
       case 1:
         y = data[0];
-        for (int i = 1; i < totalNPoints; i++) {
+        for (int i = 1; i < n; i++) {
           y += data[i] + bias;
           data[i] = y;
         }
@@ -1048,7 +1053,7 @@ public class Grib2DataReader {
       case 2:
         y = data[1] - data[0];
         z = data[1];
-        for (int i = 2; i < totalNPoints; i++) {
+        for (int i = 2; i < n; i++) {
           y += data[i] + bias;
           z += y;
           data[i] = z;
@@ -1059,7 +1064,7 @@ public class Grib2DataReader {
         y = data[2] - data[1];
         z = y - (data[1] - data[0]);
         w = data[2];
-        for (int i = 3; i < totalNPoints; i++) {
+        for (int i = 3; i < n; i++) {
           z += data[i] + bias;
           y += z;
           w += y;
@@ -1077,8 +1082,18 @@ public class Grib2DataReader {
     float EE = (float) java.lang.Math.pow(2.0, (double) E);
 
     float[] ret = new float[totalNPoints];
-    for (int i = 0; i < totalNPoints; i++) {
-      ret[i] = (((data[i] * EE) + R) * DD);
+    if (bitmap == null) {
+      for (int i = 0; i < totalNPoints; i++) {
+        ret[i] = (((data[i] * EE) + R) * DD);
+      }
+    } else {
+      for (int i = 0, j = 0; i < totalNPoints; i++) {
+        if (GribNumbers.testBitIsSet(bitmap[i / 8], i % 8)) {
+          ret[i] = (((data[j++] * EE) + R) * DD);
+        } else {
+          ret[i] = staticMissingValue;
+        }
+      }
     }
 
     return ret;
