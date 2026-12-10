@@ -1,6 +1,6 @@
 ---
 title: Upgrading to netCDF-Java version 5.x
-last_updated: 2026-12-06
+last_updated: 2026-12-10
 sidebar: netcdfJavaTutorial_sidebar
 toc: false
 permalink: upgrade.html
@@ -26,10 +26,18 @@ permalink: upgrade.html
 * [Summary of changes for v5.1.x](#netcdf-java-api-changes-51x)
 * [Summary of changes for v5.0.x](#netcdf-java-api-changes-50x)
 
-## netCDF-Java Changes (5.11.x)
+## netCDF-Java Changes (5.12.x)
 
 Point release notes:
 * [5.12.0](https://github.com/Unidata/netcdf-java/releases/tag/v5.12.0){:target="_blank"} (_yyyy-mm-dd, unreleased_)
+
+### NEXRAD Level II decoding performance
+
+Reading compressed NEXRAD Level II (AR2V) files is more efficient in 5.12.0.
+These files are made of many bzip2-compressed blocks, and the blocks are now decompressed in parallel on a thread pool.
+**Server environments:** If you run netCDF-Java inside a web application or another container that can stop or reload your code while the JVM keeps running, call `ucar.nc2.iosp.nexrad2.Nexrad2IOServiceProvider.shutdownDecodePool()` when your application shuts down (for example, in a `ServletContextListener.contextDestroyed()` method).
+If you do not, the pool's threads can keep running after your application stops and stop its classloader from being garbage collected.
+Applications that end by exiting the JVM do not need to call it.
 
 ## netCDF-Java Changes (5.11.x)
 
