@@ -124,12 +124,12 @@ final class Level2Uncompressor {
       }
       publish(tmp, ufile);
       if (log.isDebugEnabled()) {
-          log.debug("made uncompressed file= {}", ufile.getPath());
+        log.debug("made uncompressed file= {}", ufile.getPath());
       }
     } finally {
       // nothing to do after a successful rename; otherwise don't leave a partial file around
       if (tmp.exists() && !tmp.delete()) {
-          log.warn("failed to delete temporary uncompressed file {}", tmp.getPath());
+        log.warn("failed to delete temporary uncompressed file {}", tmp.getPath());
       }
     }
   }
@@ -141,12 +141,14 @@ final class Level2Uncompressor {
     } catch (AtomicMoveNotSupportedException e) {
       if (!warnedNonAtomicMove) {
         warnedNonAtomicMove = true;
-          log.warn("Atomic rename not supported for {}; uncompressed NEXRAD files there are moved into place non-atomically", ufile.getParent());
+        log.warn(
+            "Atomic rename not supported for {}; uncompressed NEXRAD files there are moved into place non-atomically",
+            ufile.getParent());
       }
       Files.move(tmp.toPath(), ufile.toPath(), StandardCopyOption.REPLACE_EXISTING);
     } catch (IOException e) {
       if (isComplete(ufile)) {
-          log.debug("could not replace {}, using the existing file", ufile.getPath(), e);
+        log.debug("could not replace {}, using the existing file", ufile.getPath(), e);
         return;
       }
       throw e;
@@ -199,7 +201,7 @@ final class Level2Uncompressor {
         return null;
       }
       if (log.isDebugEnabled()) {
-          log.debug("reading compressed bytes {} input starts at {}", numCompBytes, raf.getFilePointer());
+        log.debug("reading compressed bytes {} input starts at {}", numCompBytes, raf.getFilePointer());
       }
 
       /*
@@ -208,7 +210,7 @@ final class Level2Uncompressor {
        */
       if (numCompBytes < 0) {
         if (log.isDebugEnabled()) {
-            log.debug("last block? {}", numCompBytes);
+          log.debug("last block? {}", numCompBytes);
         }
         numCompBytes = -numCompBytes;
         done = true;
