@@ -1,6 +1,6 @@
 ---
 title: System properties
-last_updated: 2019-12-29
+last_updated: 2026-12-10
 sidebar: netcdfJavaTutorial_sidebar
 toc: false
 permalink: systemproperties.html
@@ -38,3 +38,13 @@ When reading from an AWS S3 Object store, the following properties can be set to
 | "ucar.unidata.io.s3.httpMaxConnections" | The maximum number of connections allowed in the S3 http connection pool| 128
 | "ucar.unidata.io.s3.connectionTimeout" | The amount of time in milliseconds to wait when initially establishing a connection | 100000 
 | "ucar.unidata.io.s3.socketTimeout" | The amount of time in milliseconds to wait for data to be transferred | 100000
+
+### NEXRAD Level 2 specific properties
+
+As of netCDF-Java 5.12.0, when reading from a NEXRAD Level 2 Object store, the following properties can be set to control the behavior of `ucar.nc2.iosp.nexrad2.Nexrad2IOServiceProvider`:
+
+|---
+| Key |  Meaning |  Default Value
+|:-|:-|:-|:-
+| "ucar.nc2.iosp.nexrad2.decodeThreads" | The number of decode threads. With a value of `0`, blocks are decompressed on the thread that opens the file, as in earlier versions. | 1/4 available processors (minimum of 1)
+| "ucar.nc2.iosp.nexrad2.maxBlocksInFlight" | The largest number of blocks a file can have submitted to the pool but not yet written. | 4
