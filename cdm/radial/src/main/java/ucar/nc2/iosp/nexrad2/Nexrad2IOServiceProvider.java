@@ -1,7 +1,8 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
+
 package ucar.nc2.iosp.nexrad2;
 
 import static ucar.nc2.iosp.nexrad2.Level2Record.BELOW_THRESHOLD;
@@ -34,6 +35,30 @@ public class Nexrad2IOServiceProvider extends AbstractIOServiceProvider {
   private static org.slf4j.Logger logger = org.slf4j.LoggerFactory.getLogger(Nexrad2IOServiceProvider.class);
   private static final int MISSING_INT = -9999;
   private static final float MISSING_FLOAT = Float.NaN;
+
+  /**
+   * Set the number of threads used to decompress bzip2-compressed (AR2V) files. The pool is shared by the whole
+   * process. The default is 1/4 the available processors (at least 1), or the value of the system property
+   * {@code ucar.nc2.iosp.nexrad2.decodeThreads}. Work already in progress finishes on the previous pool.
+   *
+   * @param threads number of decode threads; 0 decompresses on the thread that opens the file
+   */
+  public static void setDecodeThreads(int threads) {
+    if (threads < 0) {
+      throw new IllegalArgumentException("threads must be >= 0: " + threads);
+    }
+    Level2DecodePool.setThreads(threads);
+  }
+
+  /**
+   * Stop the threads used to decompress bzip2-compressed (AR2V) files. Applications that load netCDF-Java inside a
+   * JVM that keeps running after they stop, such as webapps in a servlet container, should call this when they stop.
+   * Opens still waiting for decompression fail with an IOException. It is safe to call if no file was ever opened,
+   * and more than once; a later open starts a new pool. Applications that end by exiting the JVM need not call it.
+   */
+  public static void shutdownDecodePool() {
+    Level2DecodePool.shutdown();
+  }
 
   static private boolean isNEXRAD2Format(String format) {
     // somewhat duplicated in Nexrad2RadialAdapter - so if changing something here, also

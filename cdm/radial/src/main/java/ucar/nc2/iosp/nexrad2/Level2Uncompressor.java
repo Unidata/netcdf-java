@@ -7,13 +7,9 @@ package ucar.nc2.iosp.nexrad2;
 
 import ucar.nc2.util.DiskCache;
 import ucar.unidata.io.RandomAccessFile;
-import ucar.unidata.io.bzip2.BZip2ReadException;
-import ucar.unidata.io.bzip2.CBZip2InputStream;
 import java.io.BufferedOutputStream;
-import java.io.ByteArrayInputStream;
 import java.io.EOFException;
 import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.io.OutputStream;
@@ -28,10 +24,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 /**
  * Produces the uncompressed ({@code .uncompress}) cache file for a bzip2-compressed AR2V file.
  * <p>
- * Concurrent requests for the same file within one JVM share a single decompression: the first caller does the work
- * and the others wait for it. The file is written under a temporary name in the same directory and renamed into
- * place when complete, so a cache file that exists under its final name is always complete, even when several
- * processes share the cache directory.
+ * Concurrent requests for the same file within one JVM share a single decompression. The file is written
+ * under a temporary name in the same directory and renamed into place when complete, so a cache file that
+ * exists under its final name is always complete.
  */
 final class Level2Uncompressor {
   private static final org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Level2Uncompressor.class);
@@ -124,17 +119,17 @@ final class Level2Uncompressor {
     decompressions.incrementAndGet();
     File tmp = File.createTempFile(ufile.getName() + ".", ".tmp", ufile.getAbsoluteFile().getParentFile());
     try {
-      try (OutputStream out = new BufferedOutputStream(new FileOutputStream(tmp), OUTPUT_BUFFER_SIZE)) {
+      try (OutputStream out = new BufferedOutputStream(Files.newOutputStream(tmp.toPath()), OUTPUT_BUFFER_SIZE)) {
         decompress(compressed, out);
       }
       publish(tmp, ufile);
       if (log.isDebugEnabled()) {
-        log.debug("made uncompressed file= " + ufile.getPath());
+          log.debug("made uncompressed file= {}", ufile.getPath());
       }
     } finally {
       // nothing to do after a successful rename; otherwise don't leave a partial file around
       if (tmp.exists() && !tmp.delete()) {
-        log.warn("failed to delete temporary uncompressed file " + tmp.getPath());
+          log.warn("failed to delete temporary uncompressed file {}", tmp.getPath());
       }
     }
   }
@@ -146,13 +141,12 @@ final class Level2Uncompressor {
     } catch (AtomicMoveNotSupportedException e) {
       if (!warnedNonAtomicMove) {
         warnedNonAtomicMove = true;
-        log.warn("Atomic rename not supported for " + ufile.getParent()
-            + "; uncompressed NEXRAD files there are moved into place non-atomically");
+          log.warn("Atomic rename not supported for {}; uncompressed NEXRAD files there are moved into place non-atomically", ufile.getParent());
       }
       Files.move(tmp.toPath(), ufile.toPath(), StandardCopyOption.REPLACE_EXISTING);
     } catch (IOException e) {
       if (isComplete(ufile)) {
-        log.debug("could not replace " + ufile.getPath() + ", using the existing file", e);
+          log.debug("could not replace {}, using the existing file", ufile.getPath(), e);
         return;
       }
       throw e;
@@ -172,30 +166,40 @@ final class Level2Uncompressor {
     }
     out.write(header);
 
-    boolean eof = false;
-    int numCompBytes;
-    byte[] ubuff = new byte[40000];
-    byte[] obuff = new byte[40000];
-    long outputSize = header.length;
+    Level2DecodePool.decode(Level2DecodePool.get(), new BlockReader(inputRaf), out);
+  }
 
-    CBZip2InputStream cbzip2 = new CBZip2InputStream();
-    while (!eof) {
+  /** Reads the length-prefixed bzip2 blocks that follow the volume header. */
+  private static final class BlockReader implements Level2DecodePool.BlockSource {
+    private final RandomAccessFile raf;
+    private boolean done;
+
+    BlockReader(RandomAccessFile raf) {
+      this.raf = raf;
+    }
+
+    @Override
+    public byte[] next() throws IOException {
+      if (done) {
+        return null;
+      }
+      int numCompBytes;
       try {
-        numCompBytes = inputRaf.readInt();
-        if (numCompBytes == -1) {
-          if (log.isDebugEnabled()) {
-            log.debug("  done: numCompBytes=-1 ");
-          }
-          break;
-        }
+        numCompBytes = raf.readInt();
       } catch (EOFException ee) {
         log.debug("got EOFException");
-        break; // assume this is ok?
+        done = true;
+        return null; // assume this is ok?
       }
-
+      if (numCompBytes == -1) {
+        if (log.isDebugEnabled()) {
+          log.debug("  done: numCompBytes=-1 ");
+        }
+        done = true;
+        return null;
+      }
       if (log.isDebugEnabled()) {
-        log.debug("reading compressed bytes " + numCompBytes + " input starts at " + inputRaf.getFilePointer()
-            + "; output starts at " + outputSize);
+          log.debug("reading compressed bytes {} input starts at {}", numCompBytes, raf.getFilePointer());
       }
 
       /*
@@ -204,37 +208,14 @@ final class Level2Uncompressor {
        */
       if (numCompBytes < 0) {
         if (log.isDebugEnabled()) {
-          log.debug("last block?" + numCompBytes);
+            log.debug("last block? {}", numCompBytes);
         }
         numCompBytes = -numCompBytes;
-        eof = true;
+        done = true;
       }
       byte[] buf = new byte[numCompBytes];
-      inputRaf.readFully(buf);
-      ByteArrayInputStream bis = new ByteArrayInputStream(buf, 2, numCompBytes - 2);
-
-      cbzip2.setStream(bis);
-      int total = 0;
-      int nread;
-      try {
-        while ((nread = cbzip2.read(ubuff)) != -1) {
-          if (total + nread > obuff.length) {
-            byte[] temp = obuff;
-            obuff = new byte[temp.length * 2];
-            System.arraycopy(temp, 0, obuff, 0, temp.length);
-          }
-          System.arraycopy(ubuff, 0, obuff, total, nread);
-          total += nread;
-        }
-        out.write(obuff, 0, total);
-        outputSize += total;
-      } catch (BZip2ReadException ioe) {
-        // skip corrupted blocks?
-        log.warn("Nexrad2IOSP.uncompress ", ioe);
-      }
-      if (log.isDebugEnabled()) {
-        log.debug("  unpacked " + total + " num bytes " + (total / 2432.0) + " records; output ends at " + outputSize);
-      }
+      raf.readFully(buf);
+      return buf;
     }
   }
 }
