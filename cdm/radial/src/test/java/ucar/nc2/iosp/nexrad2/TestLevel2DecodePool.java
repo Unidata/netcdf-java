@@ -12,6 +12,7 @@ import org.junit.Rule;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.junit.rules.TemporaryFolder;
+import ucar.nc2.util.DiskCache;
 import ucar.unidata.io.RandomAccessFile;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
@@ -114,6 +115,61 @@ public class TestLevel2DecodePool {
   @Test
   public void negativeThreadCountIsRejected() {
     assertThrows(IllegalArgumentException.class, () -> Nexrad2IOServiceProvider.setDecodeThreads(-1));
+  }
+
+  @Test
+  public void reusesFreshCache() throws IOException {
+    File compressed = copyOfSource("fresh-cache");
+    int decompressionsBefore = Level2Uncompressor.decompressions.get();
+
+    Level2Uncompressor.Result first = uncompress(compressed);
+    Level2Uncompressor.Result second = uncompress(compressed);
+
+    assertThat(first.created).isTrue();
+    assertThat(second.created).isFalse();
+    assertThat(Level2Uncompressor.decompressions.get()).isEqualTo(decompressionsBefore + 1);
+  }
+
+  @Test
+  public void redecompressesWhenSourceIsNewerThanCache() throws IOException {
+    File compressed = copyOfSource("stale-cache");
+    long sourceModified = System.currentTimeMillis() - 10_000;
+    assertThat(compressed.setLastModified(sourceModified)).isTrue();
+
+    Level2Uncompressor.Result first = uncompress(compressed);
+    assertThat(first.created).isTrue();
+    assertThat(first.file.setLastModified(sourceModified - 1_000)).isTrue();
+
+    Level2Uncompressor.Result second = uncompress(compressed);
+
+    assertThat(second.created).isTrue();
+    assertThat(second.file.lastModified()).isAtLeast(sourceModified);
+  }
+
+  @Test
+  public void redecompressesStaleCacheInDiskCacheRoot() throws IOException {
+    String previousRoot = DiskCache.getRootDirectory();
+    File cacheRoot = tempFolder.newFolder("disk-cache-root");
+    try {
+      DiskCache.setRootDirectory(cacheRoot.getAbsolutePath());
+      DiskCache.setCachePolicy(true);
+
+      File compressed = copyOfSource("stale-cache-in-root");
+      long sourceModified = System.currentTimeMillis() - 10_000;
+      assertThat(compressed.setLastModified(sourceModified)).isTrue();
+
+      Level2Uncompressor.Result first = uncompress(compressed);
+      assertThat(first.created).isTrue();
+      assertThat(first.file.setLastModified(sourceModified - 1_000)).isTrue();
+
+      Level2Uncompressor.Result second = uncompress(compressed);
+
+      assertThat(second.created).isTrue();
+      assertThat(second.file.lastModified()).isAtLeast(sourceModified);
+    } finally {
+      DiskCache.setCachePolicy(false);
+      DiskCache.setRootDirectory(previousRoot);
+    }
   }
 
   private static void blockUntil(CountDownLatch decoding, CountDownLatch release) {

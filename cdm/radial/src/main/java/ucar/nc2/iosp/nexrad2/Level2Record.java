@@ -514,8 +514,19 @@ public class Level2Record {
   private static List<String> missingProductWarned = new ArrayList<>();
 
   public static Level2Record factory(RandomAccessFile din, int record, long message_offset31) throws IOException {
+    return factory(din, record, message_offset31, din.length());
+  }
+
+  /**
+   * Read a record, or return null if it starts at or past the end of the file.
+   *
+   * @param fileLength length of {@code din}. Passing it in avoids a file system call for each record when
+   *        scanning a whole file.
+   */
+  public static Level2Record factory(RandomAccessFile din, int record, long message_offset31, long fileLength)
+      throws IOException {
     long offset = record * RADAR_DATA_SIZE + FILE_HEADER_SIZE + message_offset31;
-    if (offset >= din.length())
+    if (offset >= fileLength)
       return null;
     else
       return new Level2Record(din, record, message_offset31);

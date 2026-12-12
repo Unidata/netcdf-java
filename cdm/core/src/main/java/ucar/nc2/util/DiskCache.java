@@ -168,6 +168,27 @@ public class DiskCache {
   }
 
   /**
+   * Get an existing file at the location selected by the standard policy, without creating or touching it.
+   *
+   * @param fileLocation normal file location
+   * @return the existing file, or null if no candidate exists
+   */
+  public static File peekFileStandardPolicy(String fileLocation) {
+    if (standardPolicy) {
+      File cacheFile = new File(makeCachePath(fileLocation));
+      return cacheFile.exists() ? cacheFile : null;
+    }
+
+    File normalFile = new File(fileLocation);
+    if (normalFile.exists()) {
+      return normalFile;
+    }
+
+    File cacheFile = new File(makeCachePath(fileLocation));
+    return cacheFile.exists() ? cacheFile : null;
+  }
+
+  /**
    * Get a File if it exists. If not, get a File that can be written to.
    * If alwaysInCache, look only in the cache, otherwise, look in the "normal" location first,
    * then in the cache.

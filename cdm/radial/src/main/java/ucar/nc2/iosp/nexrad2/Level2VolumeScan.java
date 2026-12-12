@@ -44,6 +44,12 @@ public class Level2VolumeScan {
   static final String AR2V0007 = "AR2V0007";
 
   private static org.slf4j.Logger log = org.slf4j.LoggerFactory.getLogger(Level2VolumeScan.class);
+
+  /**
+   * Read buffer size used while scanning the records of a file.
+   * 256 KB was faster than both 64 KB and 1 MB, especially with concurrent opens.
+   */
+  static int scanBufferSize = 256 * 1024;
   ////////////////////////////////////////////////////////////////////////////////////
 
   // Data file
@@ -125,7 +131,8 @@ public class Level2VolumeScan {
       raf.skipBytes(4);
       String BZ = raf.readString(2);
       if (BZ.equals("BZ")) {
-        // concurrent opens of the same file share one decompression; an existing cache file is always complete
+        // concurrent opens of the same file share one decompression.
+        // note: the cache file will be refreshed if older than the source.
         Level2Uncompressor.Result uncompressed = Level2Uncompressor.ensureUncompressed(raf);
         String upath = uncompressed.file.getPath();
         RandomAccessFile uraf;
@@ -154,72 +161,90 @@ public class Level2VolumeScan {
     List<Level2Record> highDiffPhase = new ArrayList<>();
     List<Level2Record> highCorreCoefficient = new ArrayList<>();
 
+    // use a larger buffer for the scan
+    // this is restored after the scan
+    long fileLength = raf.length();
+    int savedBufferSize = raf.getBufferSize();
+    int bufferSize = (int) Math.min(scanBufferSize, fileLength);
+    boolean resized = bufferSize > savedBufferSize;
+    if (resized) {
+      raf.setBufferSize(bufferSize);
+      raf.order(RandomAccessFile.BIG_ENDIAN);
+    }
     long message_offset31 = 0;
-    int recno = 0;
-    while (true) {
+    try {
+      int recno = 0;
+      while (true) {
 
-      Level2Record r = Level2Record.factory(raf, recno++, message_offset31);
-      if (r == null) {
-        break;
-      }
-      if (showData) {
-        r.dump2(System.out);
-      }
-      // skip non-data messages
-      if (r.message_type == 31) {
-        message_offset31 = message_offset31 + (r.message_size * 2 + 12 - 2432);
-      }
+        Level2Record r = Level2Record.factory(raf, recno++, message_offset31, fileLength);
+        if (r == null) {
+          break;
+        }
+        if (showData) {
+          r.dump2(System.out);
+        }
+        // skip non-data messages
+        if (r.message_type == 31) {
+          message_offset31 = message_offset31 + (r.message_size * 2 + 12 - 2432);
+        }
 
-      if (r.message_type != 1 && r.message_type != 31) {
-        if (showMessages) {
-          r.dumpMessage(System.out);
+        if (r.message_type != 1 && r.message_type != 31) {
+          if (showMessages) {
+            r.dumpMessage(System.out);
+          }
+          continue;
         }
-        continue;
-      }
 
-      // some global params
-      if (vcp == 0) {
-        vcp = r.vcp;
-      }
-      if (first == null) {
-        first = r;
-      }
-      last = r;
+        // some global params
+        if (vcp == 0) {
+          vcp = r.vcp;
+        }
+        if (first == null) {
+          first = r;
+        }
+        last = r;
 
-      if (runCheck && !r.checkOk()) {
-        continue;
-      }
+        if (runCheck && !r.checkOk()) {
+          continue;
+        }
 
-      if (r.hasReflectData) {
-        reflectivity.add(r);
-      }
-      if (r.hasDopplerData) {
-        doppler.add(r);
-      }
+        if (r.hasReflectData) {
+          reflectivity.add(r);
+        }
+        if (r.hasDopplerData) {
+          doppler.add(r);
+        }
 
-      if (r.message_type == 31) {
-        if (r.hasHighResREFData) {
-          highReflectivity.add(r);
+        if (r.message_type == 31) {
+          if (r.hasHighResREFData) {
+            highReflectivity.add(r);
+          }
+          if (r.hasHighResVELData) {
+            highVelocity.add(r);
+          }
+          if (r.hasHighResSWData) {
+            highSpectrum.add(r);
+          }
+          if (r.hasHighResZDRData) {
+            highDiffReflectivity.add(r);
+          }
+          if (r.hasHighResPHIData) {
+            highDiffPhase.add(r);
+          }
+          if (r.hasHighResRHOData) {
+            highCorreCoefficient.add(r);
+          }
         }
-        if (r.hasHighResVELData) {
-          highVelocity.add(r);
-        }
-        if (r.hasHighResSWData) {
-          highSpectrum.add(r);
-        }
-        if (r.hasHighResZDRData) {
-          highDiffReflectivity.add(r);
-        }
-        if (r.hasHighResPHIData) {
-          highDiffPhase.add(r);
-        }
-        if (r.hasHighResRHOData) {
-          highCorreCoefficient.add(r);
+
+        if ((cancelTask != null) && cancelTask.isCancel()) {
+          return;
         }
       }
-
-      if ((cancelTask != null) && cancelTask.isCancel()) {
-        return;
+    } finally {
+      if (resized) {
+        // setBufferSize also resets the file position and byte order
+        raf.setBufferSize(savedBufferSize);
+        raf.order(RandomAccessFile.BIG_ENDIAN);
       }
     }
     if (debugRadials) {
