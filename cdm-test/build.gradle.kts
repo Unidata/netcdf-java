@@ -48,7 +48,7 @@ if (testVersions is List<*>) {
   testVersions.forEach {
     tasks.register<Test>(
       if (it == project.extra["project.minimumJdkVersion"]) "testIndexCreation"
-      else "testIndexCreation${it}"
+      else "testIndexCreation${it}",
     ) {
       group = "Verification"
       testClassesDirs = sourceSets.test.get().output.classesDirs
@@ -58,7 +58,7 @@ if (testVersions is List<*>) {
       javaLauncher.set(
         project.javaToolchains.launcherFor {
           languageVersion = JavaLanguageVersion.of(it.toString().toInt())
-        }
+        },
       )
       dependsOn(tasks.classes, tasks.testClasses)
     }

@@ -51,7 +51,7 @@ val fetchNativeResources =
                 "  Expected: %s\n  Actual: %s\n",
               expectedChecksum,
               actualChecksum,
-            )
+            ),
           )
         }
       }

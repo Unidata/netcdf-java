@@ -22,7 +22,7 @@ dependencies {
     jacocoAggregation(project(":cdm-test"))
   } else {
     logger.error(
-      "Cannot access the list of public artifacts. The project-wide code coverage report will be incomplete!"
+      "Cannot access the list of public artifacts. The project-wide code coverage report will be incomplete!",
     )
   }
 }

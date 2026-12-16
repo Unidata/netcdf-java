@@ -117,10 +117,10 @@ uberJarTasks.forEach {
       resource = "project.properties"
     }
     transform<
-      com.github.jengelman.gradle.plugins.shadow.transformers.ApacheLicenseResourceTransformer
+      com.github.jengelman.gradle.plugins.shadow.transformers.ApacheLicenseResourceTransformer,
     >()
     transform<
-      com.github.jengelman.gradle.plugins.shadow.transformers.ApacheNoticeResourceTransformer
+      com.github.jengelman.gradle.plugins.shadow.transformers.ApacheNoticeResourceTransformer,
     >()
     mergeServiceFiles()
     filesMatching("logback.xml") {

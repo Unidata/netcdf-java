@@ -15,8 +15,8 @@ description = "The Unidata netCDF-Java library (aka CDM)."
 // and run ./gradlew wrapper twice
 tasks.wrapper {
   distributionType = Wrapper.DistributionType.BIN
-  gradleVersion = "9.7.1"
-  distributionSha256Sum = "acd53f1edaf02f1a8ff99879f8a34b302661a057d9b063ae9e35b552f804d20a"
+  gradleVersion = "9.9.4"
+  distributionSha256Sum = "b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b"
 }
 
 spotless {
@@ -38,7 +38,7 @@ tasks.register("buildPublicArtifacts") {
     dependsOn(publicArtifacts.map { ":$it:jar" })
   } else {
     logger.error(
-      "Cannot access the list of public artifacts. The project-wide code coverage report will be incomplete!"
+      "Cannot access the list of public artifacts. The project-wide code coverage report will be incomplete!",
     )
   }
   dependsOn(":uber-jars:buildNetcdfAll", ":uber-jars:buildToolsUI", ":uber-jars:buildNcIdv")

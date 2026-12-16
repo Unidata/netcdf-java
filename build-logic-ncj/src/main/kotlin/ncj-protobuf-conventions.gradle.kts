@@ -14,6 +14,6 @@ protobuf.protoc { artifact = libCatalog.findLibrary("protobuf-protoc").get().get
 
 tasks.withType(JacocoReport::class.java).configureEach {
   classDirectories.setFrom(
-    sourceSets.main.get().output.asFileTree.matching { exclude("**/generated/**") }
+    sourceSets.main.get().output.asFileTree.matching { exclude("**/generated/**") },
   )
 }

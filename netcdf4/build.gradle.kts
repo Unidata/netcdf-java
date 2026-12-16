@@ -70,7 +70,7 @@ if (testVersions is List<*>) {
     val unloadedTest =
       tasks.register<Test>(
         if (it == project.extra["project.minimumJdkVersion"]) "unloadedTest"
-        else "unloadedTest${it}"
+        else "unloadedTest${it}",
       ) {
         description = "Runs tests with netCDF-C unloaded using Java ${it}."
         group = "verification"
@@ -80,7 +80,7 @@ if (testVersions is List<*>) {
         javaLauncher.set(
           project.javaToolchains.launcherFor {
             languageVersion = JavaLanguageVersion.of(it.toString().toInt())
-          }
+          },
         )
       }
     if (it == project.extra["project.minimumJdkVersion"]) {
