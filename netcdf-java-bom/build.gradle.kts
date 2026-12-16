@@ -18,7 +18,7 @@ dependencies {
       publicArtifacts.forEach { api(project(it.toString())) }
     } else {
       logger.error(
-        "Cannot access the list of public artifacts. netcdf-java-bom will be incomplete!"
+        "Cannot access the list of public artifacts. netcdf-java-bom will be incomplete!",
       )
     }
   }
