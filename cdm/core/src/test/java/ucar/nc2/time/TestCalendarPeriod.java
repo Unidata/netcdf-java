@@ -2,7 +2,7 @@ package ucar.nc2.time;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.time.CalendarPeriod.Field;
 
 public class TestCalendarPeriod {

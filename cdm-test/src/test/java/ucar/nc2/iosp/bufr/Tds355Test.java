@@ -1,8 +1,7 @@
 package ucar.nc2.iosp.bufr;
 
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Variable;
@@ -14,14 +13,14 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class Tds355Test {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   File supportDir = new File(TestDir.testdataDir, "support");
   File tds355Dir = new File(supportDir, "TDS-355");
 
-  @Ignore("cant deal with BUFR at the moment")
+  @Disabled("cant deal with BUFR at the moment")
   @Test
   public void testTds355() throws IOException {
     File example = new File(tds355Dir, "iasi_20110513_045057_metopa_23676_eps_o.l1_bufr");

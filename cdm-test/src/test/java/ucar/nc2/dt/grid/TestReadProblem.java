@@ -4,8 +4,7 @@
  */
 package ucar.nc2.dt.grid;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
@@ -13,7 +12,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 public class TestReadProblem {
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void doOne() throws Exception {
     TestReadandCount.doOne(TestDir.cdmUnitTestDir + "formats/grib2/", "eta218.wmo", 57, 16, 20, 11);
   }

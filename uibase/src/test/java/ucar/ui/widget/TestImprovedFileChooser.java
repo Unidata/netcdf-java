@@ -4,7 +4,7 @@ import java.awt.Dimension;
 import java.awt.HeadlessException;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestImprovedFileChooser {
 

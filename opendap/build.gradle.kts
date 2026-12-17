@@ -34,11 +34,10 @@ dependencies {
   testImplementation(project(":cdm-test-utils"))
 
   testImplementation(ncjLibs.google.truth)
-  testImplementation(ncjLibs.pragmatists.junitparams)
-
-  testCompileOnly(ncjLibs.junit4)
+  testImplementation(ncjLibs.junit5.jupiterApi)
+  testImplementation(ncjLibs.junit5.jupiterParams)
 
   testRuntimeOnly(ncjLibs.junit5.platformLauncher)
-  testRuntimeOnly(ncjLibs.junit5.vintageEngine)
+  testRuntimeOnly(ncjLibs.junit5.jupiterEngine)
   testRuntimeOnly(ncjLibs.logback.classic)
 }

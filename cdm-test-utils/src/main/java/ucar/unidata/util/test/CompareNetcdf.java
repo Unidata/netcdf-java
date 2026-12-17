@@ -7,7 +7,7 @@
 
 package ucar.unidata.util.test;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import ucar.nc2.dataset.VariableEnhanced;
 import ucar.nc2.*;
 import ucar.ma2.*;
@@ -313,8 +313,8 @@ public class CompareNetcdf {
   }
 
   private static void compareData(Array data1, Array data2, boolean checkType) {
-    Assert.assertEquals("data size", data1.getSize(), data2.getSize());
-    Assert.assertEquals("data unsigned", data1.isUnsigned(), data2.isUnsigned());
+    Assertions.assertEquals(data1.getSize(), data2.getSize(), "data size");
+    Assertions.assertEquals(data1.isUnsigned(), data2.isUnsigned(), "data unsigned");
     if (checkType)
       assert data1.getElementType() == data2.getElementType() : data1.getElementType() + "!=" + data2.getElementType();
     DataType dt = DataType.getType(data1);

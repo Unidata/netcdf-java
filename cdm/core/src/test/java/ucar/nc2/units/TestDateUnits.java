@@ -4,8 +4,8 @@
  */
 package ucar.nc2.units;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.Assert2;
@@ -130,8 +130,8 @@ public class TestDateUnits {
     logger.debug("{} == {}", unitStr, tsu);
     // We gave no explicit offset value for our unit, so "1" is assumed.
     // Offset value is always converted to seconds. 1 day == 86400 seconds.
-    Assert.assertEquals("second", bu.getUnitName().getName());
-    Assert.assertEquals(86400.0, su.getScale(), 0);
+    Assertions.assertEquals("second", bu.getUnitName().getName());
+    Assertions.assertEquals(86400.0, su.getScale(), 0);
 
 
     unitStr = "1 days since 2009-06-14 04:00:00 +00:00";
@@ -142,8 +142,8 @@ public class TestDateUnits {
     logger.debug("{} == {}", unitStr, tsu);
     // Explicit offset value of "1 days".
     // Offset value is always converted to seconds. 1 day == 86400 seconds.
-    Assert.assertEquals("second", bu.getUnitName().getName());
-    Assert.assertEquals(86400.0, su.getScale(), 0);
+    Assertions.assertEquals("second", bu.getUnitName().getName());
+    Assertions.assertEquals(86400.0, su.getScale(), 0);
 
 
     unitStr = "3 days since 2009-06-14 04:00:00 +00:00";
@@ -154,8 +154,8 @@ public class TestDateUnits {
     logger.debug("{} == {}", unitStr, tsu);
     // Explicit offset value of "3 days".
     // Offset value is always converted to seconds. 3 days == 259200 seconds.
-    Assert.assertEquals("second", bu.getUnitName().getName());
-    Assert.assertEquals(259200.0, su.getScale(), 0);
+    Assertions.assertEquals("second", bu.getUnitName().getName());
+    Assertions.assertEquals(259200.0, su.getScale(), 0);
   }
 
   // Assert that DateUnit.makeDate() == DateUnit.makeCalendarDate().toDate().
@@ -167,7 +167,7 @@ public class TestDateUnits {
 
     for (String unitSpec : unitSpecs) {
       DateUnit du = DateUnit.factory(unitSpec);
-      Assert.assertEquals(String.format("'%s' failed", unitSpec), du.makeDate(0), du.makeCalendarDate(0).toDate());
+      Assertions.assertEquals(du.makeDate(0), du.makeCalendarDate(0).toDate(), String.format("'%s' failed", unitSpec));
     }
   }
 

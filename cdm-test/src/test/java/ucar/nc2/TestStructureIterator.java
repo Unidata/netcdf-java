@@ -4,8 +4,7 @@
  */
 package ucar.nc2;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.DataType;
@@ -18,7 +17,7 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
 /** Test StructureIterator works when opened with IOSP_MESSAGE_ADD_RECORD_STRUCTURE. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestStructureIterator {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 

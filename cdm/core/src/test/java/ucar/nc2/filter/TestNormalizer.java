@@ -3,7 +3,7 @@ package ucar.nc2.filter;
 import static com.google.common.truth.Truth.assertThat;
 import static ucar.ma2.MAMath.nearlyEquals;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.ma2.IndexIterator;

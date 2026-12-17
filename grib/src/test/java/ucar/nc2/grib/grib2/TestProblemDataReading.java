@@ -6,8 +6,8 @@ package ucar.nc2.grib.grib2;
 
 import java.io.IOException;
 import java.util.Formatter;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.grib.grib2.TestGrib2Records.Callback;
 import ucar.unidata.io.RandomAccessFile;
 import ucar.unidata.util.test.TestDir;
@@ -15,7 +15,7 @@ import ucar.unidata.util.test.TestDir;
 /** Test problems reading data */
 public class TestProblemDataReading {
 
-  @Ignore
+  @Disabled
   public void compareProblemFile() throws IOException {
     String filename = TestDir.cdmUnitTestDir + "formats/grib2/gfs_4_20130830_1800_144.grb2";
     testRead(filename);

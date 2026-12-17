@@ -14,7 +14,7 @@ import com.sun.jna.Memory;
 import edu.ucar.unidata.compression.jna.libaec.LibAec.AecStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestLibAec {
 

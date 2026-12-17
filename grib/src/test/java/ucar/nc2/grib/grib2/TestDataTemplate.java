@@ -4,10 +4,8 @@
  */
 package ucar.nc2.grib.grib2;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFiles;
@@ -18,7 +16,6 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 
-@RunWith(JUnit4.class)
 public class TestDataTemplate {
   // Tests reading data using template 5.0
   @Test
@@ -28,8 +25,8 @@ public class TestDataTemplate {
       Variable var = nc.findVariable("Pixel_scene_type");
       float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
 
-      Assert.assertTrue(Float.isNaN(data[0]));
-      Assert.assertEquals(101.0, data[584 * 1237 + 632], 1e-6);
+      Assertions.assertTrue(Float.isNaN(data[0]));
+      Assertions.assertEquals(101.0, data[584 * 1237 + 632], 1e-6);
     }
   }
 
@@ -41,8 +38,8 @@ public class TestDataTemplate {
       Variable var = nc.findVariable("Total_snowfall_surface_6_Hour_Accumulation");
       float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
 
-      Assert.assertTrue(Float.isNaN(data[0]));
-      Assert.assertTrue(Float.isNaN(data[1234]));
+      Assertions.assertTrue(Float.isNaN(data[0]));
+      Assertions.assertTrue(Float.isNaN(data[1234]));
     }
   }
 
@@ -54,8 +51,8 @@ public class TestDataTemplate {
       Variable var = nc.findVariable("Total_cloud_cover_surface");
       float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
 
-      Assert.assertTrue(Float.isNaN(data[0]));
-      Assert.assertEquals(23.0, data[37 * 177 + 114], 1e-6);
+      Assertions.assertTrue(Float.isNaN(data[0]));
+      Assertions.assertEquals(23.0, data[37 * 177 + 114], 1e-6);
     }
   }
 
@@ -67,8 +64,8 @@ public class TestDataTemplate {
       Variable var = nc.findVariable("Temperature_isobaric_ens");
       float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
 
-      Assert.assertEquals(263.57705688, data[0], 1e-6);
-      Assert.assertEquals(263.70205688, data[1234], 1e-6);
+      Assertions.assertEquals(263.57705688, data[0], 1e-6);
+      Assertions.assertEquals(263.70205688, data[1234], 1e-6);
     }
   }
 
@@ -80,8 +77,8 @@ public class TestDataTemplate {
       Variable var = nc.findVariable("LowLevelCompositeReflectivity_altitude_above_msl");
       float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
 
-      Assert.assertEquals(-99., data[15], 1e-6);
-      Assert.assertEquals(18.5, data[5602228], 1e-6);
+      Assertions.assertEquals(-99., data[15], 1e-6);
+      Assertions.assertEquals(18.5, data[5602228], 1e-6);
     }
   }
 
@@ -93,8 +90,8 @@ public class TestDataTemplate {
       Variable var = nc.findVariable("Tornado_Conditional_Intensity_Groups_isobaric");
       float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
 
-      Assert.assertEquals(0.36976, data[13], 1e-5);
-      Assert.assertTrue(Double.isNaN(data[15]));
+      Assertions.assertEquals(0.36976, data[13], 1e-5);
+      Assertions.assertTrue(Double.isNaN(data[15]));
     }
   }
 
@@ -107,11 +104,11 @@ public class TestDataTemplate {
       Variable var = nc.findVariable("Water_temperature_surface");
       float[] data = (float[]) var.read().get1DJavaArray(DataType.FLOAT);
 
-      Assert.assertEquals(271.14999, data[0], 1e-4);
-      Assert.assertTrue(Float.isNaN(data[370]));
-      Assert.assertEquals(274.84995, data[382], 1e-4);
-      Assert.assertEquals(287.00009, data[2591], 1e-4);
-      Assert.assertTrue(Float.isNaN(data[2663]));
+      Assertions.assertEquals(271.14999, data[0], 1e-4);
+      Assertions.assertTrue(Float.isNaN(data[370]));
+      Assertions.assertEquals(274.84995, data[382], 1e-4);
+      Assertions.assertEquals(287.00009, data[2591], 1e-4);
+      Assertions.assertTrue(Float.isNaN(data[2663]));
     }
   }
 
@@ -130,7 +127,7 @@ public class TestDataTemplate {
     bytes[drsPos + 8] = (byte) 0xff;
     try (RandomAccessFile raf = new InMemoryRandomAccessFile("bad", bytes)) {
       Grib2Record gr = new Grib2RecordScanner(raf).next();
-      Assert.assertThrows(IllegalStateException.class, () -> gr.readData(raf));
+      Assertions.assertThrows(IllegalStateException.class, () -> gr.readData(raf));
     }
   }
 }

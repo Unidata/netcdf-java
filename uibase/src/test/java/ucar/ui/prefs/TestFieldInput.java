@@ -5,12 +5,9 @@
 
 package ucar.ui.prefs;
 
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.awt.*;
@@ -22,23 +19,22 @@ import javax.swing.*;
 import ucar.util.prefs.PreferencesExt;
 import ucar.util.prefs.XMLStore;
 
-@RunWith(JUnit4.class)
 public class TestFieldInput {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @ClassRule
-  public static TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   private static XMLStore xstore;
   private static PreferencesExt store;
 
   private Field tf, intf, d1, d2;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() {
     try {
-      xstore = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      xstore = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
     } catch (java.io.IOException e) {
     }
     store = xstore.getPreferences();

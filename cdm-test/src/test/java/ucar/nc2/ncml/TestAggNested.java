@@ -5,10 +5,7 @@
 package ucar.nc2.ncml;
 
 import static com.google.common.truth.Truth.assertThat;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Variable;
@@ -21,8 +18,7 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
 /** Test opening nested NcML with and without use of NetcdfDataset.initNetcdfFileCache. */
-@Category(NeedsCdmUnitTest.class)
-@RunWith(JUnit4.class)
+@NeedsCdmUnitTest
 public class TestAggNested {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 

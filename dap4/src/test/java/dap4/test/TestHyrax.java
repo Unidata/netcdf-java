@@ -6,12 +6,9 @@
 package dap4.test;
 
 import dap4.core.util.DapConstants;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.NetcdfDataset;
@@ -23,13 +20,14 @@ import java.util.List;
 import ucar.unidata.util.test.category.NeedsExternalResource;
 
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * This test set reads DAP4 datasets (both constrained and not)
  * from the test.opendap.org test server
  */
 
-@Category(NeedsExternalResource.class)
-@RunWith(Parameterized.class)
+@NeedsExternalResource
 public class TestHyrax extends DapTestCommon implements Dap4ManifestIF {
 
   //////////////////////////////////////////////////
@@ -97,7 +95,6 @@ public class TestHyrax extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Test Generator
 
-  @Parameterized.Parameters(name = "{index}: {0}")
   public static List<TestCaseCommon> defineTestCases() {
     assert (server != null);
     List<TestCaseCommon> testcases = new ArrayList<>();
@@ -136,21 +133,20 @@ public class TestHyrax extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Constructor(s)
 
-  public TestHyrax(TestCaseCommon tc) {
-    super();
-    this.tc = (TestCase) tc;
-  }
+  
 
   //////////////////////////////////////////////////
   // Junit test method(s)
 
-  @Before
+  @BeforeEach
   public void setup() {
     super.setup();
   }
 
-  @Test
-  public void test() throws Exception {
+  @ParameterizedTest(name = "{index}: {0}")
+  @MethodSource("defineTestCases")
+  public void test(TestCaseCommon tcParam) throws Exception {
+    this.tc = (TestCase) tcParam;
     int i, c;
     StringBuilder sb = new StringBuilder();
 
@@ -175,7 +171,7 @@ public class TestHyrax extends DapTestCommon implements Dap4ManifestIF {
       try {
         baselinecontent = readfile(tc.baseline);
       } catch (NoSuchFileException nsf) {
-        Assert.fail(tc.name + ": ***Fail: test comparison file not found: " + tc.baseline);
+        Assertions.fail(tc.name + ": ***Fail: test comparison file not found: " + tc.baseline);
       }
     }
     if (props.prop_visual) {
@@ -185,7 +181,7 @@ public class TestHyrax extends DapTestCommon implements Dap4ManifestIF {
     }
     if (!props.prop_baseline && props.prop_diff) { // compare with baseline
       System.err.println("Comparison: vs " + tc.baseline);
-      Assert.assertTrue("*** FAIL", same(getTitle(), baselinecontent, testresult));
+      Assertions.assertTrue(same(getTitle(), baselinecontent, testresult), "*** FAIL");
       System.out.println(tc.name + ": Passed");
     }
   }

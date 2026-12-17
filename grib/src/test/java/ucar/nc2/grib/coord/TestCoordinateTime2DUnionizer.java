@@ -1,7 +1,7 @@
 package ucar.nc2.grib.coord;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.grib.grib1.Grib1Record;
@@ -44,7 +44,7 @@ public class TestCoordinateTime2DUnionizer {
     else
       result.showInfo(f, new Indent(2));
 
-    Assert.assertNull(result);
+    Assertions.assertNull(result);
   }
 
   private CoordinateTime makeTimeCoordinate(CalendarDate refDate, int size, int spacing) {
@@ -73,10 +73,10 @@ public class TestCoordinateTime2DUnionizer {
     for (CoordinateTime2D coord : coords) {
       f.format("CoordinateTime2D %d%n", count++);
       CoordinateTime2D result = testUnionizer(coord);
-      Assert.assertNotNull(result);
+      Assertions.assertNotNull(result);
       result.showInfo(f, new Indent(2));
       f.format("%n%n");
-      Assert.assertTrue(result.isOrthogonal());
+      Assertions.assertTrue(result.isOrthogonal());
     }
   }
 
@@ -100,7 +100,7 @@ public class TestCoordinateTime2DUnionizer {
 
     f.format("%nUnionized Result:%n");
     result.showInfo(f, new Indent(2));
-    Assert.assertTrue(result.isOrthogonal());
+    Assertions.assertTrue(result.isOrthogonal());
   }
 
   private CoordinateTime2D testUnionizer(CoordinateTime2D coord2D) {

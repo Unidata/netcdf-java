@@ -5,11 +5,8 @@
 
 package ucar.nc2.iosp;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.time.CalendarDate;
@@ -21,13 +18,13 @@ import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 import java.util.Collection;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Tests for the UF radar format */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestRadarUF {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection metadata() {
     Object[][] data = new Object[][] {
         {"010820_2101-2107.uf", "EDOP/P1", "FLORIDAT", -85.02, 18.358, 19686.,
@@ -45,44 +42,44 @@ public class TestRadarUF {
   double lon, lat, height;
   CalendarDate start, end;
 
-  public TestRadarUF(String fname, String radarName, String siteName, double lon, double lat, double height,
-      CalendarDate start, CalendarDate end) {
-    this.fname = fname;
-    this.radarName = radarName;
-    this.siteName = siteName;
-    this.lon = lon;
-    this.lat = lat;
-    this.height = height;
-    this.start = start;
-    this.end = end;
-  }
+  
 
-  @Test
-  public void checkMetadata() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("metadata")
+  public void checkMetadata(String fname, String radarName, String siteName, double lon, double lat, double height,
+      CalendarDate start, CalendarDate end) throws IOException {
+    this.fname = fname;
+      this.radarName = radarName;
+      this.siteName = siteName;
+      this.lon = lon;
+      this.lat = lat;
+      this.height = height;
+      this.start = start;
+      this.end = end;
     String fileIn = TestDir.cdmUnitTestDir + "formats/uf/" + fname;
     try (ucar.nc2.NetcdfFile ncf = ucar.nc2.NetcdfFiles.open(fileIn)) {
       Attribute att = ncf.findGlobalAttribute("StationLongitude");
-      Assert.assertEquals(lon, att.getNumericValue().doubleValue(), 0.001);
+      Assertions.assertEquals(lon, att.getNumericValue().doubleValue(), 0.001);
 
       att = ncf.findGlobalAttribute("StationLatitude");
-      Assert.assertEquals(lat, att.getNumericValue().doubleValue(), 0.001);
+      Assertions.assertEquals(lat, att.getNumericValue().doubleValue(), 0.001);
 
       att = ncf.findGlobalAttribute("StationElevationInMeters");
-      Assert.assertEquals(height, att.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(height, att.getNumericValue().doubleValue(), 0.1);
 
       att = ncf.findGlobalAttribute("instrument_name");
-      Assert.assertEquals(radarName, att.getStringValue());
+      Assertions.assertEquals(radarName, att.getStringValue());
 
       att = ncf.findGlobalAttribute("site_name");
-      Assert.assertEquals(siteName, att.getStringValue());
+      Assertions.assertEquals(siteName, att.getStringValue());
 
       att = ncf.findGlobalAttribute("time_coverage_start");
       CalendarDate date = CalendarDate.parseISOformat(null, att.getStringValue());
-      Assert.assertEquals(start, date);
+      Assertions.assertEquals(start, date);
 
       att = ncf.findGlobalAttribute("time_coverage_end");
       date = CalendarDate.parseISOformat(null, att.getStringValue());
-      Assert.assertEquals(end, date);
+      Assertions.assertEquals(end, date);
     }
   }
 }

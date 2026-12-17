@@ -13,13 +13,10 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.inventory.CollectionUpdateType;
@@ -27,7 +24,8 @@ import thredds.inventory.MFile;
 import thredds.inventory.s3.MFileS3;
 import ucar.nc2.util.DiskCache2;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestGribIndexLocationS3 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -35,7 +33,6 @@ public class TestGribIndexLocationS3 {
   private static final String S3_DIR_WITHOUT_INDEX = BUCKET + "?" + "test-grib-without-index/";
   private static final String FRAGMENT = "#delimiter=/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     return Arrays.asList(new Object[][] {
 
@@ -50,34 +47,34 @@ public class TestGribIndexLocationS3 {
     });
   }
 
-  private final String filename;
-  private final String indexFilename;
-  private final boolean isGrib1;
+  private String filename;
+  private String indexFilename;
+  private boolean isGrib1;
 
-  public TestGribIndexLocationS3(String filename, String fragment) {
-    this.filename = filename + fragment;
-    this.indexFilename = GribIndex.makeIndexFileName(filename);
-    this.isGrib1 = filename.endsWith(".grib1");
-  }
+  
 
-  @Rule
-  public final TemporaryFolder tempCacheFolder = new TemporaryFolder();
+  @TempDir
+  public File tempCacheFolder;
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Before
+  @BeforeEach
   public void setCacheLocation() {
-    System.getProperties().setProperty("nj22.cache", tempCacheFolder.getRoot().getPath());
+    System.getProperties().setProperty("nj22.cache", tempCacheFolder.getPath());
   }
 
-  @After
+  @AfterEach
   public void unsetCacheLocation() {
     System.clearProperty("nj22.cache");
   }
 
-  @Test
-  public void shouldCreateIndexInDefaultCache() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldCreateIndexInDefaultCache(String filename, String fragment) throws IOException {
+    this.filename = filename + fragment;
+      this.indexFilename = GribIndex.makeIndexFileName(filename);
+      this.isGrib1 = filename.endsWith(".grib1");
     final DiskCache2 diskCache = useCache(true);
 
     // Check that index file does not exist
@@ -94,8 +91,12 @@ public class TestGribIndexLocationS3 {
     assertThat(diskCache.getCacheFile(GribIndex.makeIndexFileName(s3File.getPath())).exists()).isTrue();
   }
 
-  @Test
-  public void shouldReuseCachedIndex() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldReuseCachedIndex(String filename, String fragment) throws IOException {
+    this.filename = filename + fragment;
+      this.indexFilename = GribIndex.makeIndexFileName(filename);
+      this.isGrib1 = filename.endsWith(".grib1");
     final DiskCache2 diskCache = useCache(true);
 
     final MFile s3File = new MFileS3(S3_DIR_WITHOUT_INDEX + filename);

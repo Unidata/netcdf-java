@@ -5,10 +5,7 @@
 
 package ucar.nc2.iosp.hdf4;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Group;
@@ -22,12 +19,12 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+@NeedsCdmUnitTest
 public class TestH4eosRdAll {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() throws IOException {
     Collection<Object[]> filenames = new ArrayList<>();
 
@@ -35,7 +32,7 @@ public class TestH4eosRdAll {
       H4EosFileFilter ff = new H4EosFileFilter();
       TestDir.actOnAllParameterized(TestH4eos.testDir, ff, filenames);
     } catch (IOException e) {
-      // JUnit *always* executes a test class's @Parameters method, even if it won't subsequently run the class's tests
+      // JUnit *always* executes a test class's method, even if it won't subsequently run the class's tests
       // due to an @Category exclusion. Therefore, we must not let it throw an exception, or else we'll get a build
       // failure. Instead, we return a collection containing a nonsense value (to wit, the exception message).
       //
@@ -56,12 +53,12 @@ public class TestH4eosRdAll {
 
   String filename;
 
-  public TestH4eosRdAll(String filename) {
-    this.filename = filename;
-  }
+  
 
-  @Test
-  public void testForStructMetadata() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testForStructMetadata(String filename) throws IOException {
+    this.filename = filename;
     System.out.printf("TestH4eosReadAll %s%n", filename);
     try (NetcdfFile ncfile = NetcdfFile.open(filename)) {
       Group root = ncfile.getRootGroup();

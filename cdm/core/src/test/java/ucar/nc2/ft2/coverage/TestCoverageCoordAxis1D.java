@@ -1,6 +1,6 @@
 package ucar.nc2.ft2.coverage;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.constants.AxisType;
 import ucar.nc2.time.CalendarDate;

@@ -15,35 +15,32 @@ import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.experimental.runners.Enclosed;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import thredds.inventory.MFiles;
 
-@RunWith(Enclosed.class)
 public class TestGcMFile {
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
-  @RunWith(Parameterized.class)
-  public static class TestGcMFileParameterized {
+  @Nested
+  @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+  class TestGcMFileParameterized {
 
-    @Parameterized.Parameters(name = "{0}")
-    public static List<Integer> getTestParameters() {
+    public List<Integer> getTestParameters() {
       return Arrays.asList(0, 1, 60000, 100000);
     }
 
-    @Parameterized.Parameter()
-    public int expectedSize;
-
-    @Test
-    public void shouldWriteFileToStream() throws IOException {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldWriteFileToStream(int expectedSize) throws IOException {
       final File file = createTemporaryFile(expectedSize);
-      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getRoot().getPath()), file.getName(),
+      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(),
           file.lastModified(), file.length(), 0);
 
       final long length = mFile.getLength();
@@ -55,10 +52,11 @@ public class TestGcMFile {
       assertThat(outputStream.toByteArray()).isEqualTo(Files.readAllBytes(file.toPath()));
     }
 
-    @Test
-    public void shouldWritePartialFileToStream() throws IOException {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldWritePartialFileToStream(int expectedSize) throws IOException {
       final File file = createTemporaryFile(expectedSize);
-      GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getRoot().getPath()), file.getName(), file.lastModified(),
+      GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(), file.lastModified(),
           file.length(), 0);
 
       final long length = mFile.getLength();
@@ -84,25 +82,26 @@ public class TestGcMFile {
     }
   }
 
-  public static class TestGcMFileNonParameterized {
+  @Nested
+  class TestGcMFileNonParameterized {
     @Test
     public void shouldReturnTrueForExistingFile() throws IOException {
       final File file = createTemporaryFile(0);
-      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getRoot().getPath()), file.getName(),
+      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(),
           file.lastModified(), file.length(), 0);
       assertThat(mFile.exists()).isEqualTo(true);
     }
 
     @Test
     public void shouldReturnFalseForNonExistingFile() {
-      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getRoot().getPath()), "notARealFile", 0, 0, 0);
+      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), "notARealFile", 0, 0, 0);
       assertThat(mFile.exists()).isEqualTo(false);
     }
 
     @Test
     public void shouldGetInputStream() throws IOException {
       final File file = createTemporaryFile(1);
-      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getRoot().getPath()), file.getName(),
+      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(),
           file.lastModified(), file.length(), 0);
       try (final InputStream inputStream = mFile.getInputStream()) {
         assertThat(inputStream.read()).isNotEqualTo(-1);
@@ -112,7 +111,7 @@ public class TestGcMFile {
 
 
   private static File createTemporaryFile(int size) throws IOException {
-    final File tempFile = tempFolder.newFile();
+    final File tempFile = File.createTempFile("temp", null, tempFolder);
 
     byte[] bytes = new byte[size];
     new Random().nextBytes(bytes);

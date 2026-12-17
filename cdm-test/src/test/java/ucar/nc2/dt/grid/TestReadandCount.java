@@ -4,9 +4,6 @@
  */
 package ucar.nc2.dt.grid;
 
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.CoordinateAxis;
@@ -18,10 +15,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Iterator;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Count geogrid objects - sanity check when anything changes. */
 
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestReadandCount {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -30,7 +28,6 @@ public class TestReadandCount {
   private static String grib1dir = TestDir.cdmUnitTestDir + "formats/grib1/";
   private static String grib2dir = TestDir.cdmUnitTestDir + "formats/grib2/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -109,17 +106,12 @@ public class TestReadandCount {
   String dir, name;
   int ngrids, ncoordSys, ncoordAxes, nVertCooordAxes;
 
-  public TestReadandCount(String dir, String name, int ngrids, int ncoordSys, int ncoordAxes, int nVertCooordAxes) {
-    this.dir = dir;
-    this.name = name;
-    this.ngrids = ngrids;
-    this.ncoordSys = ncoordSys;
-    this.ncoordAxes = ncoordAxes;
-    this.nVertCooordAxes = nVertCooordAxes;
-  }
+  
 
-  @org.junit.Test
-  public void openAsGridAndCount() throws Exception {
+  @ParameterizedTest(name = "{0}{1}")
+  @MethodSource("getTestParameters")
+  public void openAsGridAndCount(String dir, String name, int ngrids, int ncoordSys, int ncoordAxes,
+      int nVertCooordAxes) throws Exception {
     doOne(dir, name, ngrids, ncoordSys, ncoordAxes, nVertCooordAxes);
   }
 

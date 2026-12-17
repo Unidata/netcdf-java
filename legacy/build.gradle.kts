@@ -28,9 +28,9 @@ dependencies {
 
   testImplementation(project(":cdm-test-utils"))
 
-  testCompileOnly(ncjLibs.junit4)
+  testImplementation(ncjLibs.junit5.jupiterApi)
 
   testRuntimeOnly(ncjLibs.junit5.platformLauncher)
-  testRuntimeOnly(ncjLibs.junit5.vintageEngine)
+  testRuntimeOnly(ncjLibs.junit5.jupiterEngine)
   testRuntimeOnly(ncjLibs.logback.classic)
 }

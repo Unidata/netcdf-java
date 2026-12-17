@@ -35,10 +35,8 @@ xmlbeans = "3.1.0"
 commons-compress = "1.28.0"
 commons-io = "2.22.0"
 jsoup = "1.23.2"
-junit4 = "4.13.2"
 junit5 = "5.14.5"
-junitparams = "1.0.5"
-mockito-core = "2.28.2"
+mockito = "4.11.0"
 testcontainers = "1.21.4"
 truth = "1.4.5"
 
@@ -101,13 +99,14 @@ xmlbeans = { module = "org.apache.xmlbeans:xmlbeans", version.ref = "xmlbeans"}
 commons-compress = { module = "org.apache.commons:commons-compress", version.ref = "commons-compress" }
 commons-io = { module = "commons-io:commons-io", version.ref = "commons-io" }
 google-truth = { module = "com.google.truth:truth", version.ref = "truth" }
-junit4 = { module = "junit:junit", version.ref = "junit4" }
 junit5-bom = { module = "org.junit:junit-bom", version.ref = "junit5" }
-junit5-vintageEngine = { module = "org.junit.vintage:junit-vintage-engine" }
+junit5-jupiterApi = { module = "org.junit.jupiter:junit-jupiter-api" }
+junit5-jupiterEngine = { module = "org.junit.jupiter:junit-jupiter-engine" }
+junit5-jupiterParams = { module = "org.junit.jupiter:junit-jupiter-params" }
 junit5-platformLauncher = { module = "org.junit.platform:junit-platform-launcher" } # version controlled by gradle?
-mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito-core" }
+mockito-core = { module = "org.mockito:mockito-core", version.ref = "mockito" }
+mockito-junitJupiter = { module = "org.mockito:mockito-junit-jupiter", version.ref = "mockito" }
 testcontainers = { module = "org.testcontainers:testcontainers", version.ref = "testcontainers" }
-pragmatists-junitparams = { module = "pl.pragmatists:JUnitParams", version.ref = "junitparams" }
 
 # runtime only
 logback-classic = { module = "ch.qos.logback:logback-classic", version.ref = "logback-classic" }

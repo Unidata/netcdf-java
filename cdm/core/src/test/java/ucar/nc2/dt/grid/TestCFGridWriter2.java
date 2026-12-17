@@ -1,10 +1,9 @@
 package ucar.nc2.dt.grid;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -26,11 +25,11 @@ import ucar.unidata.util.test.TestDir;
 public class TestCFGridWriter2 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
   GridDataset gds = null;
 
-  @Before
+  @BeforeEach
   public void readDataset() {
     String fileIn = TestDir.cdmLocalTestDataDir + "testCFGridWriter.nc4";
     try {
@@ -42,7 +41,7 @@ public class TestCFGridWriter2 {
 
   @Test
   public void testNullLatLonRect() throws IOException {
-    String location = tempFolder.newFile().getAbsolutePath();
+    String location = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     List<String> gridList = new ArrayList<>();
     gridList.add("Temperature_surface");
@@ -69,7 +68,7 @@ public class TestCFGridWriter2 {
     int stride_time = 1;
     int horizStride = 1;
 
-    File outFile = tempFolder.newFile();
+    File outFile = File.createTempFile("temp", null, tempFolder);
 
     NetcdfFileWriter writer = NetcdfFileWriter.createNew(NetcdfFileWriter.Version.netcdf3, outFile.getAbsolutePath());
     CFGridWriter2.writeFile(gds, gridList, null, null, horizStride, zRange, dateRange, stride_time, addLatLon, writer);
@@ -81,7 +80,7 @@ public class TestCFGridWriter2 {
   }
 
 
-  @After
+  @AfterEach
   public void closeDataset() {
     try {
       gds.close();

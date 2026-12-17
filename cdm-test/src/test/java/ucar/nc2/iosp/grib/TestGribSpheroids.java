@@ -1,8 +1,7 @@
 package ucar.nc2.iosp.grib;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -18,7 +17,7 @@ import java.lang.invoke.MethodHandles;
 /**
  * Created by rmay on 5/22/15.
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribSpheroids {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -30,7 +29,7 @@ public class TestGribSpheroids {
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       Variable v = ncfile.findVariable("LatLon_Projection");
       Attribute axis = v.findAttribute("earth_radius");
-      Assert.assertEquals(6367470., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6367470., axis.getNumericValue().doubleValue(), 0.1);
     }
   }
 
@@ -40,7 +39,7 @@ public class TestGribSpheroids {
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       Variable v = ncfile.findVariable("LambertConformal_Projection");
       Attribute axis = v.findAttribute("earth_radius");
-      Assert.assertEquals(6371200., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6371200., axis.getNumericValue().doubleValue(), 0.1);
     }
   }
 
@@ -51,7 +50,7 @@ public class TestGribSpheroids {
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       Variable v = ncfile.findVariable("LambertConformal_Projection");
       Attribute axis = v.findAttribute("earth_radius");
-      Assert.assertEquals(6371200., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6371200., axis.getNumericValue().doubleValue(), 0.1);
     }
   }
 
@@ -61,9 +60,9 @@ public class TestGribSpheroids {
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       Variable v = ncfile.findVariable("LatLon_Projection");
       Attribute axis = v.findAttribute("semi_major_axis");
-      Assert.assertEquals(6378160., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6378160., axis.getNumericValue().doubleValue(), 0.1);
       axis = v.findAttribute("semi_minor_axis");
-      Assert.assertEquals(6356684.7, axis.getNumericValue().doubleValue(), 0.1); // We use the inverse flattening, not
+      Assertions.assertEquals(6356684.7, axis.getNumericValue().doubleValue(), 0.1); // We use the inverse flattening, not
                                                                                  // the specified minor
     }
   }
@@ -74,9 +73,9 @@ public class TestGribSpheroids {
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       Variable v = ncfile.findVariable("SpaceViewPerspective_Projection");
       Attribute axis = v.findAttribute("semi_major_axis");
-      Assert.assertEquals(6378140., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6378140., axis.getNumericValue().doubleValue(), 0.1);
       axis = v.findAttribute("semi_minor_axis");
-      Assert.assertEquals(6356755., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6356755., axis.getNumericValue().doubleValue(), 0.1);
     }
   }
 
@@ -86,7 +85,7 @@ public class TestGribSpheroids {
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       Variable v = ncfile.findVariable("AlbersEqualArea_Projection");
       Attribute axis = v.findAttribute("semi_major_axis");
-      Assert.assertEquals(6378137., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6378137., axis.getNumericValue().doubleValue(), 0.1);
     }
   }
 
@@ -97,7 +96,7 @@ public class TestGribSpheroids {
       Group grp = ncfile.getRootGroup().getGroups().get(0);
       Variable v = grp.findVariableLocal("LatLon_Projection");
       Attribute axis = v.findAttribute("earth_radius");
-      Assert.assertEquals(6371229., axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6371229., axis.getNumericValue().doubleValue(), 0.1);
     }
   }
 
@@ -107,7 +106,7 @@ public class TestGribSpheroids {
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       Variable v = ncfile.findVariable("LambertConformal_Projection");
       Attribute axis = v.findAttribute("semi_major_axis");
-      Assert.assertEquals(6377397.16, axis.getNumericValue().doubleValue(), 0.1);
+      Assertions.assertEquals(6377397.16, axis.getNumericValue().doubleValue(), 0.1);
     }
   }
 }

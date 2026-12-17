@@ -11,11 +11,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -35,16 +32,16 @@ import ucar.nc2.util.CompareNetcdf2;
 import ucar.nc2.util.CompareNetcdf2.ObjFilter;
 import ucar.nc2.write.NetcdfFormatWriter;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test CFPointWriter, write into nc, nc4 and nc4c (classic) files
  */
-@RunWith(Parameterized.class)
 public class TestCFPointWriterCompare {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -63,19 +60,23 @@ public class TestCFPointWriterCompare {
   int countExpected;
   boolean show = false;
 
-  public TestCFPointWriterCompare(String location, FeatureType ftype, int countExpected) {
-    this.location = location;
-    this.ftype = ftype;
-    this.countExpected = countExpected;
-  }
+  
 
-  @Test
-  public void testWrite3() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testWrite3(String location, FeatureType ftype, int countExpected) throws IOException {
+    this.location = location;
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     writeDataset(location, ftype, NetcdfFileWriter.Version.netcdf3, countExpected);
   }
 
-  @Test
-  public void testWrite4Classic() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testWrite4Classic(String location, FeatureType ftype, int countExpected) throws IOException {
+    this.location = location;
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     // Ignore this test if NetCDF-4 isn't present.
     if (!NetcdfClibrary.isLibraryPresent()) {
       return;
@@ -88,7 +89,7 @@ public class TestCFPointWriterCompare {
   private void writeDataset(String location, FeatureType ftype, NetcdfFileWriter.Version version, int countExpected)
       throws IOException {
     File fileIn = new File(location);
-    File fileOrg = tempFolder.newFile();
+    File fileOrg = File.createTempFile("temp", null, tempFolder);
 
     long start = System.currentTimeMillis();
 
@@ -115,7 +116,7 @@ public class TestCFPointWriterCompare {
 
     try (FeatureDataset fdataset = FeatureDatasetFactoryManager.open(ftype, location, null, out)) {
       FeatureDatasetPoint fdpoint = (FeatureDatasetPoint) fdataset;
-      File fileNew = tempFolder.newFile();
+      File fileNew = File.createTempFile("temp", null, tempFolder);
       ucar.nc2.ft.point.writer2.CFPointWriterConfig configNew = ucar.nc2.ft.point.writer2.CFPointWriterConfig.builder()
           .setFormat(NetcdfFormatWriter.convertToNetcdfFileFormat(version)).build();
       int countNew =

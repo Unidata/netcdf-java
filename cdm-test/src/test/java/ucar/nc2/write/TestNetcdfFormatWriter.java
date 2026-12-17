@@ -6,9 +6,8 @@
 package ucar.nc2.write;
 
 import com.google.common.collect.ImmutableList;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -24,6 +23,7 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import ucar.nc2.util.CompareNetcdf2;
 
+import java.io.File;
 /** NetcdfFormatWriter tests */
 public class TestNetcdfFormatWriter {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -38,12 +38,12 @@ public class TestNetcdfFormatWriter {
    * > Band2:valid_range = 0s, 254s; // short
    */
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testUnsignedAttribute() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     writerb.addUnlimitedDimension("time");
@@ -105,7 +105,7 @@ public class TestNetcdfFormatWriter {
     System.out.println("File size  (B)  = " + approxSize);
     System.out.println("File size~ (MB) = " + Math.round(approxSize / Math.pow(2, 20)));
 
-    String fileName = tempFolder.newFile().getAbsolutePath();
+    String fileName = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter.Builder writerb =
         NetcdfFormatWriter.createNewNetcdf3(fileName).setFill(false).setPreallocateSize(approxSize);
     writerb.addUnlimitedDimension("time");
@@ -155,7 +155,7 @@ public class TestNetcdfFormatWriter {
 
   @Test
   public void testWriteUnlimited() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     writerb.addUnlimitedDimension("time");
@@ -185,7 +185,7 @@ public class TestNetcdfFormatWriter {
 
   @Test
   public void testOpenExisting() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename).setFill(false);
     writerb.addUnlimitedDimension("time");

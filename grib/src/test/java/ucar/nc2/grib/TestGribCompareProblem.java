@@ -4,11 +4,11 @@
  */
 package ucar.nc2.grib;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 import java.io.IOException;
 import java.util.Formatter;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFiles;
 import ucar.nc2.util.CompareNetcdf2;
@@ -17,7 +17,7 @@ import ucar.unidata.util.test.TestDir;
 /** Compare problem grib file builder */
 public class TestGribCompareProblem {
 
-  @Ignore
+  @Disabled
   public void compareProblemFile() throws IOException {
     String filename = TestDir.cdmUnitTestDir + "formats/grib2/gfs_4_20130830_1800_144.grb2";
     compare(filename);

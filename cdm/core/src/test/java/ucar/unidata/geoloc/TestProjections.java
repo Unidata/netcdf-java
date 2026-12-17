@@ -3,8 +3,8 @@ package ucar.unidata.geoloc;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.geoloc.projection.*;
@@ -257,7 +257,7 @@ public class TestProjections {
     assertThat(p).isEqualTo(p2);
   }
 
-  @Ignore
+  @Disabled
   @Test
   public void utestAEAE() {
     testProjectionLonMax(new AlbersEqualAreaEllipse(), 180, 80);
@@ -266,7 +266,7 @@ public class TestProjections {
     assertThat(p).isEqualTo(p2);
   }
 
-  @Ignore
+  @Disabled
   @Test
   public void utestLCCE() {
     testProjectionLonMax(new LambertConformalConicEllipse(), 360, 80);

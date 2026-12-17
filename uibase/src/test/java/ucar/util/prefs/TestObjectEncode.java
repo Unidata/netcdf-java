@@ -14,11 +14,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.prefs.BackingStoreException;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
-
-@RunWith(JUnit4.class)
+import org.junit.jupiter.api.Test;
 public class TestObjectEncode {
 
   public static class TesterBean {

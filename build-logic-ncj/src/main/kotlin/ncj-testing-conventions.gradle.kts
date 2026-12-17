@@ -61,8 +61,6 @@ tasks {
     jvmArgs("-Xmx1024m")
     systemProperties[testdataDirKey] = System.getProperty(testdataDirKey)
     useJUnitPlatform {
-      includeEngines("junit-vintage")
-      excludeEngines("junit-jupiter")
       // Decide how to handle test failures.
       // put all log messages inside a doFirst closure so that messages only appear
       // during the execution phase

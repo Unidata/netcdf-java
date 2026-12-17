@@ -5,13 +5,11 @@
 package ucar.nc2.iosp.nexrad2;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.junit.After;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.util.DiskCache;
 import ucar.unidata.io.RandomAccessFile;
 import ucar.unidata.util.test.TestDir;
@@ -27,15 +25,15 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
 
 /** Decoding the blocks of compressed AR2V files on the shared decode pool. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestLevel2DecodePool {
   private static final String dir = TestDir.cdmUnitTestDir + "formats/nexrad/level2/";
   private static final Path source = Paths.get(dir + "Level2_KDIX_20150626_0639.ar2v");
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @After
+  @AfterEach
   public void restoreDefaults() {
     Level2DecodePool.beforeDecodeHook = null;
     Level2DecodePool.shutdown();
@@ -54,7 +52,7 @@ public class TestLevel2DecodePool {
   @Test
   public void failurePartwayReturnsAdmission() throws IOException {
     Level2DecodePool.configure(2, 4);
-    File compressed = new File(tempFolder.getRoot(), "truncated.ar2v");
+    File compressed = new File(tempFolder, "truncated.ar2v");
     byte[] all = Files.readAllBytes(source);
     Files.write(compressed.toPath(), Arrays.copyOf(all, all.length / 2));
 
@@ -149,7 +147,7 @@ public class TestLevel2DecodePool {
   @Test
   public void redecompressesStaleCacheInDiskCacheRoot() throws IOException {
     String previousRoot = DiskCache.getRootDirectory();
-    File cacheRoot = tempFolder.newFolder("disk-cache-root");
+    File cacheRoot = Files.createDirectories(tempFolder.toPath().resolve("disk-cache-root")).toFile();
     try {
       DiskCache.setRootDirectory(cacheRoot.getAbsolutePath());
       DiskCache.setCachePolicy(true);
@@ -200,7 +198,7 @@ public class TestLevel2DecodePool {
   }
 
   private File copyOfSource(String subdir) throws IOException {
-    File copy = new File(tempFolder.newFolder(subdir), source.getFileName().toString());
+    File copy = new File(Files.createDirectories(tempFolder.toPath().resolve(subdir)).toFile(), source.getFileName().toString());
     Files.copy(source, copy.toPath());
     return copy;
   }
@@ -213,7 +211,7 @@ public class TestLevel2DecodePool {
   }
 
   private void assertNoTempFiles() throws IOException {
-    try (java.util.stream.Stream<Path> files = Files.walk(tempFolder.getRoot().toPath())) {
+    try (java.util.stream.Stream<Path> files = Files.walk(tempFolder.toPath())) {
       assertThat(files.filter(p -> p.toString().endsWith(".tmp")).count()).isEqualTo(0);
     }
   }

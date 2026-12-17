@@ -1,7 +1,7 @@
 package ucar.ma2;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.Assert2;
@@ -46,7 +46,7 @@ public class ArrayTest {
     Array array = Array.factoryConstant(DataType.INT, new int[] {3}, new int[] {47});
 
     // Prior to fix, the actual value returned by get1DJavaArray was {47}.
-    Assert.assertArrayEquals(new int[] {47, 47, 47}, (int[]) array.get1DJavaArray(int.class));
+    Assertions.assertArrayEquals(new int[] {47, 47, 47}, (int[]) array.get1DJavaArray(int.class));
   }
 
   @Test
@@ -63,7 +63,7 @@ public class ArrayTest {
     // at ucar.ma2.ArrayTest.testConstantArray_reduce(ArrayTest.java:58)
     for (DataType dataType : DataType.values()) {
       Array array = Array.factoryConstant(dataType, new int[] {1, 3, 1}, null);
-      Assert.assertArrayEquals(new int[] {3}, array.reduce().getShape());
+      Assertions.assertArrayEquals(new int[] {3}, array.reduce().getShape());
     }
   }
 }

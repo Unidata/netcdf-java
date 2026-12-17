@@ -7,9 +7,9 @@ package ucar.nc2.internal.ncml;
 import static ucar.nc2.util.Misc.nearlyEquals;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -27,7 +27,7 @@ public class TestNcmlModifyVars {
 
   private static NetcdfFile ncfile = null;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() {
     String filename = "file:" + TestNcmlRead.topDir + "modifyVars.xml";
 
@@ -41,7 +41,7 @@ public class TestNcmlModifyVars {
     }
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws IOException {
     ncfile.close();
   }

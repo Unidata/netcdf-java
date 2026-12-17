@@ -1,11 +1,11 @@
 package ucar.unidata.util.test;
 
-import org.junit.Assert;
-import org.junit.internal.ComparisonCriteria;
+import java.lang.reflect.Array;
+import org.junit.jupiter.api.Assertions;
 import ucar.nc2.util.Misc;
 
 /**
- * Custom JUnit 4 assertions.
+ * Custom JUnit 5 assertions.
  *
  * @author cwardgar
  * @since 2018-05-13
@@ -85,7 +85,7 @@ public class Assert2 {
   }
 
 
-  private static class NearlyEqualsComparisonCriteria extends ComparisonCriteria {
+  private static class NearlyEqualsComparisonCriteria {
     public Object maxRelDiff;
 
     public NearlyEqualsComparisonCriteria(double maxRelDiff) {
@@ -96,7 +96,33 @@ public class Assert2 {
       this.maxRelDiff = maxRelDiff;
     }
 
-    @Override
+    public void arrayEquals(String message, Object expecteds, Object actuals) {
+      if (expecteds == actuals) {
+        return;
+      }
+      if (expecteds == null) {
+        Assertions.fail((message != null ? message + ": " : "") + "expected array was null");
+      }
+      if (actuals == null) {
+        Assertions.fail((message != null ? message + ": " : "") + "actual array was null");
+      }
+      int expectedsLength = Array.getLength(expecteds);
+      int actualsLength = Array.getLength(actuals);
+      if (expectedsLength != actualsLength) {
+        Assertions.fail((message != null ? message + ": " : "") + "array lengths differed, expected.length="
+            + expectedsLength + " actual.length=" + actualsLength);
+      }
+      for (int i = 0; i < expectedsLength; i++) {
+        Object expected = Array.get(expecteds, i);
+        Object actual = Array.get(actuals, i);
+        if (expected != null && expected.getClass().isArray() && actual != null && actual.getClass().isArray()) {
+          arrayEquals(message, expected, actual);
+        } else {
+          assertElementsEqual(expected, actual);
+        }
+      }
+    }
+
     protected void assertElementsEqual(Object expected, Object actual) {
       if (expected instanceof Double) {
         assertNearlyEquals((Double) expected, (Double) actual, (Double) maxRelDiff);
@@ -111,7 +137,7 @@ public class Assert2 {
   // third-party-licenses/junit/
 
   private static void failNotEquals(String message, Object expected, Object actual) {
-    Assert.fail(format(message, expected, actual));
+    Assertions.fail(format(message, expected, actual));
   }
 
   static String format(String message, Object expected, Object actual) {

@@ -1,7 +1,7 @@
 package ucar.ui.table;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import javax.swing.table.DefaultTableModel;
@@ -20,16 +20,16 @@ public class HidableTableColumnModelTest {
     HidableTableColumnModel tcm = new HidableTableColumnModel(model);
 
     // At start numAllColumns == numVisibleColumns.
-    Assert.assertEquals(tcm.getColumnCount(false), tcm.getColumnCount(true));
+    Assertions.assertEquals(tcm.getColumnCount(false), tcm.getColumnCount(true));
 
     tcm.setColumnVisible(tcm.getColumn(1, false), false); // Remove column at modelIndex 1.
     tcm.setColumnVisible(tcm.getColumn(4, false), false); // Remove column at modelIndex 4.
 
     // We've removed 2 columns.
-    Assert.assertEquals(tcm.getColumnCount(false) - 2, tcm.getColumnCount(true));
+    Assertions.assertEquals(tcm.getColumnCount(false) - 2, tcm.getColumnCount(true));
 
     model.setColumnCount(10);
-    Assert.assertEquals(10, tcm.getColumnCount(true));
+    Assertions.assertEquals(10, tcm.getColumnCount(true));
 
     /*
      * This assertion failed in the original source code of XTableColumnModel.
@@ -37,6 +37,6 @@ public class HidableTableColumnModelTest {
      * "There is one gotcha with this design: If you currently have invisible columns and change your table
      * model the JTable will recreate columns, but will fail to remove any invisible columns."
      */
-    Assert.assertEquals(10, tcm.getColumnCount(false));
+    Assertions.assertEquals(10, tcm.getColumnCount(false));
   }
 }

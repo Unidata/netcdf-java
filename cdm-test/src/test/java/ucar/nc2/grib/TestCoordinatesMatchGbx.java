@@ -5,8 +5,8 @@
 
 package ucar.nc2.grib;
 
-import org.junit.*;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Variable;
@@ -23,13 +23,14 @@ import ucar.unidata.util.test.category.Slow;
 /**
  * Test reading grib coordinates match gbx
  */
-@Ignore("too slow")
-@Category({NeedsCdmUnitTest.class, Slow.class})
+@Disabled("too slow")
+@NeedsCdmUnitTest
+@Slow
 public class TestCoordinatesMatchGbx {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static final boolean showFileCounters = false;
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     countersAll = GribCoordsMatchGbx.getCounters();
@@ -38,7 +39,7 @@ public class TestCoordinatesMatchGbx {
     Variable.permitCaching = false;
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
     logger.debug("countersAll = {}", countersAll);
@@ -54,7 +55,7 @@ public class TestCoordinatesMatchGbx {
     int fail = readAllDir(TestDir.cdmUnitTestDir + "formats/grib1", null, false);
     logger.debug("readGrib1Files = {}", counterCurrent);
     countersAll.addTo(counterCurrent);
-    Assert.assertEquals(0, fail);
+    Assertions.assertEquals(0, fail);
   }
 
   @Test
@@ -63,7 +64,7 @@ public class TestCoordinatesMatchGbx {
     int fail = readAllDir(TestDir.cdmUnitTestDir + "formats/grib2", null, false);
     logger.debug("readGrib2Files = {}", counterCurrent);
     countersAll.addTo(counterCurrent);
-    Assert.assertEquals(0, fail);
+    Assertions.assertEquals(0, fail);
   }
 
   @Test
@@ -72,7 +73,7 @@ public class TestCoordinatesMatchGbx {
     int fail = readAllDir(TestDir.cdmUnitTestDir + "tds/ncep", null, true);
     logger.debug("readNcepFiles = {}", counterCurrent);
     countersAll.addTo(counterCurrent);
-    Assert.assertEquals(0, fail);
+    Assertions.assertEquals(0, fail);
   }
 
   @Test
@@ -81,7 +82,7 @@ public class TestCoordinatesMatchGbx {
     int fail = readAllDir(TestDir.cdmUnitTestDir + "tds/fnmoc", null, true);
     logger.debug("readFnmocFiles = {}", counterCurrent);
     countersAll.addTo(counterCurrent);
-    Assert.assertEquals(0, fail);
+    Assertions.assertEquals(0, fail);
   }
 
   /*
@@ -157,7 +158,7 @@ public class TestCoordinatesMatchGbx {
    * should remove the missing records.
    * https://github.com/Unidata/thredds/issues/584
    */
-  @Ignore("Overlapping time interval")
+  @Disabled("Overlapping time interval")
   public void testNonUniqueTimeCoordsProblem() throws IOException {
     ucar.nc2.util.Counters counters = GribCoordsMatchGbx.getCounters();
     String filename = TestDir.cdmUnitTestDir + "formats/grib1/problem/QPE.20101005.009.157";

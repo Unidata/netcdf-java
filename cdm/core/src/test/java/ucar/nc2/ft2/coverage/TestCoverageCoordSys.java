@@ -6,7 +6,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.stream.Collectors;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.AttributeContainerMutable;
 import ucar.nc2.constants.AxisType;

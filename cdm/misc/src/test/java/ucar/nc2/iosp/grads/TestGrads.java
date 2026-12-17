@@ -7,11 +7,10 @@ package ucar.nc2.iosp.grads;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -26,19 +25,19 @@ import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 /** Misc tests on grads files */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGrads {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static int leaks;
 
-  @BeforeClass
+  @BeforeAll
   public static void startup() {
     RandomAccessFile.setDebugLeaks(true);
     RandomAccessFile.enableDefaultGlobalFileCache();
     leaks = RandomAccessFile.getOpenFiles().size();
   }
 
-  @AfterClass
+  @AfterAll
   public static void checkLeaks() {
     FileCache.shutdown();
     RandomAccessFile.setGlobalFileCache(null);
@@ -66,7 +65,7 @@ public class TestGrads {
   }
 
   @Test
-  @Ignore("dunno what kind of grads file this is")
+  @Disabled("dunno what kind of grads file this is")
   public void testGrads2() throws IOException, InvalidRangeException {
     String fileIn = TestDir.cdmUnitTestDir + "formats/grads/pdef.ctl";
     try (ucar.nc2.NetcdfFile ncf = ucar.nc2.NetcdfFiles.open(fileIn)) {

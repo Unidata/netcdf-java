@@ -5,7 +5,6 @@
 
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.experimental.categories.Category;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.*;
@@ -21,11 +20,11 @@ import java.lang.invoke.MethodHandles;
  *
  * @author caron
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5eos {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testStructMetadata() throws IOException {
     // NetcdfFile ncfile = TestH5.open("c:/data/hdf5/HIRDLS/HIRDLS2_v0.3.1-aIrix-c3_2003d106.h5");
     try (NetcdfFile ncfile = TestH5.openH5("HIRDLS/HIRDLS2-Aura73p_b029_2000d275.he5")) {
@@ -56,7 +55,7 @@ public class TestH5eos {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void test1() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("HIRDLS/HIR2ARSP_c3_na.he5")) {
       Variable v = ncfile.findVariable("HDFEOS/SWATHS/H2SO4_H2O_Tisdale/Data_Fields/Wavenumber");
@@ -69,7 +68,7 @@ public class TestH5eos {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void test2() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("HIRDLS/HIRDLS1_v4.0.2a-aIrix-c2_2003d106.he5")) {
 

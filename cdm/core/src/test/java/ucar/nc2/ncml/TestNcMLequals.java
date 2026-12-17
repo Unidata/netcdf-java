@@ -5,8 +5,8 @@
 package ucar.nc2.ncml;
 
 import java.util.Formatter;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.NetcdfDataset;
@@ -36,7 +36,7 @@ public class TestNcMLequals {
     System.out.println("testEquals");
     try (NetcdfDataset ncd = NcMLReader.readNcML(ncmlLocation, null);
         NetcdfDataset ncdref = NetcdfDataset.openDataset(ncd.getReferencedFile().getLocation(), false, null)) {
-      Assert.assertTrue(CompareNetcdf2.compareFiles(ncd, ncdref, new Formatter(), false, false, false));
+      Assertions.assertTrue(CompareNetcdf2.compareFiles(ncd, ncdref, new Formatter(), false, false, false));
     }
   }
 
@@ -48,7 +48,7 @@ public class TestNcMLequals {
       String locref = ncml.getReferencedFile().getLocation();
       NetcdfDataset ncdrefEnhanced = NetcdfDataset.openDataset(locref, true, null);
 
-      Assert
+      Assertions
           .assertTrue(CompareNetcdf2.compareFiles(ncmlEnhanced, ncdrefEnhanced, new Formatter(), false, false, false));
     }
   }

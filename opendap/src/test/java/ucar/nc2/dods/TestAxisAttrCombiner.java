@@ -3,16 +3,16 @@
  */
 package ucar.nc2.dods;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
 import ucar.nc2.constants._Coordinate;
 import java.lang.invoke.MethodHandles;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertFalse;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static ucar.nc2.dods.DODSNetcdfFile.combineAxesAttrs;
 
 public class TestAxisAttrCombiner {

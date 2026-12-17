@@ -1,6 +1,6 @@
 package ucar.unidata.geoloc.projection;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.geoloc.LatLonPoint;
 import ucar.unidata.geoloc.LatLonRect;
 import ucar.unidata.geoloc.ProjectionPoint;

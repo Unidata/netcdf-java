@@ -9,12 +9,8 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -22,34 +18,34 @@ import ucar.nc2.util.CompareNetcdf2;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Test NetcdfCopier, write copy, then read back and comparing to original. */
-@Category(NeedsCdmUnitTest.class)
-@RunWith(Parameterized.class)
+@NeedsCdmUnitTest
 public class TestNetcdfCopier {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result.add(new Object[] {TestDir.cdmUnitTestDir + "formats/gini/SUPER-NATIONAL_8km_WV_20051128_2200.gini", true});
     return result;
   }
 
-  private final String filename;
-  private final boolean same;
+  private String filename;
+  private boolean same;
 
-  public TestNetcdfCopier(String filename, boolean same) {
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doOne(String filename, boolean same) throws IOException {
     this.filename = filename;
-    this.same = same;
-  }
-
-  @Test
-  public void doOne() throws IOException {
+      this.same = same;
     File fin = new File(filename);
-    File fout = tempFolder.newFile();
+    File fout = File.createTempFile("temp", null, tempFolder);
     System.out.printf("Write %s %n   to %s (%s %s)%n", fin.getAbsolutePath(), fout.getAbsolutePath(), fout.exists(),
         fout.getParentFile().exists());
 

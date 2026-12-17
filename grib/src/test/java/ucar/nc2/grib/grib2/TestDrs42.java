@@ -10,8 +10,7 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.Formatter;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.ma2.InvalidRangeException;
@@ -67,7 +66,7 @@ public class TestDrs42 {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void checkVariable2Bytes() throws IOException {
     // This file uses 16 bits per sample in the CCSDS configuration
     String drs42File = TestDir.cdmUnitTestDir + "formats/grib2/drs42/"

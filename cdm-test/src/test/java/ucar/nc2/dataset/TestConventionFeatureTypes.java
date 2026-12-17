@@ -1,11 +1,8 @@
 /* Copyright */
 package ucar.nc2.dataset;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.constants.FeatureType;
@@ -22,14 +19,14 @@ import java.util.Collections;
 import java.util.Formatter;
 import java.util.List;
 
-@Category(NeedsCdmUnitTest.class)
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+@NeedsCdmUnitTest
 public class TestConventionFeatureTypes {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   static String base = TestDir.cdmUnitTestDir + "conventions/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -59,35 +56,38 @@ public class TestConventionFeatureTypes {
   FeatureType type;
   File dir;
 
-  public TestConventionFeatureTypes(String dir, FeatureType type) {
-    this.type = type;
-    this.dir = new File(base + dir);
-  }
+  
 
-  @Test
-  public void testFeatureDatasets() throws IOException {
-    for (File f : getAllFilesInDirectoryStandardFilter(dir)) {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testFeatureDatasets(String dir, FeatureType type) throws IOException {
+    this.type = type;
+      this.dir = new File(base + dir);
+    for (File f : getAllFilesInDirectoryStandardFilter(this.dir)) {
       logger.debug("Open FeatureDataset {}", f.getPath());
       try (FeatureDataset fd = FeatureDatasetFactoryManager.open(type, f.getPath(), null, new Formatter())) {
-        Assert.assertNotNull(f.getPath(), fd);
+        Assertions.assertNotNull(fd, f.getPath());
         if (type == FeatureType.GRID)
-          Assert.assertTrue(f.getPath(), fd.getFeatureType().isCoverageFeatureType());
+          Assertions.assertTrue(fd.getFeatureType().isCoverageFeatureType(), f.getPath());
         else if (type == FeatureType.POINT)
-          Assert.assertTrue(f.getPath(), fd.getFeatureType().isPointFeatureType());
+          Assertions.assertTrue(fd.getFeatureType().isPointFeatureType(), f.getPath());
       }
     }
   }
 
-  @Test
-  public void testCoverageDatasets() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testCoverageDatasets(String dir, FeatureType type) throws IOException {
+    this.type = type;
+      this.dir = new File(base + dir);
     if (type != FeatureType.GRID) {
       return;
     }
-    for (File f : getAllFilesInDirectoryStandardFilter(dir)) {
+    for (File f : getAllFilesInDirectoryStandardFilter(this.dir)) {
       logger.debug("Open CoverageDataset {}", f.getPath());
       try (NetcdfDataset ds = NetcdfDatasets.openDataset(f.getPath())) {
         DtCoverageCSBuilder builder = DtCoverageCSBuilder.classify(ds, new Formatter());
-        Assert.assertNotNull(builder);
+        Assertions.assertNotNull(builder);
       }
     }
   }

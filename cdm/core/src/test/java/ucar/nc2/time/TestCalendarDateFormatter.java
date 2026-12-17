@@ -1,6 +1,6 @@
 package ucar.nc2.time;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static ucar.nc2.time.CalendarDateFormatter.toDateString;
 import static ucar.nc2.time.CalendarDateFormatter.toDateTimeString;
 import static ucar.nc2.time.CalendarDateFormatter.toDateTimeStringISO;
@@ -11,7 +11,7 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
 import java.util.TimeZone;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.units.DateFormatter;

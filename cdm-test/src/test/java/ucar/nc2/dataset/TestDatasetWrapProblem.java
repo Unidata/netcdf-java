@@ -5,9 +5,8 @@
 package ucar.nc2.dataset;
 
 import java.util.Formatter;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -26,7 +25,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 11/6/13
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestDatasetWrapProblem {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -40,7 +39,7 @@ public class TestDatasetWrapProblem {
         NetcdfDataset ncWrap = new NetcdfDataset(ncfile, true);
         NetcdfDataset ncd = NetcdfDataset.acquireDataset(DatasetUrl.create(null, filename), true, null)) {
       System.out.println(" dataset wraps= " + filename);
-      Assert.assertTrue(CompareNetcdf2.compareFiles(ncd, ncWrap, new Formatter()));
+      Assertions.assertTrue(CompareNetcdf2.compareFiles(ncd, ncWrap, new Formatter()));
     }
   }
 
@@ -60,7 +59,7 @@ public class TestDatasetWrapProblem {
       assert wrap instanceof CoordinateAxis1D;
       CoordinateAxis1D axis = (CoordinateAxis1D) wrap;
 
-      Assert.assertTrue(new CompareNetcdf2().compareData(varName, data_wrap_double, axis.getCoordValues()));
+      Assertions.assertTrue(new CompareNetcdf2().compareData(varName, data_wrap_double, axis.getCoordValues()));
     }
   }
 

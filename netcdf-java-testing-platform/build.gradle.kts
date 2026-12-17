@@ -14,7 +14,7 @@ extra["project.title"] = "netCDF-Java BOM test-only 3rd party libraries"
 javaPlatform.allowDependencies()
 
 dependencies {
-  // covers libs.junit5.vintageEngine, libs.junit5.platformLauncher
+  // covers libs.junit5.jupiterApi, libs.junit5.jupiterEngine, libs.junit5.jupiterParams, libs.junit5.platformLauncher
   api(platform(ncjLibs.junit5.bom))
 
   constraints {
@@ -25,9 +25,8 @@ dependencies {
     api(ncjLibs.google.truth)
     api(ncjLibs.grpc.testing)
     api(ncjLibs.jsoup)
-    api(ncjLibs.junit4)
     api(ncjLibs.logback.classic)
     api(ncjLibs.mockito.core)
-    api(ncjLibs.pragmatists.junitparams)
+    api(ncjLibs.mockito.junitJupiter)
   }
 }

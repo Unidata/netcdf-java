@@ -5,8 +5,8 @@
 package ucar.nc2.ft.point;
 
 import java.io.IOException;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.constants.FeatureType;
 import ucar.unidata.util.test.CheckPointFeatureDataset;
 import ucar.unidata.util.test.TestDir;
@@ -20,8 +20,8 @@ public class TestPointProblem {
     FeatureType ftype = FeatureType.ANY_POINT;
     int countExpected = 17280;
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, ftype, true);
-    Assert.assertTrue(checker.check() > 0);
-    // Assert.assertEquals("npoints", countExpected, checker.check());
+    Assertions.assertTrue(checker.check() > 0);
+    // Assertions.assertEquals(countExpected, checker.check(), "npoints");
   }
 
 }

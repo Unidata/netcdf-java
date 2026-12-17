@@ -8,7 +8,7 @@ package thredds.client.catalog;
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.util.List;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.util.test.TestDir;
 
 public class TestUndefinedAccess {

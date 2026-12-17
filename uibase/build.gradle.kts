@@ -31,11 +31,11 @@ dependencies {
   testImplementation(ncjLibs.commons.io)
   testImplementation(ncjLibs.google.truth)
   testImplementation(ncjLibs.mockito.core)
-
-  testCompileOnly(ncjLibs.junit4)
+  testImplementation(ncjLibs.mockito.junitJupiter)
+  testImplementation(ncjLibs.junit5.jupiterApi)
 
   testRuntimeOnly(ncjLibs.junit5.platformLauncher)
-  testRuntimeOnly(ncjLibs.junit5.vintageEngine)
+  testRuntimeOnly(ncjLibs.junit5.jupiterEngine)
   testRuntimeOnly(ncjLibs.logback.classic)
 }
 

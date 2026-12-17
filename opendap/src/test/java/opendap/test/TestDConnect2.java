@@ -4,9 +4,9 @@ import opendap.dap.DAS;
 import opendap.dap.DConnect2;
 import opendap.dap.DDS;
 import opendap.dap.DataDDS;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.Diff;
@@ -58,7 +58,7 @@ public class TestDConnect2 extends TestSources {
     setTitle("DAP DConnect2 Tests");
   }
 
-  @Before
+  @BeforeEach
   public void setUp() {
     passcount = 0;
     xfailcount = 0;
@@ -105,7 +105,7 @@ public class TestDConnect2 extends TestSources {
     if (constrained)
       testpart(TestPart.DATADDS, ce);
     if (!pass)
-      Assert.assertTrue(testname, pass);
+      Assertions.assertTrue(pass, testname);
   }
 
   void testpart(TestPart part, String ce) {

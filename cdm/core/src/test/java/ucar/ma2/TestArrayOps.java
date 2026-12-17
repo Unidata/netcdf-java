@@ -6,9 +6,9 @@ package ucar.ma2;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -25,7 +25,7 @@ public class TestArrayOps {
   int i, j, k;
   Index index = array.getIndex();
 
-  @Before
+  @BeforeEach
   public void setUp() {
 
     // write
@@ -52,7 +52,7 @@ public class TestArrayOps {
 
   @Test
   public void shouldThrowWhenSizeIsIncorrect() {
-    Assert.assertThrows(IllegalArgumentException.class, () -> array.reshape(new int[] {12}));
+    Assertions.assertThrows(IllegalArgumentException.class, () -> array.reshape(new int[] {12}));
   }
 
   private static void checkArrayValues(Array array) {

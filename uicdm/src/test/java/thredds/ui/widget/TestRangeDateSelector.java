@@ -6,7 +6,7 @@ import java.awt.event.WindowEvent;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JFrame;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.ui.widget.RangeDateSelector;
 import ucar.nc2.units.DateRange;
 import ucar.nc2.units.DateUnit;

@@ -1,7 +1,8 @@
 package ucar.unidata.io;
 
-import org.junit.*;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.ByteArrayOutputStream;
 import java.io.EOFException;
@@ -14,12 +15,13 @@ import java.nio.charset.StandardCharsets;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import java.io.File;
 public class TestRandomAccessFile {
   // Test public methods of RandomAccessFile
   // NOTE: Does not test cache methods
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   // use small buffer size for test cases
   private static final int TEST_BUFFER_SIZE = 10;
@@ -52,12 +54,12 @@ public class TestRandomAccessFile {
       new Double("1.51450869579011e+243"), new Double("3.585961897485533e+246")};
 
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpTests() throws IOException {
     testFile = new RandomAccessFile(TEST_FILE_PATH, "r", TEST_BUFFER_SIZE);
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanUpTest() throws IOException {
     testFile.close();
   }
@@ -236,7 +238,7 @@ public class TestRandomAccessFile {
     testFile.seek(0);
     len = (int) TEST_FILE_LENGTH + 1;
     byte[] finalBuff = new byte[len];
-    Assert.assertThrows(EOFException.class, () -> {
+    Assertions.assertThrows(EOFException.class, () -> {
       testFile.readFully(finalBuff);
     });
 
@@ -438,7 +440,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testWrite() throws IOException {
-    RandomAccessFile writeFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile writeFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     writeFile.seek(0);
     writeFile.write(0);
     writeFile.seek(0);
@@ -459,7 +461,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testWriteBytes() throws IOException {
-    RandomAccessFile writeFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile writeFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     writeFile.seek(0);
     // write single byte
     writeFile.writeByte(0);
@@ -488,7 +490,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testWriteLittleEndian() throws IOException {
-    RandomAccessFile writeFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile writeFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     writeFile.order(ByteOrder.LITTLE_ENDIAN); // writes are always big endian
     // pos = 0
     writeFile.seek(0);
@@ -575,7 +577,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testWriteBigEndian() throws IOException {
-    RandomAccessFile writeFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile writeFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     writeFile.order(ByteOrder.BIG_ENDIAN); // writes are always big endian
     // pos = 0
     writeFile.seek(0);
@@ -663,7 +665,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testWriteDefaultEndian() throws IOException {
-    RandomAccessFile writeFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile writeFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     // pos = 0
     writeFile.seek(0);
 
@@ -750,7 +752,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testFlush() throws IOException {
-    RandomAccessFile tempFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile tempFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     tempFile.seek(0);
     tempFile.write(0);
     assertThat(tempFile.bufferModified).isTrue();
@@ -761,7 +763,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testClose() throws IOException {
-    RandomAccessFile tempFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile tempFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
 
     // write a byte
     tempFile.seek(0);
@@ -775,7 +777,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testWriteUTF() throws IOException {
-    RandomAccessFile tempFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile tempFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     tempFile.writeUTF(TEST_FILE_STRING);
     tempFile.seek(0);
     assertThat(tempFile.readShort()).isEqualTo((short) TEST_FILE_LENGTH);
@@ -787,7 +789,7 @@ public class TestRandomAccessFile {
 
   @Test
   public void testReadUTF() throws IOException {
-    RandomAccessFile tempFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile tempFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     tempFile.writeShort((int) TEST_FILE_LENGTH);
     tempFile.write(UTF8_BYTES);
     tempFile.seek(0);
@@ -804,7 +806,7 @@ public class TestRandomAccessFile {
   }
 
   private void readAndWriteUTF16(ByteOrder bo, Charset charset) throws IOException {
-    RandomAccessFile tempFile = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
+    RandomAccessFile tempFile = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "rw", TEST_BUFFER_SIZE);
     tempFile.order(bo);
 
     // write bytes

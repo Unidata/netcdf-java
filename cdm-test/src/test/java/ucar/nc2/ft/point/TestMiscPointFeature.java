@@ -38,10 +38,9 @@ import java.util.Formatter;
 import java.util.List;
 import java.util.Set;
 import java.util.TreeSet;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.DataType;
@@ -69,52 +68,52 @@ public class TestMiscPointFeature {
   public void testProblemProfile() throws IOException {
     String location = TestDir.cdmLocalFromTestDataDir + "point/profileMultidimZJoin.ncml";
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, FeatureType.PROFILE, true);
-    Assert.assertEquals("npoints", 50, checker.check());
+    Assertions.assertEquals(50, checker.check(), "npoints");
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testProblemTraj() throws IOException {
     String location = TestDir.cdmUnitTestDir + "ft/trajectory/cosmic/wetPrf_C005.2007.294.16.22.G17_0001.0002_nc";
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, FeatureType.TRAJECTORY, true);
-    Assert.assertEquals("npoints", 383, checker.check());
+    Assertions.assertEquals(383, checker.check(), "npoints");
   }
 
   @Test
   public void testProblemStation() throws IOException {
     String location = TestDir.cdmLocalFromTestDataDir + "cfDocDsgExamples/H.2.4.1.ncml";
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, FeatureType.STATION, true);
-    Assert.assertEquals("npoints", 100, checker.check());
+    Assertions.assertEquals(100, checker.check(), "npoints");
   }
 
   @Test
-  @Ignore("Dont support multiple lat/lon coordinates for now")
+  @Disabled("Dont support multiple lat/lon coordinates for now")
   public void testProblemStationWithPreciseCoords() throws IOException {
     String location = TestDir.cdmLocalFromTestDataDir + "cfDocDsgExamples/H.2.3.2.ncml";
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, FeatureType.STATION, true);
-    Assert.assertEquals("npoints", 100, checker.check());
+    Assertions.assertEquals(100, checker.check(), "npoints");
   }
 
   @Test
   public void testProblemStationProfile() throws IOException {
     String location = TestDir.cdmLocalFromTestDataDir + "point/stationProfileSingle.ncml";
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, FeatureType.STATION_PROFILE, true);
-    Assert.assertEquals("npoints", 9, checker.check());
+    Assertions.assertEquals(9, checker.check(), "npoints");
   }
 
   @Test
   public void testProblemSection() throws IOException {
     String location = TestDir.cdmLocalFromTestDataDir + "cfDocDsgExamples/H.6.3.1.ncml";
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, FeatureType.TRAJECTORY_PROFILE, true);
-    Assert.assertEquals("npoints", 145, checker.check());
+    Assertions.assertEquals(145, checker.check(), "npoints");
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testProblem3() throws IOException {
     String location = TestDir.cdmUnitTestDir + "ft/stationProfile/PROFILER_RASS_01hr_20091027_1500.nc";
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, FeatureType.STATION_PROFILE, true);
-    Assert.assertEquals("npoints", 198, checker.check());
+    Assertions.assertEquals(198, checker.check(), "npoints");
   }
 
   @Test
@@ -123,7 +122,7 @@ public class TestMiscPointFeature {
     Formatter buf = new Formatter();
     try (FeatureDatasetPoint pods = (FeatureDatasetPoint) FeatureDatasetFactoryManager
         .open(ucar.nc2.constants.FeatureType.STATION, file, null, buf)) {
-      Assert.assertNotNull(pods);
+      Assertions.assertNotNull(pods);
       List<DsgFeatureCollection> collectionList = pods.getPointFeatureCollectionList();
       assert (collectionList.size() == 1) : "Can't handle point data with multiple collections";
       DsgFeatureCollection fc = collectionList.get(0);
@@ -336,7 +335,7 @@ public class TestMiscPointFeature {
 
     List<CalendarDate> timesList = stationProfileFeat.getTimes();
     Set<CalendarDate> timesSet = new TreeSet<>(stationProfileFeat.getTimes()); // Nukes dupes.
-    Assert.assertEquals(timesList.size(), timesSet.size()); // Assert that the times are unique.
+    Assertions.assertEquals(timesList.size(), timesSet.size()); // Assert that the times are unique.
   }
 
   @Test
@@ -363,12 +362,12 @@ public class TestMiscPointFeature {
             // station structure since Cursor.currentIndex = 0
             // Station s = stsfc.getStation(pf);
             StructureData sdata = pf.getFeatureData();
-            Assert.assertNotNull(sdata);
+            Assertions.assertNotNull(sdata);
 
             StationFeature stnFeat = stsfc.getStationFeature(pf);
-            Assert.assertNotNull(stnFeat);
+            Assertions.assertNotNull(stnFeat);
             StructureData stnData = stnFeat.getFeatureData();
-            Assert.assertNotEquals(sdata, stnData);
+            Assertions.assertNotEquals(sdata, stnData);
           }
         }
       }

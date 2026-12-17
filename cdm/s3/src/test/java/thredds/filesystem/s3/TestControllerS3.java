@@ -11,11 +11,10 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.DirectoryStream;
 import java.util.Iterator;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.regions.Region;
@@ -31,7 +30,7 @@ import ucar.unidata.util.test.category.NeedsExternalResource;
 /**
  * Tests for ControllerS3 using AWS, GCS, and OSDC object stores
  */
-@Category(NeedsExternalResource.class)
+@NeedsExternalResource
 public class TestControllerS3 {
 
   private static final Logger logger = LoggerFactory.getLogger(TestS3Read.class);
@@ -61,7 +60,7 @@ public class TestControllerS3 {
     PRINT = logger.isDebugEnabled();
   }
 
-  @BeforeClass
+  @BeforeAll
   public static void setup() {
     System.setProperty(AWS_REGION_PROP_NAME, AWS_G16_REGION);
 
@@ -101,7 +100,7 @@ public class TestControllerS3 {
     checkInventoryTopCountExact(uri, LIMIT_COUNT_MAX);
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetInventoryTopBucketGcsNoDelimiterOsdc() throws URISyntaxException {
     CdmS3Uri uri = new CdmS3Uri(S3TestsCommon.TOP_LEVEL_OSDC_BUCKET);
@@ -122,7 +121,7 @@ public class TestControllerS3 {
     checkInventoryTopCountExact(uri, 0);
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetInventoryTopBucketDelimiterOsdc() throws URISyntaxException {
     CdmS3Uri uri = new CdmS3Uri(S3TestsCommon.TOP_LEVEL_OSDC_BUCKET + DELIMITER_FRAGMENT);
@@ -146,7 +145,7 @@ public class TestControllerS3 {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetInventoryTopBucketAndPrefixSingleMatchOsdc() throws URISyntaxException {
     for (String delimiter : DELIMITER_FRAGMENTS) {
@@ -174,7 +173,7 @@ public class TestControllerS3 {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetInventoryTopBucketAndPrefixMultiMatchOsdc() throws URISyntaxException {
     for (String delimiter : DELIMITER_FRAGMENTS) {
@@ -203,7 +202,7 @@ public class TestControllerS3 {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetInventoryAllBucketOsdc() throws URISyntaxException {
     for (String delimiter : DELIMITER_FRAGMENTS) {
@@ -228,7 +227,7 @@ public class TestControllerS3 {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetInventoryAllBucketAndPrefixSingleMatchOsdc() throws URISyntaxException {
     for (String delimiter : DELIMITER_FRAGMENTS) {
@@ -256,7 +255,7 @@ public class TestControllerS3 {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetInventoryAllBucketAndPrefixMultiMatchOsdc() throws URISyntaxException {
     for (String delimiter : DELIMITER_FRAGMENTS) {
@@ -281,7 +280,7 @@ public class TestControllerS3 {
     checkSubdirsCount(uri, 24);
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetSubdirsWithDelimiterOsdc() throws URISyntaxException {
     CdmS3Uri uri =
@@ -301,7 +300,7 @@ public class TestControllerS3 {
     checkSubdirsCount(uri, 0);
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testGetSubdirsWithoutDelimiterOsdc() throws URISyntaxException {
     CdmS3Uri uri = new CdmS3Uri(S3TestsCommon.TOP_LEVEL_OSDC_BUCKET + "?" + getOsdcKey(G16_KEY_SINGLE_DAY));
@@ -343,7 +342,7 @@ public class TestControllerS3 {
     checkSubdirsCount(withFilter, 1);
   }
 
-  @AfterClass
+  @AfterAll
   public static void teardown() {
     System.clearProperty(AWS_REGION_PROP_NAME);
   }

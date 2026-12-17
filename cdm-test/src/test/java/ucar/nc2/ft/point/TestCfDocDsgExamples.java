@@ -1,9 +1,8 @@
 package ucar.nc2.ft.point;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.constants.FeatureType;
 import ucar.nc2.dataset.NetcdfDatasets;
@@ -23,7 +22,6 @@ import java.util.List;
  * @author cwardgar
  * @since 2014/07/08
  */
-@RunWith(Parameterized.class)
 public class TestCfDocDsgExamples {
   private static final String cfDocDsgExamplesDir = TestDir.cdmLocalFromTestDataDir + "cfDocDsgExamples/";
 
@@ -41,7 +39,7 @@ public class TestCfDocDsgExamples {
     result.add(new Object[] {"H.2.1.1.ncml", FeatureType.STATION, 50});
     result.add(new Object[] {"H.2.2.1.ncml", FeatureType.STATION, 130});
     result.add(new Object[] {"H.2.3.1.ncml", FeatureType.STATION, 5});
-    // @Ignore("Dont support multiple lat/lon coordinates for now")
+    // @Disabled("Dont support multiple lat/lon coordinates for now")
     // result.add(new Object[] { "H.2.3.2.ncml", FeatureType.STATION, 15 });
 
     result.add(new Object[] {"H.2.4.1.ncml", FeatureType.STATION, 100});
@@ -93,7 +91,6 @@ public class TestCfDocDsgExamples {
     return result;
   }
 
-  @Parameterized.Parameters(name = "{0}") // Name the tests after the location.
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -107,22 +104,13 @@ public class TestCfDocDsgExamples {
     return result;
   }
 
-  private final String location;
-  private final FeatureType ftype;
-  private final int countExpected;
-  private final boolean show = true;
-
-  public TestCfDocDsgExamples(String location, FeatureType ftype, int countExpected) {
-    this.location = cfDocDsgExamplesDir + location;
-    this.ftype = ftype;
-    this.countExpected = countExpected;
-    System.out.printf("Writing file %s%n", this.location);
-  }
-
-  @Test
-  public void checkPointDataset() throws IOException {
-    CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, ftype, show);
-    Assert.assertEquals("npoints", countExpected, checker.check());
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void checkPointDataset(String location, FeatureType ftype, int countExpected) throws IOException {
+    String fullLocation = cfDocDsgExamplesDir + location;
+    System.out.printf("Writing file %s%n", fullLocation);
+    CheckPointFeatureDataset checker = new CheckPointFeatureDataset(fullLocation, ftype, true);
+    Assertions.assertEquals(countExpected, checker.check(), "npoints");
   }
 
   /////////////////////////////////////////////////////////////////////////////////////////////////////////////

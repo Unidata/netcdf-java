@@ -4,10 +4,9 @@
  */
 package ucar.nc2.ft.coverage;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.Ignore;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.Disabled;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.client.catalog.tools.DataFactory;
@@ -28,8 +27,8 @@ public class TestRemoteCoverage {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Test
-  @Ignore("Depends on cdmrFeature service being available, which was removed in TDS 5 and never in an official stable release.")
-  @Category(NeedsExternalResource.class)
+  @Disabled("Depends on cdmrFeature service being available, which was removed in TDS 5 and never in an official stable release.")
+  @NeedsExternalResource
   public void testCdmRemoteCoverage() throws Exception {
     String ds = "https://thredds-test.unidata.ucar.edu/thredds/catalog/grib/NCEP/GFS/Global_0p25deg_ana/latest.xml";
 
@@ -41,27 +40,27 @@ public class TestRemoteCoverage {
 
       String gridName = "Temperature_isobaric";
       FeatureDatasetCoverage dataset = (FeatureDatasetCoverage) result.featureDataset;
-      Assert.assertNotNull(gridName, dataset.getDataVariable(gridName));
-      Assert.assertEquals(1, dataset.getCoverageCollections().size());
+      Assertions.assertNotNull(dataset.getDataVariable(gridName), gridName);
+      Assertions.assertEquals(1, dataset.getCoverageCollections().size());
 
       CoverageCollection cc = dataset.getCoverageCollections().get(0);
       Coverage grid = cc.findCoverage(gridName);
-      Assert.assertNotNull(gridName, grid);
+      Assertions.assertNotNull(grid, gridName);
 
       CoverageCoordSys gcs = grid.getCoordSys();
-      Assert.assertNotNull("CoverageCoordSys", gcs);
-      Assert.assertEquals("CoverageCoordSys rank", 5, gcs.getAxes().size());
+      Assertions.assertNotNull(gcs, "CoverageCoordSys");
+      Assertions.assertEquals(5, gcs.getAxes().size(), "CoverageCoordSys rank");
 
       SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true).setHorizStride(3);
 
       GeoReferencedArray geo = grid.readData(params);
       CoverageCoordSys geoCoordsys = geo.getCoordSysForData();
-      Assert.assertNotNull("geoCoordsys", geoCoordsys);
+      Assertions.assertNotNull(geoCoordsys, "geoCoordsys");
 
       int[] shape = geoCoordsys.getShape();
       logger.debug("grid_section.getShape = {}", new Section(shape));
       int[] expectShape = new int[] {1, 41, 241, 480};
-      Assert.assertArrayEquals("subset shape", expectShape, shape);
+      Assertions.assertArrayEquals(expectShape, shape, "subset shape");
     }
   }
 

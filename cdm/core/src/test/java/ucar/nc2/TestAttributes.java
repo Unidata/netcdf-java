@@ -7,8 +7,8 @@ package ucar.nc2;
 import static com.google.common.truth.Truth.assertThat;
 import com.google.common.collect.ImmutableList;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -125,7 +125,7 @@ public class TestAttributes {
     Attribute att = new Attribute("name", N3iosp.NC_FILL_INT64); // which is -9223372036854775806L
     long result = att.getNumericValue().longValue(); // returned -9223372036854775808L, before bug fix.
 
-    Assert.assertEquals(N3iosp.NC_FILL_INT64, result);
+    Assertions.assertEquals(N3iosp.NC_FILL_INT64, result);
   }
 
   @Test

@@ -7,19 +7,17 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.nc2.constants.FeatureType;
 import ucar.nc2.ft2.coverage.*;
 import ucar.nc2.util.Optional;
 import ucar.unidata.geoloc.*;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestCoverageProjection {
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     return Arrays.asList(new Object[] {"km", 1.0}, new Object[] {"m", 1000.0});
   }
@@ -27,16 +25,16 @@ public class TestCoverageProjection {
   private static final String DATA_DIR = "src/test/data/ucar/nc2/ft/coverage/";
   private static final double TOLERANCE = 1.0e-10;
 
-  private final String unit;
-  private final double unitScaleFactor;
+  private String unit;
+  private double unitScaleFactor;
 
-  public TestCoverageProjection(String unit, double unitScaleFactor) {
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldGetBoundingBox(String unit, double unitScaleFactor) throws IOException {
     this.unit = unit;
-    this.unitScaleFactor = unitScaleFactor;
-  }
-
-  @Test
-  public void shouldGetBoundingBox() throws IOException {
+      this.unitScaleFactor = unitScaleFactor;
     final String filename = DATA_DIR + "coverageWithLambertConformalConic_" + unit + ".nc";
 
     try (final FeatureDatasetCoverage featureDatasetCoverage = CoverageDatasetFactory.open(filename)) {
@@ -71,8 +69,11 @@ public class TestCoverageProjection {
     }
   }
 
-  @Test
-  public void shouldGetLatLonByIndex() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldGetLatLonByIndex(String unit, double unitScaleFactor) throws IOException {
+    this.unit = unit;
+      this.unitScaleFactor = unitScaleFactor;
     final String filename = DATA_DIR + "coverageWithLambertConformalConic_" + unit + ".nc";
 
     try (final FeatureDatasetCoverage featureDatasetCoverage = CoverageDatasetFactory.open(filename)) {
@@ -85,8 +86,11 @@ public class TestCoverageProjection {
     }
   }
 
-  @Test
-  public void shouldGetSubsetFromLatLonPoint() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldGetSubsetFromLatLonPoint(String unit, double unitScaleFactor) throws IOException {
+    this.unit = unit;
+      this.unitScaleFactor = unitScaleFactor;
     final String filename = DATA_DIR + "coverageWithLambertConformalConic_" + unit + ".nc";
 
     try (final FeatureDatasetCoverage featureDatasetCoverage = CoverageDatasetFactory.open(filename)) {
@@ -120,8 +124,11 @@ public class TestCoverageProjection {
     }
   }
 
-  @Test
-  public void shouldGetSubsetFromLatLonRect() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldGetSubsetFromLatLonRect(String unit, double unitScaleFactor) throws IOException {
+    this.unit = unit;
+      this.unitScaleFactor = unitScaleFactor;
     final String filename = DATA_DIR + "coverageWithLambertConformalConic_" + unit + ".nc";
 
     try (final FeatureDatasetCoverage featureDatasetCoverage = CoverageDatasetFactory.open(filename)) {

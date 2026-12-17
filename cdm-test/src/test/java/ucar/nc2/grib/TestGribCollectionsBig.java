@@ -32,11 +32,10 @@
 
 package ucar.nc2.grib;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.grib.collection.*;
@@ -58,14 +57,14 @@ import java.util.Formatter;
  * @author John
  * @since 10/13/2014
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCollectionsBig {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   String topdir = TestDir.cdmUnitTestDir + "gribCollections/rdavm";
   // String topdir = "B:/rdavm"; // use for local windows to get around samba bug
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribIosp.debugIndexOnlyCount = 0;
     GribCollectionImmutable.countGC = 0;
@@ -77,7 +76,7 @@ public class TestGribCollectionsBig {
     GribCdmIndex.gribCollectionCache.resetTracking();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
     Formatter out = new Formatter(System.out);
@@ -121,7 +120,7 @@ public class TestGribCollectionsBig {
     assert count.nmiss == 0;
   }
 
-  @Ignore("total == 366994/418704")
+  @Disabled("total == 366994/418704")
   @Test
   public void testTP() throws IOException {
     TestGribCollectionMissing.Count count =
@@ -136,7 +135,7 @@ public class TestGribCollectionsBig {
     assert count.nmiss == 0;
   }
 
-  @Ignore("takes too long")
+  @Disabled("takes too long")
   @Test
   public void testPofP() throws IOException {
     RandomAccessFile.setDebugLeaks(true);

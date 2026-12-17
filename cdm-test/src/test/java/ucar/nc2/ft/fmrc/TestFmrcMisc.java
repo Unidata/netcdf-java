@@ -4,9 +4,8 @@
  */
 package ucar.nc2.ft.fmrc;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -30,7 +29,7 @@ import java.util.Formatter;
  * @author caron
  * @since 3/17/2015
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestFmrcMisc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -63,8 +62,8 @@ public class TestFmrcMisc {
       GridCoordSystem gcs = v.getCoordinateSystem();
       CoordinateAxis1DTime time = gcs.getTimeAxis1D();
 
-      Assert.assertEquals("hours since 2015-03-08 12:51:00.000 UTC", time.getUnitsString());
-      Assert.assertEquals(74, time.getSize());
+      Assertions.assertEquals("hours since 2015-03-08 12:51:00.000 UTC", time.getUnitsString());
+      Assertions.assertEquals(74, time.getSize());
       Array data = time.read();
       logger.debug("{}", Ncdump.printArray(data));
 

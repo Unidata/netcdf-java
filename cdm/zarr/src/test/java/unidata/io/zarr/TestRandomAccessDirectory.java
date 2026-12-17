@@ -5,10 +5,10 @@
 
 package unidata.io.zarr;
 
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.NetcdfFiles;
 import ucar.nc2.iosp.zarr.ZarrTestsCommon;
 import ucar.unidata.io.KMPMatch;
@@ -60,7 +60,7 @@ public class TestRandomAccessDirectory {
   private static List<RandomAccessFile> stores;
 
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpTests() throws IOException {
     stores = new ArrayList<>();
     stores.add(NetcdfFiles.getRaf(DIRECTORY_STORE_URI, TEST_BUFFER_SIZE));
@@ -68,7 +68,7 @@ public class TestRandomAccessDirectory {
     stores.add(NetcdfFiles.getRaf(ZIP_STORE_URI, TEST_BUFFER_SIZE));
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanUpTests() throws IOException {
     for (RandomAccessFile raf : stores) {
       raf.close();
@@ -256,7 +256,7 @@ public class TestRandomAccessDirectory {
     byte[] finalBuff = new byte[EXPECTED_SIZE + 1];
     // TODO: RemoteRandomAccessFile is throwing inconsistent exception - should probably be caught and turned into
     // EOFException somewhere
-    Assert.assertThrows(Exception.class, () -> {
+    Assertions.assertThrows(Exception.class, () -> {
       raf.readFully(finalBuff);
     });
   }

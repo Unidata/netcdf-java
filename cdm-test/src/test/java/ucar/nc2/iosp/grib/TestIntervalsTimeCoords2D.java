@@ -12,10 +12,7 @@ package ucar.nc2.iosp.grib;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -33,6 +30,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /*
  * TestIntervalsTimeCoords tests the different type of Grib intervals.
  *
@@ -53,12 +52,10 @@ import java.util.Collection;
  * each forecast time that starts with 0. Intervals used are 0-1, 0-2, 0-3, ...
  *
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestIntervalsTimeCoords2D {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() throws IOException {
     Collection<Object[]> params = new ArrayList<>();
     params.add(new Object[] {TestDir.cdmUnitTestDir + "tds/ncep/GFS_Puerto_Rico_191km_20100515_0000.grib1",
@@ -83,18 +80,18 @@ public class TestIntervalsTimeCoords2D {
   int[][] bounds;
   int ndim;
 
-  public TestIntervalsTimeCoords2D(String filename, String parameter, int[][] bounds, int ndim) {
-    this.filename = filename;
-    this.parameter = parameter;
-    this.bounds = bounds;
-    this.ndim = ndim;
-  }
+  
 
   /*
    * Compare the timeCoordinates to known values
    */
-  @Test
-  public void checkTimeIntervalCoordinates() throws Exception {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void checkTimeIntervalCoordinates(String filename, String parameter, int[][] bounds, int ndim) throws Exception {
+    this.filename = filename;
+      this.parameter = parameter;
+      this.bounds = bounds;
+      this.ndim = ndim;
     logger.debug("Open " + filename + "(" + parameter + ")");
 
     try (NetcdfFile ncf = NetcdfFiles.open(filename)) {

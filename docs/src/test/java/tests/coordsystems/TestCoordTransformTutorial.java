@@ -1,8 +1,8 @@
 package tests.coordsystems;
 
 import examples.coordsystems.coordTransformTutorial;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 
 public class TestCoordTransformTutorial {
@@ -10,7 +10,7 @@ public class TestCoordTransformTutorial {
 
   @Test
   public void testRegisterTransform() {
-    Assert.assertThrows(IllegalArgumentException.class, () -> {
+    Assertions.assertThrows(IllegalArgumentException.class, () -> {
       coordTransformTutorial.registerTransform();
     });
   }

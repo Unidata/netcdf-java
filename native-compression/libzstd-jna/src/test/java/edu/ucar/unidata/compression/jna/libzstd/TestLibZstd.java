@@ -6,13 +6,13 @@
 package edu.ucar.unidata.compression.jna.libzstd;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.Arrays;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestLibZstd {
   private static final String DATA_DIR = "src/test/data/";

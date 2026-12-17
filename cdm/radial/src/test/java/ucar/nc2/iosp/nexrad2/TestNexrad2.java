@@ -4,8 +4,7 @@
  */
 package ucar.nc2.iosp.nexrad2;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -23,7 +22,7 @@ import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNexrad2 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 

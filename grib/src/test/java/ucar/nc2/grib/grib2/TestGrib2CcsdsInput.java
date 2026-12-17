@@ -6,7 +6,7 @@
 package ucar.nc2.grib.grib2;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.common.io.ByteStreams;
 import java.io.EOFException;
@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.io.InMemoryRandomAccessFile;
 
 public class TestGrib2CcsdsInput {

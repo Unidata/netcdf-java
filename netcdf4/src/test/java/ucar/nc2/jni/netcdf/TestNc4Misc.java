@@ -5,8 +5,10 @@
 
 package ucar.nc2.jni.netcdf;
 
-import org.junit.*;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -37,20 +39,20 @@ import java.util.List;
 public class TestNc4Misc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   @Test
   public void testUnlimitedDimension() throws IOException, InvalidRangeException {
-    String location = tempFolder.newFile().getAbsolutePath();
+    String location = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     File f = new File(location);
     assert f.delete();
 
@@ -88,7 +90,7 @@ public class TestNc4Misc {
   @Test
   public void testChunkStandard() throws IOException, InvalidRangeException {
     // define the file
-    String location = tempFolder.newFile().getAbsolutePath();
+    String location = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFileWriter dataFile = null;
 
@@ -155,11 +157,11 @@ public class TestNc4Misc {
     }
   }
 
-  @Ignore("remove ability to set chunk with attribute 2/10/2016")
+  @Disabled("remove ability to set chunk with attribute 2/10/2016")
   @Test
   public void testChunkFromAttribute() throws IOException, InvalidRangeException {
     // define the file
-    String location = tempFolder.newFile().getAbsolutePath();
+    String location = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFileWriter dataFile = null;
 
@@ -264,7 +266,7 @@ public class TestNc4Misc {
        * so that we can switch between define mode and write mode without
        * copying the file (this may work or may not).
        */
-      String fileName = tempFolder.newFile().getAbsolutePath();
+      String fileName = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
       NetcdfFileWriter writer = NetcdfFileWriter.createNew(version, fileName);
       writer.setExtraHeaderBytes(64 * 1024);
 
@@ -301,7 +303,7 @@ public class TestNc4Misc {
   @Test
   public void testAttributeChangeNc4() throws IOException {
     Path source = Paths.get(TestDir.cdmLocalFromTestDataDir + "dataset/testRename.nc4");
-    Path target = tempFolder.newFile().toPath();
+    Path target = File.createTempFile("temp", null, tempFolder).toPath();
     Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
     doRename(target.toString());
   }
@@ -309,7 +311,7 @@ public class TestNc4Misc {
   @Test
   public void testAttributeChangeNc3() throws IOException {
     Path source = Paths.get(TestDir.cdmLocalFromTestDataDir + "dataset/testRename.nc3");
-    Path target = tempFolder.newFile().toPath();
+    Path target = File.createTempFile("temp", null, tempFolder).toPath();
     Files.copy(source, target, StandardCopyOption.REPLACE_EXISTING);
     doRename(target.toString());
   }
@@ -341,10 +343,10 @@ public class TestNc4Misc {
 
     try (NetcdfFile ncd = NetcdfFile.open(filename)) {
       Variable var = ncd.findVariable(newVarName);
-      Assert.assertNotNull(var);
+      Assertions.assertNotNull(var);
       logger.debug(" check {}", var.getNameAndDimensions());
       String attValue = var.findAttributeString(attrToChange, "");
-      Assert.assertEquals(attValue, newAttrValue);
+      Assertions.assertEquals(attValue, newAttrValue);
 
       Array data = var.read();
       logger.debug("{}", data);

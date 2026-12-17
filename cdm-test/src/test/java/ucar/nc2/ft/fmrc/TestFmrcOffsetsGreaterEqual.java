@@ -4,11 +4,10 @@
  */
 package ucar.nc2.ft.fmrc;
 
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -34,12 +33,12 @@ public class TestFmrcOffsetsGreaterEqual {
   private static final String AWS_REGION_PROP_NAME = "aws.region";
   private static final String AWS_REGION = "us-east-1";
 
-  @BeforeClass
+  @BeforeAll
   public static void setAwsRegion() {
     System.setProperty(AWS_REGION_PROP_NAME, AWS_REGION);
   }
 
-  @AfterClass
+  @AfterAll
   public static void clearAwsRegion() {
     System.clearProperty(AWS_REGION_PROP_NAME);
   }
@@ -94,13 +93,14 @@ public class TestFmrcOffsetsGreaterEqual {
 
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testBestOffsetGE() throws IOException {
     checkBestOffsetGE(TestDir.cdmUnitTestDir + "ft/fmrc/espresso/.*.nc$");
   }
 
   @Test
-  @Category({NeedsExternalResource.class, Slow.class})
+  @NeedsExternalResource
+  @Slow
   public void testBestOffsetGEOnS3() throws IOException {
     // annotated Slow because these files contain record (coordinate) variables, and each
     // value is a call to the object.
@@ -131,20 +131,20 @@ public class TestFmrcOffsetsGreaterEqual {
 
       CalendarDate expected = CalendarDate.parseISOformat(null, "2013-05-05T00:00:00");
       CalendarDateUnit cdu = CalendarDateUnit.of(null, timeAxis.getUnitsString());
-      Assert.assertEquals(expected, cdu.getBaseCalendarDate());
+      Assertions.assertEquals(expected, cdu.getBaseCalendarDate());
 
       CalendarDateUnit cdu2 = CalendarDateUnit.of(null, runAxis.getUnitsString());
-      Assert.assertEquals(expected, cdu2.getBaseCalendarDate());
+      Assertions.assertEquals(expected, cdu2.getBaseCalendarDate());
 
       // offsetsGreaterEqual=26 drops the earlier offsets, so the Best time coordinate must start at 26 hours
       // (it would start at 0 if the offset filter were ignored)
-      Assert.assertEquals("first best time coord", 26.0, timeAxis.getCoordValue(0), 1.0e-8);
+      Assertions.assertEquals(26.0, timeAxis.getCoordValue(0), 1.0e-8, "first best time coord");
 
       // both runs must contribute to the Best dataset, otherwise the run coord check below cannot see the second run
-      Assert.assertTrue("run axis size = " + runAxis.getSize(), runAxis.getSize() > 12);
+      Assertions.assertTrue(runAxis.getSize() > 12, "run axis size = " + runAxis.getSize());
 
       for (int i = 0; i < runAxis.getSize(); i++) {
-        Assert.assertEquals("run coord", i < 12 ? 0 : 24, runAxis.getCoordValue(i), 1.0e-8);
+        Assertions.assertEquals(i < 12 ? 0 : 24, runAxis.getCoordValue(i), 1.0e-8, "run coord");
       }
     }
   }

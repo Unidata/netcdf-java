@@ -1,13 +1,13 @@
 package ucar.unidata.util;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * Created with IntelliJ IDEA.
@@ -77,7 +77,7 @@ public class TestStringUtil2 {
   private List<String> values6_sep6 = new ArrayList<String>();
   private List<String> values1_sep7 = new ArrayList<String>();
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
 
     values1_sep1.add("Broken? * **");

@@ -8,7 +8,7 @@ package ucar.units;
 import java.io.InputStreamReader;
 import java.io.LineNumberReader;
 import java.util.Date;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;

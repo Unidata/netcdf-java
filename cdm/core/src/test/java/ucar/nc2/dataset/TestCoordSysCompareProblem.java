@@ -8,8 +8,7 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Formatter;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Variable;
@@ -20,7 +19,7 @@ import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 /** Compare CoordSysBuilder (new) and CoordSystemBuilderImpl (old) with problem dataset */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoordSysCompareProblem {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 

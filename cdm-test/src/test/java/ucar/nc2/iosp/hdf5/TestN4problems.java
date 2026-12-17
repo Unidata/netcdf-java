@@ -5,9 +5,8 @@
 
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.AfterClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -29,11 +28,11 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 6/9/14
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestN4problems {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     H5header.setDebugFlags(new DebugFlagsImpl("")); // make sure debug flags are off
   }

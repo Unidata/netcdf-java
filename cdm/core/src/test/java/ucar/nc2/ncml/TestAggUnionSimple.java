@@ -5,10 +5,10 @@
 package ucar.nc2.ncml;
 
 import java.util.Formatter;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -122,7 +122,7 @@ public class TestAggUnionSimple {
 
   static NetcdfFile ncfile = null;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException {
     if (ncfile != null)
       return;
@@ -130,7 +130,7 @@ public class TestAggUnionSimple {
     ncfile = NetcdfDataset.openDataset(filename, false, null);
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws IOException {
     if (ncfile != null)
       ncfile.close();
@@ -295,7 +295,7 @@ public class TestAggUnionSimple {
   public void testScan() throws IOException {
     String filename = "file:./" + TestNcmlRead.topDir + "aggUnionScan.xml";
     try (NetcdfDataset scanFile = NetcdfDatasets.openDataset(filename, false, null)) {
-      Assert.assertTrue(CompareNetcdf2.compareFiles(ncfile, scanFile, new Formatter(), true, false, false));
+      Assertions.assertTrue(CompareNetcdf2.compareFiles(ncfile, scanFile, new Formatter(), true, false, false));
     }
   }
 

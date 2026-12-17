@@ -16,9 +16,9 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.InvalidRangeException;
 import ucar.nc2.Dimension;
@@ -39,7 +39,7 @@ import ucar.unidata.io.s3.S3TestsCommon;
 
 public class S3JoinNew {
 
-  @BeforeClass
+  @BeforeAll
   public static void setAwsRegion() {
     System.setProperty(S3TestsCommon.AWS_REGION_PROP_NAME, S3TestsCommon.AWS_G16_REGION);
   }
@@ -137,7 +137,7 @@ public class S3JoinNew {
     assertThat(compareData(NcmlTestsCommon.dataVarName, dataAgg.reduce(), dataSingle)).isTrue();
   }
 
-  @AfterClass
+  @AfterAll
   public static void clearAwsRegion() {
     System.clearProperty(S3TestsCommon.AWS_REGION_PROP_NAME);
   }

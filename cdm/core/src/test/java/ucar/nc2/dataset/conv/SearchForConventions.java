@@ -13,12 +13,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
-import org.junit.AfterClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.constants._Coordinate;
 import ucar.nc2.dataset.NetcdfDataset;
@@ -26,8 +23,9 @@ import ucar.nc2.dataset.NetcdfDatasets;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
-@Category(NeedsCdmUnitTest.class)
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+@NeedsCdmUnitTest
 public class SearchForConventions {
   private static final int MAX_SHOW = 1000;
   private static final String tempDir = "C:/Temp/conv/";
@@ -39,7 +37,6 @@ public class SearchForConventions {
   private static Multimap<String, String> convMap = ArrayListMultimap.create();
   private static Multimap<String, String> builderMap = ArrayListMultimap.create();
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() {
     Collection<Object[]> filenames = new ArrayList<>();
     try {
@@ -58,7 +55,7 @@ public class SearchForConventions {
     return filenames;
   }
 
-  @AfterClass
+  @AfterAll
   public static void showResults() throws IOException {
     Path tempPath = Paths.get(tempDir);
     if (!Files.exists(tempPath)) {
@@ -90,13 +87,13 @@ public class SearchForConventions {
 
   private String filename;
 
-  public SearchForConventions(String filename) {
-    this.filename = filename;
-  }
+  
 
-  @Test
-  @Ignore("Not a test - really a utility program")
-  public void findConventions() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  @Disabled("Not a test - really a utility program")
+  public void findConventions(String filename) throws IOException {
+    this.filename = filename;
     System.out.printf("%s%n", filename);
     try (NetcdfFile ncfile = NetcdfDatasets.openFile(filename, null)) {
       String convName = ncfile.getRootGroup().attributes().findAttributeString("Conventions", null);

@@ -1,10 +1,9 @@
 package ucar.nc2;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.InvalidRangeException;
 import ucar.ma2.Range;
 import ucar.ma2.Section;
@@ -39,7 +38,7 @@ public class TestParsedSectionSpec {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGroupAndMembers() throws InvalidRangeException, IOException {
     try (NetcdfFile ncfile = NetcdfFiles.open(TestDir.cdmUnitTestDir + "formats/netcdf4/compound/simple_nc4.nc4")) {
       Variable v = ncfile.findVariable("grp1/data");
@@ -61,7 +60,7 @@ public class TestParsedSectionSpec {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testEscaping() throws InvalidRangeException, IOException {
     try (NetcdfFile ncfile = NetcdfDatasets.openDataset(TestDir.cdmUnitTestDir + "ncml/escapeNames.ncml")) {
       Group g = ncfile.findGroup("group.name");
@@ -89,7 +88,7 @@ public class TestParsedSectionSpec {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testEscaping2() throws InvalidRangeException, IOException {
     try (NetcdfFile ncfile = NetcdfDatasets.openDataset(TestDir.cdmUnitTestDir + "ncml/escapeNames.ncml")) {
       Group g = ncfile.findGroup("group(name");

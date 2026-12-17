@@ -7,8 +7,8 @@ package ucar.unidata.geoloc.projection;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.geoloc.projection.LambertConformal;
-import static org.junit.Assert.assertTrue;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 import java.lang.invoke.MethodHandles;
 
 /**
@@ -30,48 +30,54 @@ public class TestLambertConformal {
   /**
    * LambertConformal should reject latitude-at-origin less than -90.
    */
-  @Test(expected = IllegalArgumentException.class)
+  @Test
   public void rejectCenterLatTooNegative() {
-    LambertConformal lc = new LambertConformal(-91., 0., 30., 45.);
+    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+        () -> new LambertConformal(-91., 0., 30., 45.));
   }
 
   /**
    * LambertConformal should reject latitude-at-origin greater than +90.
    */
-  @Test(expected = IllegalArgumentException.class)
+  @Test
   public void rejectCenterLatTooPositive() {
-    LambertConformal lc = new LambertConformal(+91., 0., 30., 45.);
+    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+        () -> new LambertConformal(+91., 0., 30., 45.));
   }
 
   /**
    * LambertConformal should reject standard parallel #1 set to -90.
    */
-  @Test(expected = IllegalArgumentException.class)
+  @Test
   public void rejectParallel1AtSouthPole() {
-    LambertConformal lc = new LambertConformal(45., 0., -90., -45.);
+    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+        () -> new LambertConformal(45., 0., -90., -45.));
   }
 
   /**
    * LambertConformal should reject standard parallel #1 set to +90.
    */
-  @Test(expected = IllegalArgumentException.class)
+  @Test
   public void rejectParallel1AtNorthPole() {
-    LambertConformal lc = new LambertConformal(45., 0., 90., 45.);
+    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+        () -> new LambertConformal(45., 0., 90., 45.));
   }
 
   /**
    * LambertConformal should reject standard parallel #2 set to -90.
    */
-  @Test(expected = IllegalArgumentException.class)
+  @Test
   public void rejectParallel2AtSouthPole() {
-    LambertConformal lc = new LambertConformal(45., 0., -45., -90.);
+    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+        () -> new LambertConformal(45., 0., -45., -90.));
   }
 
   /**
    * LambertConformal should reject standard parallel #2 set to +90.
    */
-  @Test(expected = IllegalArgumentException.class)
+  @Test
   public void rejectParallel2AtNorthPole() {
-    LambertConformal lc = new LambertConformal(45., 0., 45., 90.);
+    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class,
+        () -> new LambertConformal(45., 0., 45., 90.));
   }
 }

@@ -3,7 +3,7 @@ package thredds.ui.widget;
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestScaledPanel {
 

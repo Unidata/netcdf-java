@@ -4,10 +4,10 @@
  */
 package ucar.nc2;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -22,13 +22,13 @@ public class TestStructure {
 
   NetcdfFile ncfile;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     ncfile = NetcdfFiles.open(TestDir.cdmLocalTestDataDir + "testWriteRecord.nc", -1, null,
         NetcdfFile.IOSP_MESSAGE_ADD_RECORD_STRUCTURE);
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     ncfile.close();
   }
@@ -38,7 +38,7 @@ public class TestStructure {
     List<Variable> vars = ncfile.getVariables();
     String[] trueNames = {"rh", "T", "lat", "lon", "time", "recordvarTest", "record"};
     for (int i = 0; i < vars.size(); i++) {
-      Assert.assertEquals("Checking names", trueNames[i], vars.get(i).getFullName());
+      Assertions.assertEquals(trueNames[i], vars.get(i).getFullName(), "Checking names");
     }
 
     Structure record = (Structure) ncfile.findVariable("record");
@@ -47,7 +47,7 @@ public class TestStructure {
     vars = record.getVariables();
     String[] trueRecordNames = {"record.rh", "record.T", "record.time", "record.recordvarTest"};
     for (int i = 0; i < vars.size(); i++) {
-      Assert.assertEquals("Checking record names", trueRecordNames[i], vars.get(i).getFullName());
+      Assertions.assertEquals(trueRecordNames[i], vars.get(i).getFullName(), "Checking record names");
     }
 
     Variable time = ncfile.findVariable("record.time");
@@ -56,7 +56,7 @@ public class TestStructure {
     Variable time2 = record.findVariable("time");
     assert time2 != null;
 
-    Assert.assertEquals(time, time2);
+    Assertions.assertEquals(time, time2);
   }
 
   @Test
@@ -79,7 +79,7 @@ public class TestStructure {
         totalAll += data.getSize() * m.getDataType().getSize();
       }
     }
-    Assert.assertEquals("Total bytes read", 304, totalAll);
+    Assertions.assertEquals(304, totalAll, "Total bytes read");
 
     // read one at a time
     int numrecs = record.getShape()[0];
@@ -94,7 +94,7 @@ public class TestStructure {
         totalOne += data.getSize() * m.getDataType().getSize();
       }
     }
-    Assert.assertEquals("testReadStructureCountBytesRead", totalAll, totalOne);
+    Assertions.assertEquals(totalAll, totalOne, "testReadStructureCountBytesRead");
 
     // read with the iterator
     long totalIter = 0;
@@ -107,7 +107,7 @@ public class TestStructure {
         }
       }
     }
-    Assert.assertEquals("Bytes through iteration", totalIter, totalOne);
+    Assertions.assertEquals(totalIter, totalOne, "Bytes through iteration");
   }
 
   @Test
@@ -229,7 +229,7 @@ public class TestStructure {
       for (int k = 0; k < shape[1]; k++) {
         int want = 20 * recnum + 4 * j + k + 1;
         int val = rha.get(j, k);
-        Assert.assertEquals(" " + recnum + " " + j + " " + k + " " + want + " " + val, want, val);
+        Assertions.assertEquals(want, val, " " + recnum + " " + j + " " + k + " " + want + " " + val);
       }
     }
   }

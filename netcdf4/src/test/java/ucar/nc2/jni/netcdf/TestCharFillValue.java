@@ -11,12 +11,11 @@
 
 package ucar.nc2.jni.netcdf;
 
-import org.junit.Assert;
-import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -35,6 +34,7 @@ import ucar.unidata.util.test.UnitTestCommon;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
+import java.io.File;
 public class TestCharFillValue extends UnitTestCommon {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -43,22 +43,22 @@ public class TestCharFillValue extends UnitTestCommon {
   private final String charFillValue = "F";
   private final String charNullFillValue = "\0";
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   @Test
   public void testCharFillValue() throws IOException {
     logger.info("*** Test Non-Null Character Fill Value");
 
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf4(NetcdfFileFormat.NETCDF4, filename, null);
     Dimension charDim = writerb.addDimension("charDim", 3);
     Variable.Builder charVar = writerb.addVariable(charVarName, DataType.CHAR, charDim.getName());
@@ -91,7 +91,7 @@ public class TestCharFillValue extends UnitTestCommon {
       logger.debug("expected fill value: |{}|", charFillValue);
       logger.debug("actual filled value: |{}|", s);
       for (int i = 0; i < s.length(); i++) {
-        Assert.assertTrue("position " + i, charFillValue.charAt(0) == s.charAt(i));
+        Assertions.assertTrue(charFillValue.charAt(0) == s.charAt(i), "position " + i);
       }
     }
   }
@@ -102,7 +102,7 @@ public class TestCharFillValue extends UnitTestCommon {
   public void testNullCharFillValue() throws IOException {
     logger.info("\n*** Test Null Character Fill Value");
 
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf4(NetcdfFileFormat.NETCDF4, filename, null);
 
     Dimension charDim = writerb.addDimension("charDim", 3);
@@ -133,7 +133,7 @@ public class TestCharFillValue extends UnitTestCommon {
       }
       logger.debug("|");
       for (int i = 0; i < s.length(); i++) {
-        Assert.assertTrue("position " + i, charNullFillValue.charAt(0) == s.charAt(i));
+        Assertions.assertTrue(charNullFillValue.charAt(0) == s.charAt(i), "position " + i);
       }
     }
   }

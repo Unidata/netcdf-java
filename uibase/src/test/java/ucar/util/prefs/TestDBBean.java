@@ -5,12 +5,9 @@
 
 package ucar.util.prefs;
 
-import org.junit.Ignore;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.beans.*;
@@ -18,20 +15,20 @@ import java.io.*;
 import java.lang.invoke.MethodHandles;
 import java.util.*;
 
+import java.io.File;
 /** simulate a bean that might look like a DB row, say 20 fields */
-@RunWith(JUnit4.class)
 public class TestDBBean {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   static {
     System.setProperty("java.util.prefs.PreferencesFactory", "ucar.util.prefs.PreferencesExtFactory");
   }
 
   @Test
-  @Ignore("Broken - please have a look.")
+  @Disabled("Broken - please have a look.")
   public void testDBrow() {
     // System.getProperty("ucar.util.prefs.PreferencesExtFactory");
     long start, end;
@@ -91,7 +88,7 @@ public class TestDBBean {
   void writeDirect(int nbeans) {
     XMLEncoder en = null;
     try {
-      en = new XMLEncoder(new BufferedOutputStream(new FileOutputStream(tempFolder.newFile())));
+      en = new XMLEncoder(new BufferedOutputStream(new FileOutputStream(File.createTempFile("temp", null, tempFolder))));
     } catch (IOException e) {
       System.out.println("XMLEncoder Creation failed " + e);
       System.exit(1);
@@ -112,7 +109,7 @@ public class TestDBBean {
   void readDirect(int nbeans) {
     XMLDecoder en = null;
     try {
-      en = new XMLDecoder(new BufferedInputStream(new FileInputStream(tempFolder.newFile())));
+      en = new XMLDecoder(new BufferedInputStream(new FileInputStream(File.createTempFile("temp", null, tempFolder))));
     } catch (IOException e) {
       System.out.println("XMLDecoder Creation failed " + e);
       System.exit(1);
@@ -133,7 +130,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);
@@ -157,7 +154,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);
@@ -175,7 +172,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);
@@ -201,7 +198,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);
@@ -220,7 +217,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);
@@ -244,7 +241,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);
@@ -262,7 +259,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);
@@ -296,7 +293,7 @@ public class TestDBBean {
     XMLStore store = null;
     PreferencesExt userRoot = null;
     try {
-      store = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      store = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
       userRoot = store.getPreferences();
     } catch (IOException e) {
       System.out.println("XMLStore Creation failed " + e);

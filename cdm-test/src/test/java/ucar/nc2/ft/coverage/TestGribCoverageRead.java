@@ -7,9 +7,8 @@ package ucar.nc2.ft.coverage;
 import static com.google.common.truth.Truth.assertThat;
 
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -35,7 +34,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 2/9/2016.
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCoverageRead {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -48,22 +47,22 @@ public class TestGribCoverageRead {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(2, cc.getCoverageCollections().size());
+      Assertions.assertEquals(2, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertEquals(FeatureType.FMRC, gds.getCoverageType());
+      Assertions.assertEquals(FeatureType.FMRC, gds.getCoverageType());
 
       String covName = "Temperature_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(6 * 36 * 29 * 65 * 93 * 4, size);
+      Assertions.assertEquals(6 * 36 * 29 * 65 * 93 * 4, size);
 
       // LOOK if we dont set the runtime, assume latest. driven by Cdmrf spec. could be different.
       SubsetParams subset = new SubsetParams().setVertCoord(300.0).setTime(useDate);
       GeoReferencedArray geo = cover.readData(subset);
       Array data = geo.getData();
       logger.debug("{}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(new int[] {1, 1, 1, 65, 93}, data.getShape());
+      Assertions.assertArrayEquals(new int[] {1, 1, 1, 65, 93}, data.getShape());
 
       float first = data.getFloat(0);
       float last = data.getFloat((int) data.getSize() - 1);
@@ -80,21 +79,21 @@ public class TestGribCoverageRead {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(2, cc.getCoverageCollections().size());
+      Assertions.assertEquals(2, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(1);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       String covName = "Temperature_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(41 * 29 * 65 * 93 * 4, size);
+      Assertions.assertEquals(41 * 29 * 65 * 93 * 4, size);
 
       SubsetParams subset = new SubsetParams().setVertCoord(300.0).setTime(useDate);
       GeoReferencedArray geo = cover.readData(subset);
       Array data = geo.getData();
       logger.debug("{}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(new int[] {1, 1, 65, 93}, data.getShape());
+      Assertions.assertArrayEquals(new int[] {1, 1, 65, 93}, data.getShape());
 
       float first = data.getFloat(0);
       float last = data.getFloat((int) data.getSize() - 1);
@@ -112,21 +111,21 @@ public class TestGribCoverageRead {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       String covName = "Temperature_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(25243920, size);
+      Assertions.assertEquals(25243920, size);
 
       SubsetParams subset = new SubsetParams().setVertCoord(200.0).setTimeOffset(42.0);
       GeoReferencedArray geo = cover.readData(subset);
       Array data = geo.getData();
       logger.debug("{}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(new int[] {1, 1, 65, 93}, data.getShape());
+      Assertions.assertArrayEquals(new int[] {1, 1, 65, 93}, data.getShape());
 
       float first = data.getFloat(0);
       float last = data.getFloat((int) data.getSize() - 1);
@@ -143,21 +142,21 @@ public class TestGribCoverageRead {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       String covName = "Temperature_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(4 * 5 * 1377 * 2145 * 4, size);
+      Assertions.assertEquals(4 * 5 * 1377 * 2145 * 4, size);
 
       SubsetParams subset = new SubsetParams().setVertCoord(70000).setTimeOffset(2);
       GeoReferencedArray geo = cover.readData(subset);
       Array data = geo.getData();
       logger.debug("{}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(new int[] {1, 1, 1377, 2145}, data.getShape());
+      Assertions.assertArrayEquals(new int[] {1, 1, 1377, 2145}, data.getShape());
 
       float val = data.getFloat(40600);
       logger.debug("data val at {} = {}", 40600, val);
@@ -176,21 +175,21 @@ public class TestGribCoverageRead {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       String covName = "Relative_humidity_sigma";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(2 * 181 * 360 * 4, size);
+      Assertions.assertEquals(2 * 181 * 360 * 4, size);
 
       SubsetParams subset = new SubsetParams().setTimeOffset(6);
       GeoReferencedArray geo = cover.readData(subset);
       Array data = geo.getData();
       logger.debug("{}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(new int[] {1, 1, 181, 360}, data.getShape());
+      Assertions.assertArrayEquals(new int[] {1, 1, 181, 360}, data.getShape());
 
       float val = data.getFloat(3179);
       logger.debug("data val at {} = {}", 3179, val);
@@ -209,22 +208,22 @@ public class TestGribCoverageRead {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(2, cc.getCoverageCollections().size());
+      Assertions.assertEquals(2, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertEquals(FeatureType.FMRC, gds.getCoverageType());
+      Assertions.assertEquals(FeatureType.FMRC, gds.getCoverageType());
 
       String covName = "Vertical_velocity_pressure_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(6 * 35 * 9 * 65 * 93 * 4, size);
+      Assertions.assertEquals(6 * 35 * 9 * 65 * 93 * 4, size);
 
       SubsetParams subset = new SubsetParams().setRunTime(CalendarDate.parseISOformat(null, "2014-10-24T12:00:00Z"))
           .setTimeOffset(42).setVertCoord(500);
       GeoReferencedArray geo = cover.readData(subset);
       Array data = geo.getData();
       logger.debug("{}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(new int[] {1, 1, 1, 65, 93}, data.getShape());
+      Assertions.assertArrayEquals(new int[] {1, 1, 1, 65, 93}, data.getShape());
 
       float val = data.getFloat(0);
       logger.debug("data val first = {}", val);

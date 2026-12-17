@@ -6,7 +6,7 @@
 package ucar.nc2.grib;
 
 import javax.annotation.Nullable;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -171,7 +171,7 @@ public class GribCoordsMatchGbx {
     }
 
     for (int i = 0; i < shape.length - 2; i++) {
-      Assert.assertEquals(Arrays.toString(shape), 1, shape[i]);
+      Assertions.assertEquals(1, shape[i], Arrays.toString(shape));
     }
 
     if (isGrib1)
@@ -391,7 +391,7 @@ public class GribCoordsMatchGbx {
         tryAgain(coords);
         logger.debug("{} {} failed on runtime {} != gbx {}", kind, name, rt_val, gribDate);
       }
-      Assert.assertEquals(gribDate, rt_val);
+      Assertions.assertEquals(gribDate, rt_val);
     }
 
     // check time
@@ -410,7 +410,7 @@ public class GribCoordsMatchGbx {
         logger.debug("{} {} failed on time intv: coord=[{},{}] gbx =[{},{}]", kind, name, date_bounds[0],
             date_bounds[1], gbxInv[0], gbxInv[1]);
       }
-      Assert.assertArrayEquals(date_bounds, gbxInv);
+      Assertions.assertArrayEquals(date_bounds, gbxInv);
 
     } else if (time_val != null) {
       CalendarDate gbxDate = getForecastDate(pdss, ptime);
@@ -418,7 +418,7 @@ public class GribCoordsMatchGbx {
         tryAgain(coords);
         logger.debug("{} {} failed on time: coord={} gbx = {}", kind, name, time_val, gbxDate);
       }
-      Assert.assertEquals(time_val, gbxDate);
+      Assertions.assertEquals(time_val, gbxDate);
     }
 
     // check vert
@@ -583,7 +583,7 @@ public class GribCoordsMatchGbx {
     }
 
     boolean ok = paramOk && runtimeOk && timeOk && vertOk;
-    Assert.assertTrue(ok);
+    Assertions.assertTrue(ok);
   }
 
   void tryAgain(SubsetParams coords) {

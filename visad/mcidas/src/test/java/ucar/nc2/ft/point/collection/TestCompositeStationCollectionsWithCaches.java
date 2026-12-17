@@ -10,11 +10,10 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.constants.FeatureType;
 import ucar.nc2.dataset.NetcdfDatasets;
 import ucar.nc2.ft.DsgFeatureCollection;
@@ -39,7 +38,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
  * although it wasn't clear exactly how and it's done in a roundabout way.
  *
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCompositeStationCollectionsWithCaches {
 
   private final static String COLLECTION = ucar.nc2.ft.point.collection.CompositeDatasetFactory.SCHEME
@@ -48,7 +47,7 @@ public class TestCompositeStationCollectionsWithCaches {
   private static boolean checkNetcdfFileCache;
   private static boolean checkRafCache;
 
-  @BeforeClass
+  @BeforeAll
   public static void setupCaches() {
     RandomAccessFile.enableDefaultGlobalFileCache();
     NetcdfDatasets.initNetcdfFileCache(1, 10, 15, 200);
@@ -175,13 +174,13 @@ public class TestCompositeStationCollectionsWithCaches {
     }
   }
 
-  @After
+  @AfterEach
   public void cleanupAfterEach() {
     NetcdfDatasets.getNetcdfFileCache().clearCache(true);
     RandomAccessFile.getGlobalFileCache().clearCache(true);
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanup() {
     NetcdfDatasets.shutdown();
     RandomAccessFile.setGlobalFileCache(null);

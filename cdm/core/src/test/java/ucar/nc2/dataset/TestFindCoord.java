@@ -4,8 +4,8 @@
  */
 package ucar.nc2.dataset;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
@@ -221,7 +221,7 @@ public class TestFindCoord {
           if (expect[i] != index)
             index = bounded ? axis1D.findCoordElementBounded(v) : axis1D.findCoordElement(v);
 
-          Assert.assertEquals(varName + " bounded=" + bounded, expect[i], index);
+          Assertions.assertEquals(expect[i], index, varName + " bounded=" + bounded);
         }
       }
 

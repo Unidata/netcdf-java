@@ -2,11 +2,8 @@ package ucar.nc2.ncml;
 
 import org.apache.commons.io.filefilter.NotFileFilter;
 import org.apache.commons.io.filefilter.SuffixFileFilter;
-import org.junit.*;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.DatasetUrl;
@@ -19,6 +16,9 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.io.File;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * TestWrite NcML, read back and compare with original.
  *
@@ -27,15 +27,13 @@ import java.util.List;
  * @author caron
  * @since 11/2/13
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNcmlWriteAndCompareShared {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     String datadir = TestDir.cdmUnitTestDir;
 
@@ -84,17 +82,17 @@ public class TestNcmlWriteAndCompareShared {
 
   /////////////////////////////////////////////////////////////
   private final boolean showFiles = true;
-  private final boolean compareData;
-  private final DatasetUrl durl;
+  private boolean compareData;
+  private DatasetUrl durl;
 
-  public TestNcmlWriteAndCompareShared(String location, boolean compareData) throws IOException {
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareNcML(String location, boolean compareData) throws IOException {
     this.durl = DatasetUrl.findDatasetUrl(location);
-    this.compareData = compareData;
-  }
-
-  @Test
-  public void compareNcML() throws IOException {
-    new CompareNcml(tempFolder, durl, compareData, showFiles);
+      this.compareData = compareData;
+    new CompareNcml(tempFolder.toPath(), durl, compareData, showFiles);
   }
 
 }

@@ -1,7 +1,7 @@
 package ucar.nc2.jni.netcdf;
 
 import java.io.IOException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.Attribute;
 
 public class TestUnloadedNc4Iosp {

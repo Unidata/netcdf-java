@@ -4,12 +4,9 @@
  */
 package ucar.nc2.ft.coverage;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -22,20 +19,20 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * testing non-othogonal 2D time coords
  *
  * @author caron
  * @since 1/6/2016.
  */
-@RunWith(Parameterized.class)
-@Category(NeedsRdaData.class)
+@NeedsRdaData
 public class TestGribCoverageOrth {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private static String topdir = "D:/work/rdavm/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result.add(new Object[] {topdir + "ds277.6/monthly/ds277.6.ncx4"});
@@ -44,23 +41,23 @@ public class TestGribCoverageOrth {
 
   String filename;
 
-  public TestGribCoverageOrth(String filename) {
-    this.filename = filename;
-  }
+  
 
-  @Ignore("files not present")
-  @Test
-  public void testGridCoverageDatasetFmrc() throws IOException, InvalidRangeException {
+  @Disabled("files not present")
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testGridCoverageDatasetFmrc(String filename) throws IOException, InvalidRangeException {
+    this.filename = filename;
     System.out.printf("%s%n", filename);
     try (FeatureDatasetCoverage fdc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, fdc);
+      Assertions.assertNotNull(fdc, filename);
       CoverageCollection cc = fdc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull(FeatureType.GRID.toString(), cc);
+      Assertions.assertNotNull(cc, FeatureType.GRID.toString());
 
       System.out.printf(" %s type=%s%n", cc.getName(), cc.getCoverageType());
       for (CoverageCoordSys coordSys : cc.getCoordSys()) {
-        Assert.assertTrue(coordSys.isTime2D(coordSys.getAxis(AxisType.RunTime)));
-        Assert.assertTrue(coordSys.isTime2D(coordSys.getTimeAxis()));
+        Assertions.assertTrue(coordSys.isTime2D(coordSys.getAxis(AxisType.RunTime)));
+        Assertions.assertTrue(coordSys.isTime2D(coordSys.getTimeAxis()));
       }
 
       for (CoverageCoordAxis axis : cc.getCoordAxes()) {

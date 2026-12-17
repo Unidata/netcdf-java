@@ -1,7 +1,7 @@
 package ucar.unidata.geoloc.projection.sat;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -26,15 +26,15 @@ public class TestMSGnavigation {
     // this test, that's the only argument I care about.
     MSGnavigation msgNav = new MSGnavigation(0.0, 180, R_EQ, R_POL, SAT_HEIGHT, SAT_HEIGHT - R_EQ, SAT_HEIGHT - R_EQ);
 
-    Assert.assertEquals(Math.PI, msgNav.getLon0(), 1e-6); // 180° = π radians.
+    Assertions.assertEquals(Math.PI, msgNav.getLon0(), 1e-6); // 180° = π radians.
 
     // The 2 tests below failed prior to TDS-575 being fixed.
 
     MSGnavigation msgNavCopy1 = (MSGnavigation) msgNav.constructCopy();
-    Assert.assertEquals(Math.PI, msgNavCopy1.getLon0(), 1e-6); // 180° = π radians.
+    Assertions.assertEquals(Math.PI, msgNavCopy1.getLon0(), 1e-6); // 180° = π radians.
 
     MSGnavigation msgNavCopy2 = (MSGnavigation) msgNavCopy1.constructCopy();
-    Assert.assertEquals(Math.PI, msgNavCopy2.getLon0(), 1e-6); // 180° = π radians.
+    Assertions.assertEquals(Math.PI, msgNavCopy2.getLon0(), 1e-6); // 180° = π radians.
   }
 
   //////////////////////////////////////////////////////////////////////////////////////////////////////////

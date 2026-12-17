@@ -5,8 +5,8 @@
 
 package ucar.nc2.dataset;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.Attribute;
 import ucar.nc2.Group;
 import ucar.nc2.NetcdfFile;
@@ -32,7 +32,7 @@ public class TestCfSubConventionProvider {
   private static final NetcdfDataset.Builder<?> YOLO_PARTIAL_NCDB = NetcdfDataset.builder();
   private static final NetcdfDataset.Builder<?> HECK_NCDB = NetcdfDataset.builder();
 
-  @BeforeClass
+  @BeforeAll
   public static void makeNcdBuilders() throws IOException {
     NetcdfFile.Builder<?> cfNcfb = NetcdfFile.builder();
     NetcdfFile.Builder<?> yoloExactNcfb = NetcdfFile.builder();

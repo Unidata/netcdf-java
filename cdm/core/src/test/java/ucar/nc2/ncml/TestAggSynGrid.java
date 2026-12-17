@@ -4,7 +4,7 @@
  */
 package ucar.nc2.ncml;
 
-import org.junit.*;
+import org.junit.jupiter.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.*;
@@ -25,7 +25,7 @@ public class TestAggSynGrid {
   static GridDataset gds = null;
   static final String filename = "file:./" + TestNcmlRead.topDir + "aggSynGrid.xml";
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException {
     if (gds != null)
       return;
@@ -33,7 +33,7 @@ public class TestAggSynGrid {
     logger.debug("open {}", filename);
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws IOException {
     if (gds != null)
       gds.close();

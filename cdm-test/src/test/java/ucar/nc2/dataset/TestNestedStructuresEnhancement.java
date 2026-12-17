@@ -4,8 +4,8 @@
  */
 package ucar.nc2.dataset;
 
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.StructureDataIterator;
@@ -29,7 +29,7 @@ import java.lang.invoke.MethodHandles;
 public class TestNestedStructuresEnhancement {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Ignore("cant deal with BUFR at the moment")
+  @Disabled("cant deal with BUFR at the moment")
   @Test
   public void testNestedTable() throws IOException, InvalidRangeException {
     String filename = TestDir.cdmLocalFromTestDataDir + "dataset/nestedTable.bufr";
@@ -54,7 +54,7 @@ public class TestNestedStructuresEnhancement {
     }
   }
 
-  @Ignore("cant deal with BUFR at the moment")
+  @Disabled("cant deal with BUFR at the moment")
   @Test
   public void testNestedTableEnhanced() throws IOException, InvalidRangeException {
     String filename = TestDir.cdmLocalFromTestDataDir + "dataset/nestedTable.bufr";

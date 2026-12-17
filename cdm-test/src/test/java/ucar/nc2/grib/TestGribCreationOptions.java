@@ -4,9 +4,8 @@
  */
 package ucar.nc2.grib;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Dimension;
@@ -24,7 +23,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 3/11/2015
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCreationOptions {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -53,9 +52,9 @@ public class TestGribCreationOptions {
     String dataset = TestDir.cdmUnitTestDir + "gribCollections/hrrr/DewpointTempFromGsdHrrrrConus3surface.grib2";
     try (NetcdfDataset ds = NetcdfDatasets.openDataset(dataset)) {
       Variable v = ds.findVariable("DPT_P0_L103_GLC0_height_above_ground");
-      Assert.assertNotNull("DPT_P0_L103_GLC0_height_above_ground", v);
+      Assertions.assertNotNull(v, "DPT_P0_L103_GLC0_height_above_ground");
       Dimension d = v.getDimension(0);
-      Assert.assertEquals(57, d.getLength());
+      Assertions.assertEquals(57, d.getLength());
     }
 
   }

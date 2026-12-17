@@ -12,13 +12,10 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.VariableSimpleIF;
@@ -32,6 +29,8 @@ import ucar.nc2.util.CompareNetcdf2;
 import ucar.nc2.write.NetcdfFileFormat;
 import ucar.unidata.util.test.CheckPointFeatureDataset;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test CFPointWriter, write into nc, nc4 and nc4c (classic) files
  * C:/dev/github/thredds/cdm/target/test/tmp/stationRaggedContig.ncml.nc4
@@ -39,13 +38,11 @@ import ucar.unidata.util.test.CheckPointFeatureDataset;
  * @author caron
  * @since 4/11/12
  */
-@RunWith(Parameterized.class)
 public class TestCFPointWriter {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -59,56 +56,68 @@ public class TestCFPointWriter {
     return result;
   }
 
-  private final String location;
-  private final FeatureType ftype;
-  private final int countExpected;
+  private String location;
+  private FeatureType ftype;
+  private int countExpected;
   private final boolean show = false;
 
-  public TestCFPointWriter(String location, FeatureType ftype, int countExpected) {
+  
+
+  // @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testWrite3col(String location, FeatureType ftype, int countExpected) throws IOException {
     this.location = location;
-    this.ftype = ftype;
-    this.countExpected = countExpected;
-  }
-
-  // @Test
-  public void testWrite3col() throws IOException {
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     CFPointWriterConfig config = CFPointWriterConfig.builder().build();
-    int count = writeDataset(location, ftype, config, show, tempFolder.newFile()); // column oriented
+    int count = writeDataset(location, ftype, config, show, File.createTempFile("temp", null, tempFolder)); // column oriented
     System.out.printf("%s netcdf3 count=%d%n", location, count);
     assert count == countExpected : "count =" + count + " expected " + countExpected;
   }
 
-  @Test
-  public void testWrite3() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testWrite3(String location, FeatureType ftype, int countExpected) throws IOException {
+    this.location = location;
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     CFPointWriterConfig config = CFPointWriterConfig.builder().build();
-    int count = writeDataset(location, ftype, config, show, tempFolder.newFile());
+    int count = writeDataset(location, ftype, config, show, File.createTempFile("temp", null, tempFolder));
     System.out.printf("%s netcdf3 count=%d%n", location, count);
     assert count == countExpected : "count =" + count + " expected " + countExpected;
   }
 
-  @Test
-  public void testWrite4classic() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testWrite4classic(String location, FeatureType ftype, int countExpected) throws IOException {
+    this.location = location;
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     // Ignore this test if NetCDF-4 isn't present.
     if (!NetcdfClibrary.isLibraryPresent()) {
       return;
     }
 
     CFPointWriterConfig config = CFPointWriterConfig.builder().setFormat(NetcdfFileFormat.NETCDF4).build();
-    int count = writeDataset(location, ftype, config, show, tempFolder.newFile());
+    int count = writeDataset(location, ftype, config, show, File.createTempFile("temp", null, tempFolder));
     System.out.printf("%s netcdf4_classic count=%d%n", location, count);
     assert count == countExpected : "count =" + count + " expected " + countExpected;
   }
 
-  // @Test
-  @Ignore("doesnt work: coordinate axes that are members of nc4 structures")
-  public void testWrite4() throws IOException {
+  // @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  @Disabled("doesnt work: coordinate axes that are members of nc4 structures")
+  public void testWrite4(String location, FeatureType ftype, int countExpected) throws IOException {
+    this.location = location;
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     // Ignore this test if NetCDF-4 isn't present.
     if (!NetcdfClibrary.isLibraryPresent()) {
       return;
     }
 
     CFPointWriterConfig config = CFPointWriterConfig.builder().setFormat(NetcdfFileFormat.NETCDF4).build();
-    int count = writeDataset(location, ftype, config, show, tempFolder.newFile());
+    int count = writeDataset(location, ftype, config, show, File.createTempFile("temp", null, tempFolder));
     System.out.printf("%s netcdf4 count=%d%n", location, count);
     assert count == countExpected : "count =" + count + " expected " + countExpected;
   }
@@ -159,7 +168,7 @@ public class TestCFPointWriter {
         // sanity checks
         compare(fdpoint, (FeatureDatasetPoint) result);
         CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, ftype, show);
-        Assert.assertTrue("npoints", 0 < checker.check());
+        Assertions.assertTrue(0 < checker.check(), "npoints");
 
       }
       return count;

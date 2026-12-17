@@ -1,15 +1,12 @@
 package ucar.nc2.grib;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static ucar.nc2.grib.GribNumbers.*;
 
-@RunWith(JUnit4.class)
 public class TestGribNumbers {
 
   @Test

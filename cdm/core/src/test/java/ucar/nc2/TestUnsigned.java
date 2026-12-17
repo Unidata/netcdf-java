@@ -5,8 +5,8 @@
 
 package ucar.nc2;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -26,9 +26,9 @@ public class TestUnsigned {
   public void testSigned() throws IOException {
     try (NetcdfFile ncfile = NetcdfDatasets.openDataset(TestDir.cdmLocalTestDataDir + "testWrite.nc")) {
       Variable v = ncfile.findVariable("bvar");
-      Assert.assertNotNull(v);
-      Assert.assertFalse(v.getDataType().isUnsigned());
-      Assert.assertEquals(DataType.BYTE, v.getDataType());
+      Assertions.assertNotNull(v);
+      Assertions.assertFalse(v.getDataType().isUnsigned());
+      Assertions.assertEquals(DataType.BYTE, v.getDataType());
 
       boolean hasSigned = false;
       Array data = v.read();
@@ -45,8 +45,8 @@ public class TestUnsigned {
   public void testUnsigned() throws IOException {
     try (NetcdfFile ncfile = NetcdfDatasets.openDataset(TestDir.cdmLocalTestDataDir + "testUnsignedByte.ncml")) {
       Variable v = ncfile.findVariable("bvar");
-      Assert.assertNotNull(v);
-      Assert.assertEquals(DataType.FLOAT, v.getDataType()); // has float scale_factor
+      Assertions.assertNotNull(v);
+      Assertions.assertEquals(DataType.FLOAT, v.getDataType()); // has float scale_factor
 
       boolean hasSigned = false;
       Array data = v.read();
@@ -55,7 +55,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertFalse(hasSigned);
+      Assertions.assertFalse(hasSigned);
     }
   }
 
@@ -72,8 +72,8 @@ public class TestUnsigned {
 
     try (NetcdfDataset ncd = NetcdfDatasets.openNcmlDataset(new StringReader(ncml), null, null)) {
       Variable v = ncd.findVariable("bvar");
-      Assert.assertNotNull(v);
-      Assert.assertEquals(DataType.FLOAT, v.getDataType());
+      Assertions.assertNotNull(v);
+      Assertions.assertEquals(DataType.FLOAT, v.getDataType());
 
       boolean hasSigned = false;
       Array data = v.read();
@@ -82,7 +82,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertFalse(hasSigned);
+      Assertions.assertFalse(hasSigned);
     }
   }
 
@@ -98,8 +98,8 @@ public class TestUnsigned {
 
     try (NetcdfDataset ncd = NetcdfDatasets.openNcmlDataset(new StringReader(ncml), null, null)) {
       Variable v = ncd.findVariable("bvar");
-      Assert.assertNotNull(v);
-      Assert.assertEquals(DataType.USHORT, v.getDataType());
+      Assertions.assertNotNull(v);
+      Assertions.assertEquals(DataType.USHORT, v.getDataType());
 
       boolean hasSigned = false;
       Array data = v.read();
@@ -108,7 +108,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertFalse(hasSigned);
+      Assertions.assertFalse(hasSigned);
     }
   }
 
@@ -122,8 +122,8 @@ public class TestUnsigned {
 
     try (NetcdfDataset ncd = NetcdfDatasets.openNcmlDataset(new StringReader(ncml), null, null)) {
       Variable v = ncd.findVariable("bvar");
-      Assert.assertNotNull(v);
-      Assert.assertEquals(DataType.UBYTE, v.getDataType());
+      Assertions.assertNotNull(v);
+      Assertions.assertEquals(DataType.UBYTE, v.getDataType());
 
       boolean hasSigned = false;
       Array data = v.read();
@@ -132,7 +132,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertTrue(hasSigned);
+      Assertions.assertTrue(hasSigned);
     }
   }
 
@@ -146,8 +146,8 @@ public class TestUnsigned {
 
     try (NetcdfDataset ncd = NetcdfDatasets.openNcmlDataset(new StringReader(ncml), null, null)) {
       Variable v = ncd.findVariable("bvar");
-      Assert.assertNotNull(v);
-      Assert.assertEquals(DataType.USHORT, v.getDataType());
+      Assertions.assertNotNull(v);
+      Assertions.assertEquals(DataType.USHORT, v.getDataType());
 
       boolean hasSigned = false;
       Array data = v.read();
@@ -156,7 +156,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertFalse(hasSigned);
+      Assertions.assertFalse(hasSigned);
     }
   }
 
@@ -170,10 +170,10 @@ public class TestUnsigned {
 
     try (NetcdfDataset ncd = NetcdfDatasets.openNcmlDataset(new StringReader(ncml), null, null)) {
       Attribute att = ncd.findGlobalAttribute("gatt");
-      Assert.assertNotNull(att);
-      Assert.assertEquals(DataType.UBYTE, att.getDataType());
+      Assertions.assertNotNull(att);
+      Assertions.assertEquals(DataType.UBYTE, att.getDataType());
 
-      Assert.assertEquals(3, att.getLength());
+      Assertions.assertEquals(3, att.getLength());
       Array gattValues = att.getValues();
 
       boolean hasSigned = false;
@@ -182,7 +182,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertFalse(hasSigned);
+      Assertions.assertFalse(hasSigned);
     }
   }
 
@@ -195,10 +195,10 @@ public class TestUnsigned {
 
     try (NetcdfDataset ncd = NetcdfDatasets.openNcmlDataset(new StringReader(ncml), null, null)) {
       Attribute att = ncd.findGlobalAttribute("gatt");
-      Assert.assertNotNull(att);
-      Assert.assertEquals(DataType.UBYTE, att.getDataType());
+      Assertions.assertNotNull(att);
+      Assertions.assertEquals(DataType.UBYTE, att.getDataType());
 
-      Assert.assertEquals(3, att.getLength());
+      Assertions.assertEquals(3, att.getLength());
       Array gattValues = att.getValues();
 
       boolean hasSigned = false;
@@ -207,7 +207,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertFalse(hasSigned);
+      Assertions.assertFalse(hasSigned);
     }
   }
 
@@ -220,10 +220,10 @@ public class TestUnsigned {
 
     try (NetcdfDataset ncd = NetcdfDatasets.openNcmlDataset(new StringReader(ncml), null, null)) {
       Attribute att = ncd.findGlobalAttribute("gatt");
-      Assert.assertNotNull(att);
-      Assert.assertEquals(DataType.UBYTE, att.getDataType());
+      Assertions.assertNotNull(att);
+      Assertions.assertEquals(DataType.UBYTE, att.getDataType());
 
-      Assert.assertEquals(3, att.getLength());
+      Assertions.assertEquals(3, att.getLength());
       Array gattValues = att.getValues();
 
       boolean hasSigned = false;
@@ -232,7 +232,7 @@ public class TestUnsigned {
         if (b < 0)
           hasSigned = true;
       }
-      Assert.assertFalse(hasSigned);
+      Assertions.assertFalse(hasSigned);
     }
   }
 }

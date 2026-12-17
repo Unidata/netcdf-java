@@ -4,8 +4,8 @@
  */
 package thredds.client.catalog;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.client.catalog.tools.CatalogXmlWriter;
@@ -33,8 +33,7 @@ public class TestClientCatalog {
   @Test
   public void testResolve() throws IOException {
     Catalog cat = ClientCatalogUtil.open("testCatref.xml");
-    Assert.assertEquals("catrefURI", ClientCatalogUtil.makeFilepath("test2.xml"),
-        getCatrefURI(cat.getDatasets(), "catref"));
+    Assertions.assertEquals(ClientCatalogUtil.makeFilepath("test2.xml"), getCatrefURI(cat.getDatasets(), "catref"), "catrefURI");
 
     String catrefURIn = getCatrefNestedURI(cat, "top", "catref-nested");
     assert catrefURIn.equals(ClientCatalogUtil.makeFilepath("test0.xml")) : catrefURIn;

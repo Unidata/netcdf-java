@@ -1,12 +1,9 @@
 package ucar.nc2.ft.point.writer;
 
 
-import org.junit.Ignore;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.*;
 import ucar.nc2.constants.CDM;
 import ucar.nc2.constants.FeatureType;
@@ -22,17 +19,18 @@ import java.util.*;
 
 import static com.google.common.truth.Truth.*;
 
-@Ignore("These tests target changes to CF Point Writer that haven't been completed/merged")
-@RunWith(Parameterized.class)
+import java.io.File;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+@Disabled("These tests target changes to CF Point Writer that haven't been completed/merged")
 public class TestCFPointWriter {
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
   private static final String COLLECTION_STRING = "Collection";
   private static final String EXT = ".ncml";
 
 
-  @Parameterized.Parameters(name = "{0}/{1}/{2}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> paramMatrix = new ArrayList<>();
 
@@ -60,20 +58,20 @@ public class TestCFPointWriter {
     return paramMatrix;
   }
 
-  private final FeatureType wantedType;
-  private final String filePath;
-  private final NetcdfFileWriter.Version version;
+  private FeatureType wantedType;
+  private String filePath;
+  private NetcdfFileWriter.Version version;
 
-  public TestCFPointWriter(FeatureType wantedType, String filePath, NetcdfFileWriter.Version version) {
+  
+
+  @ParameterizedTest(name = "{0}/{1}/{2}")
+  @MethodSource("getTestParameters")
+  public void testWritePointFeatureType(FeatureType wantedType, String filePath, NetcdfFileWriter.Version version) throws IOException, URISyntaxException {
     this.wantedType = wantedType;
-    this.filePath = filePath;
-    this.version = version;
-  }
-
-  @Test
-  public void testWritePointFeatureType() throws IOException, URISyntaxException {
+      this.filePath = filePath;
+      this.version = version;
     File datasetFile = new File(this.getClass().getResource("input/" + filePath).toURI());
-    File outFile = tempFolder.newFile();
+    File outFile = File.createTempFile("temp", null, tempFolder);
     FeatureDatasetPoint fdPoint = openPointDataset(wantedType, datasetFile);
     CFPointWriter.writeFeatureCollection(fdPoint, outFile.getAbsolutePath(), version);
     assertThat(compareNetCDF(datasetFile, outFile)).isTrue();

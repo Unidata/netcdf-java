@@ -7,9 +7,8 @@ package ucar.nc2.ft.coverage;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -29,7 +28,7 @@ import ucar.unidata.util.test.TestDir;
  * @author John
  * @since 8/17/2015
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCoverageBuilding {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -40,21 +39,21 @@ public class TestGribCoverageBuilding {
     String gridName = "Pressure_surface";
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertNotNull(cc, filename);
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection cd = cc.getCoverageCollections().get(0);
       Coverage cov = cd.findCoverage(gridName);
-      Assert.assertNotNull(gridName, cov);
+      Assertions.assertNotNull(cov, gridName);
       CoverageCoordSys csys = cov.getCoordSys();
-      Assert.assertNotNull("CoverageCoordSys", csys);
+      Assertions.assertNotNull(csys, "CoverageCoordSys");
 
       CoverageCoordAxis1D runtime = (CoverageCoordAxis1D) csys.getAxis(AxisType.RunTime);
-      Assert.assertNotNull(AxisType.RunTime.toString(), runtime);
-      Assert.assertTrue(runtime.getClass().getName(), runtime instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.regularPoint, runtime.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.scalar, runtime.getDependenceType());
+      Assertions.assertNotNull(runtime, AxisType.RunTime.toString());
+      Assertions.assertTrue(runtime instanceof CoverageCoordAxis1D, runtime.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.regularPoint, runtime.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.scalar, runtime.getDependenceType());
       CalendarDate startDate = runtime.makeDate(runtime.getCoordMidpoint(0));
-      Assert.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), startDate);
+      Assertions.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), startDate);
     }
   }
 
@@ -64,32 +63,32 @@ public class TestGribCoverageBuilding {
     String gridName = "Pressure_surface";
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
-      Assert.assertEquals(2, cc.getCoverageCollections().size());
+      Assertions.assertNotNull(cc, filename);
+      Assertions.assertEquals(2, cc.getCoverageCollections().size());
       CoverageCollection cd = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull(FeatureType.FMRC.toString(), cd);
+      Assertions.assertNotNull(cd, FeatureType.FMRC.toString());
 
       Coverage cov = cd.findCoverage(gridName);
-      Assert.assertNotNull(gridName, cov);
+      Assertions.assertNotNull(cov, gridName);
       CoverageCoordSys csys = cov.getCoordSys();
-      Assert.assertNotNull("CoverageCoordSys", csys);
+      Assertions.assertNotNull(csys, "CoverageCoordSys");
 
       CoverageCoordAxis runtime = csys.getAxis(AxisType.RunTime);
-      Assert.assertNotNull(AxisType.RunTime.toString(), runtime);
-      Assert.assertTrue(runtime.getClass().getName(), runtime instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, runtime.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.independent, runtime.getDependenceType());
-      Assert.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), runtime.makeDate(0));
+      Assertions.assertNotNull(runtime, AxisType.RunTime.toString());
+      Assertions.assertTrue(runtime instanceof CoverageCoordAxis1D, runtime.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, runtime.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.independent, runtime.getDependenceType());
+      Assertions.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), runtime.makeDate(0));
       Assert2.assertNearlyEquals(6.0, runtime.getResolution());
 
       CoverageCoordAxis time = csys.getAxis(AxisType.TimeOffset);
-      Assert.assertNotNull(AxisType.TimeOffset.toString(), time);
-      Assert.assertTrue(time.getClass().getName(), time instanceof TimeOffsetAxis);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, time.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.independent, time.getDependenceType());
-      Assert.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), time.makeDate(0));
+      Assertions.assertNotNull(time, AxisType.TimeOffset.toString());
+      Assertions.assertTrue(time instanceof TimeOffsetAxis, time.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, time.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.independent, time.getDependenceType());
+      Assertions.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), time.makeDate(0));
       Assert2.assertNearlyEquals(6.0, time.getResolution());
-      Assert.assertEquals(true, csys.isTime2D(time));
+      Assertions.assertEquals(true, csys.isTime2D(time));
     }
   }
 
@@ -99,31 +98,31 @@ public class TestGribCoverageBuilding {
     String gridName = "Pressure_surface";
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
-      Assert.assertEquals(2, cc.getCoverageCollections().size());
+      Assertions.assertNotNull(cc, filename);
+      Assertions.assertEquals(2, cc.getCoverageCollections().size());
       CoverageCollection cd = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull(FeatureType.GRID.toString(), cd);
+      Assertions.assertNotNull(cd, FeatureType.GRID.toString());
 
       Coverage cov = cd.findCoverage(gridName);
-      Assert.assertNotNull(gridName, cov);
+      Assertions.assertNotNull(cov, gridName);
       CoverageCoordSys csys = cov.getCoordSys();
-      Assert.assertNotNull("CoverageCoordSys", csys);
+      Assertions.assertNotNull(csys, "CoverageCoordSys");
 
       CoverageCoordAxis time = csys.getAxis(AxisType.Time);
-      Assert.assertNotNull(AxisType.Time.toString(), time);
-      Assert.assertTrue(time.getClass().getName(), time instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, time.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.independent, time.getDependenceType());
-      Assert.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), time.makeDate(0));
+      Assertions.assertNotNull(time, AxisType.Time.toString());
+      Assertions.assertTrue(time instanceof CoverageCoordAxis1D, time.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, time.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.independent, time.getDependenceType());
+      Assertions.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), time.makeDate(0));
       Assert2.assertNearlyEquals(6.0, time.getResolution());
-      Assert.assertEquals(false, csys.isTime2D(time));
+      Assertions.assertEquals(false, csys.isTime2D(time));
 
       CoverageCoordAxis runtime = csys.getAxis(AxisType.RunTime);
-      Assert.assertNotNull(AxisType.RunTime.toString(), runtime);
-      Assert.assertTrue(runtime.getClass().getName(), runtime instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, runtime.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.dependent, runtime.getDependenceType());
-      Assert.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), runtime.makeDate(0));
+      Assertions.assertNotNull(runtime, AxisType.RunTime.toString());
+      Assertions.assertTrue(runtime instanceof CoverageCoordAxis1D, runtime.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, runtime.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.dependent, runtime.getDependenceType());
+      Assertions.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), runtime.makeDate(0));
     }
   }
 
@@ -134,30 +133,30 @@ public class TestGribCoverageBuilding {
     logger.debug("file {} coverage {}", filename, gridName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection cd = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull(FeatureType.GRID.toString(), cd);
+      Assertions.assertNotNull(cd, FeatureType.GRID.toString());
 
       Coverage cov = cd.findCoverage(gridName);
-      Assert.assertNotNull(gridName, cov);
+      Assertions.assertNotNull(cov, gridName);
 
       CoverageCoordSys csys = cov.getCoordSys();
-      Assert.assertNotNull("CoverageCoordSys", csys);
+      Assertions.assertNotNull(csys, "CoverageCoordSys");
 
       CoverageCoordAxis time = csys.getAxis(AxisType.Time);
-      Assert.assertNotNull(AxisType.Time.toString(), time);
-      Assert.assertTrue(time.getClass().getName(), time instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, time.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.independent, time.getDependenceType());
-      Assert.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), time.makeDate(0));
+      Assertions.assertNotNull(time, AxisType.Time.toString());
+      Assertions.assertTrue(time instanceof CoverageCoordAxis1D, time.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, time.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.independent, time.getDependenceType());
+      Assertions.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), time.makeDate(0));
       Assert2.assertNearlyEquals(6.0, time.getResolution());
 
       CoverageCoordAxis runtime = csys.getAxis(AxisType.RunTime);
-      Assert.assertNotNull(AxisType.RunTime.toString(), runtime);
-      Assert.assertTrue(runtime.getClass().getName(), runtime instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.regularPoint, runtime.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.scalar, runtime.getDependenceType());
-      Assert.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), runtime.makeDate(0));
+      Assertions.assertNotNull(runtime, AxisType.RunTime.toString());
+      Assertions.assertTrue(runtime instanceof CoverageCoordAxis1D, runtime.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.regularPoint, runtime.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.scalar, runtime.getDependenceType());
+      Assertions.assertEquals(CalendarDate.parseISOformat(null, "2012-02-27T00:00:00Z"), runtime.makeDate(0));
     }
   }
 
@@ -165,25 +164,25 @@ public class TestGribCoverageBuilding {
   public void testGaussianLats() throws IOException {
     String filename = TestDir.cdmUnitTestDir + "formats/grib1/cfs.wmo";
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       String gridName = "Albedo_surface_Average";
 
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection cd = cc.getCoverageCollections().get(0);
       Coverage cov = cd.findCoverage(gridName);
-      Assert.assertNotNull(gridName, cov);
+      Assertions.assertNotNull(cov, gridName);
       CoverageCoordSys csys = cov.getCoordSys();
-      Assert.assertNotNull("CoverageCoordSys", csys);
+      Assertions.assertNotNull(csys, "CoverageCoordSys");
 
       CoverageCoordAxis latAxis = csys.getAxis(AxisType.Lat);
-      Assert.assertNotNull(AxisType.RunTime.toString(), latAxis);
-      Assert.assertTrue(latAxis.getClass().getName(), latAxis instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, latAxis.getSpacing());
-      Assert.assertEquals(CoverageCoordAxis.DependenceType.independent, latAxis.getDependenceType());
+      Assertions.assertNotNull(latAxis, AxisType.RunTime.toString());
+      Assertions.assertTrue(latAxis instanceof CoverageCoordAxis1D, latAxis.getClass().getName());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, latAxis.getSpacing());
+      Assertions.assertEquals(CoverageCoordAxis.DependenceType.independent, latAxis.getDependenceType());
 
       Attribute att = latAxis.findAttribute(CDM.GAUSSIAN);
-      Assert.assertNotNull(att);
-      Assert.assertEquals("true", att.getStringValue());
+      Assertions.assertNotNull(att);
+      Assertions.assertEquals("true", att.getStringValue());
     }
   }
 
@@ -192,16 +191,16 @@ public class TestGribCoverageBuilding {
   public void testLatLonCoordTransformAddedToCollection() throws IOException {
     String filename = TestDir.cdmUnitTestDir + "gribCollections/gfs_2p5deg/GFS_Global_2p5deg_20150301_0000.grib2.ncx4";
     try (FeatureDatasetCoverage featDsetCov = CoverageDatasetFactory.open(filename)) {
-      Assert.assertEquals(1, featDsetCov.getCoverageCollections().size());
+      Assertions.assertEquals(1, featDsetCov.getCoverageCollections().size());
       CoverageCollection covColl = featDsetCov.getCoverageCollections().get(0);
 
-      Assert.assertEquals(1, covColl.getCoordTransforms().size());
+      Assertions.assertEquals(1, covColl.getCoordTransforms().size());
       CoverageTransform covTransform = covColl.getCoordTransforms().get(0);
-      Assert.assertTrue(covTransform.getProjection() instanceof LatLonProjection);
+      Assertions.assertTrue(covTransform.getProjection() instanceof LatLonProjection);
 
       Attribute gridMappingNameAttrib = covTransform.findAttribute("grid_mapping_name");
-      Assert.assertNotNull("CoverageTransform didn't contain 'grid_mapping_name' attribute.", gridMappingNameAttrib);
-      Assert.assertEquals("latitude_longitude", gridMappingNameAttrib.getStringValue());
+      Assertions.assertNotNull(gridMappingNameAttrib, "CoverageTransform didn't contain 'grid_mapping_name' attribute.");
+      Assertions.assertEquals("latitude_longitude", gridMappingNameAttrib.getStringValue());
     }
   }
 }

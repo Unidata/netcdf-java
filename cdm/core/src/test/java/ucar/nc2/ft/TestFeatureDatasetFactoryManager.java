@@ -5,7 +5,7 @@
 
 package ucar.nc2.ft;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;

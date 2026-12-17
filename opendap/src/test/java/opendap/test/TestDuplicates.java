@@ -32,8 +32,8 @@
 
 package opendap.test;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dods.DODSNetcdfFile;
@@ -119,7 +119,7 @@ public class TestDuplicates extends UnitTestCommon {
     }
     System.out.flush();
     System.err.flush();
-    Assert.assertTrue("Testing " + getTitle(), pass);
+    Assertions.assertTrue(pass, "Testing " + getTitle());
   }
 
 

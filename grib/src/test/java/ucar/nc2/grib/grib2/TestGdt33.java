@@ -6,16 +6,16 @@
 package ucar.nc2.grib.grib2;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class TestGdt33 {
 
   private Grib2Record record;
 
-  @Before
+  @BeforeEach
   public void openTestFile() {
     String testfile = "../grib/src/test/data/index/grib-template-3-33.grib.gbx9";
 

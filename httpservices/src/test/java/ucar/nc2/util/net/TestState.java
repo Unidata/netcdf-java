@@ -32,8 +32,8 @@
 
 package ucar.nc2.util.net;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.httpservices.HTTPFactory;
@@ -73,69 +73,69 @@ public class TestState extends UnitTestCommon {
   public void testState() throws Exception {
     int status = 0;
     HTTPSession session = HTTPFactory.newSession(SESSIONURL); // do NOT use try(){}
-    Assert.assertFalse(session.isClosed());
+    Assertions.assertFalse(session.isClosed());
 
     // Check state transitions for open and execute
     HTTPMethod method = HTTPFactory.Get(session, TESTSOURCE1);
-    Assert.assertFalse(method.isClosed());
+    Assertions.assertFalse(method.isClosed());
     int methodcount = session.getMethodcount();
-    Assert.assertTrue(methodcount == 1);
+    Assertions.assertTrue(methodcount == 1);
 
     // Check that stream close causes method close
     status = method.execute();
     HTTPMethodStream stream = (HTTPMethodStream) method.getResponseBodyAsStream();
-    Assert.assertTrue(method.hasStreamOpen());
+    Assertions.assertTrue(method.hasStreamOpen());
     stream.close();
-    Assert.assertTrue(method.isClosed());
-    Assert.assertFalse(method.hasStreamOpen());
+    Assertions.assertTrue(method.isClosed());
+    Assertions.assertFalse(method.hasStreamOpen());
     methodcount = session.getMethodcount();
-    Assert.assertTrue(methodcount == 0);
+    Assertions.assertTrue(methodcount == 0);
 
     // Check that method close forcibly closes streams
     method = HTTPFactory.Get(session, TESTSOURCE1);
     methodcount = session.getMethodcount();
-    Assert.assertTrue(methodcount == 1);
+    Assertions.assertTrue(methodcount == 1);
     status = method.execute();
     stream = (HTTPMethodStream) method.getResponseBodyAsStream();
     method.close();
-    Assert.assertTrue(stream.isClosed());
-    Assert.assertFalse(method.hasStreamOpen());
-    Assert.assertTrue(method.isClosed());
+    Assertions.assertTrue(stream.isClosed());
+    Assertions.assertFalse(method.hasStreamOpen());
+    Assertions.assertTrue(method.isClosed());
 
     // Check that session close closes methods and streams
     // and transitively until stream close
     method = HTTPFactory.Get(session, TESTSOURCE1);
     methodcount = session.getMethodcount();
-    Assert.assertTrue(methodcount == 1);
+    Assertions.assertTrue(methodcount == 1);
     status = method.execute();
     stream = (HTTPMethodStream) method.getResponseBodyAsStream();
     session.close();
-    Assert.assertTrue(stream.isClosed());
-    Assert.assertTrue(method.isClosed());
+    Assertions.assertTrue(stream.isClosed());
+    Assertions.assertTrue(method.isClosed());
     methodcount = session.getMethodcount();
-    Assert.assertTrue(methodcount == 0);
-    Assert.assertTrue(session.isClosed());
+    Assertions.assertTrue(methodcount == 0);
+    Assertions.assertTrue(session.isClosed());
 
     // Test Local session
     method = HTTPFactory.Get(TESTSOURCE1);
-    Assert.assertTrue(method.isSessionLocal());
+    Assertions.assertTrue(method.isSessionLocal());
     session = method.getSession();
     methodcount = session.getMethodcount();
-    Assert.assertTrue(methodcount == 1);
+    Assertions.assertTrue(methodcount == 1);
     status = method.execute();
     String body = method.getResponseAsString();// will close stream
     try {
       stream = (HTTPMethodStream) method.getResponseBodyAsStream();
       readbinaryfile(stream);
       logger.debug("Stream not closed.");
-      Assert.assertFalse(stream.isClosed());
+      Assertions.assertFalse(stream.isClosed());
     } catch (Exception e) {
-      Assert.assertFalse(method.hasStreamOpen());
+      Assertions.assertFalse(method.hasStreamOpen());
     }
-    Assert.assertTrue(method.isClosed());
+    Assertions.assertTrue(method.isClosed());
     methodcount = session.getMethodcount();
-    Assert.assertTrue(methodcount == 0);
-    Assert.assertTrue(session.isClosed());
+    Assertions.assertTrue(methodcount == 0);
+    Assertions.assertTrue(session.isClosed());
   }
 
 

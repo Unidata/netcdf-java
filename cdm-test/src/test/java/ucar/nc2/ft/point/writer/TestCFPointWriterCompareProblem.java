@@ -9,9 +9,8 @@ import static ucar.nc2.ft.point.TestCFPointDatasets.CFpointObs_topdir;
 import java.io.File;
 import java.io.IOException;
 import java.util.Formatter;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.Attribute;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFileWriter;
@@ -32,8 +31,8 @@ public class TestCFPointWriterCompareProblem {
   String outOrg = outDir + "stationData2Levels.org.nc";
   String outNew = outDir + "stationData2Levels.new.nc";
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testWrite() throws IOException {
@@ -49,8 +48,8 @@ public class TestCFPointWriterCompareProblem {
       throws IOException {
     File fileIn = new File(location);
     long start = System.currentTimeMillis();
-    outOrg = tempFolder.newFile().getPath();
-    outNew = tempFolder.newFile().getPath();
+    outOrg = File.createTempFile("temp", null, tempFolder).getPath();
+    outNew = File.createTempFile("temp", null, tempFolder).getPath();
 
     System.out.printf("================ TestCFPointWriter%n read %s size=%d%n write to=%s%n", fileIn.getAbsoluteFile(),
         fileIn.length(), outOrg);

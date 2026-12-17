@@ -1,12 +1,12 @@
 package ucar.nc2.ncml;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
 import java.io.IOException;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.InvalidRangeException;
 import ucar.nc2.Variable;
@@ -19,7 +19,7 @@ import ucar.nc2.dataset.NetcdfDataset;
 public class TestCacheAggregation {
   private static final float TOLERANCE = 1.0e-4f;
 
-  @BeforeClass
+  @BeforeAll
   public static void setupSpec() {
     // All datasets, once opened, will be added to this cache.
     // Config values copied from CdmInit.
@@ -31,7 +31,7 @@ public class TestCacheAggregation {
     Variable.permitCaching = false;
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanupSpec() {
     // Undo global changes we made in setupSpec() so that they do not affect subsequent test classes.
     NetcdfDataset.shutdown();

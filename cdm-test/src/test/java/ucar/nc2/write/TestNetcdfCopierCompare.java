@@ -7,9 +7,8 @@ package ucar.nc2.write;
 import java.io.File;
 import java.io.IOException;
 import java.util.Formatter;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.FileWriter2;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFileWriter;
@@ -20,16 +19,16 @@ import ucar.unidata.util.test.TestDir;
 /** Compare NetcdfCopier with old NetcdfFileWriter */
 public class TestNetcdfCopierCompare {
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private String filename = "file:" + TestDir.cdmLocalFromTestDataDir + "point/stationData2Levels.ncml";
 
   @Test
   public void doOne() throws IOException {
     File fin = new File(filename);
-    File foutOrg = tempFolder.newFile();
-    File foutNew = tempFolder.newFile();
+    File foutOrg = File.createTempFile("temp", null, tempFolder);
+    File foutNew = File.createTempFile("temp", null, tempFolder);
 
     try (NetcdfFile ncfileIn = ucar.nc2.dataset.NetcdfDatasets.openFile(fin.getPath(), null)) {
       FileWriter2 fileWriter = new FileWriter2(ncfileIn, foutOrg.getPath(), NetcdfFileWriter.Version.netcdf3, null);

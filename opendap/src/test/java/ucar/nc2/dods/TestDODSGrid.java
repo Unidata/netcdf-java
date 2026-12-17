@@ -13,7 +13,7 @@ import ucar.ma2.IndexIterator;
 import ucar.nc2.Variable;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Test nc2 dods in the JUnit framework.
@@ -29,7 +29,7 @@ import static org.junit.Assert.assertEquals;
 public class TestDODSGrid {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testGrid() throws IOException {
     DODSNetcdfFile dodsfile = TestDODSRead.open("test.06a");
 

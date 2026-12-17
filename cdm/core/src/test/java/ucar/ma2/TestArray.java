@@ -1,28 +1,28 @@
 package ucar.ma2;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
-import static org.junit.Assume.assumeTrue;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assumptions.assumeTrue;
 
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Test;
-import org.junit.experimental.runners.Enclosed;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.StructureMembers.MemberBuilder;
 
-@RunWith(Enclosed.class)
 public class TestArray {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @RunWith(Parameterized.class)
-  public static class TestArrayParameterized {
-    @Parameterized.Parameters(name = "{0}")
-    public static List<Object[]> getTestParameters() {
+  @Nested
+  @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+  class TestArrayParameterized {
+    public List<Object[]> getTestParameters() {
       final int[] shape = new int[] {1};
       List<Object[]> testCases = new ArrayList<>();
 
@@ -51,38 +51,32 @@ public class TestArray {
       return testCases;
     }
 
-    private final DataType dataType;
-    private final int[] shape;
-    private final Object storage;
-    private final Object expectedCombinedArray;
-
-    public TestArrayParameterized(DataType dataType, int[] shape, Object storage, Object expectedCombinedArray) {
-      this.dataType = dataType;
-      this.shape = shape;
-      this.storage = storage;
-      this.expectedCombinedArray = expectedCombinedArray;
-    }
-
-    @Test
-    public void shouldCreateArray() {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldCreateArray(DataType dataType, int[] shape, Object storage, Object expectedCombinedArray) {
       final Array array = Array.factory(dataType, shape);
       assertThat(array.getShape()).isEqualTo(shape);
     }
 
-    @Test
-    public void shouldCreateArrayWithStorage() {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldCreateArrayWithStorage(DataType dataType, int[] shape, Object storage,
+        Object expectedCombinedArray) {
       final Array array = Array.factory(dataType, shape, storage);
       assertThat(array.getShape()).isEqualTo(shape);
     }
 
-    @Test
-    public void shouldCreateArrayWithIndexAndStorage() {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldCreateArrayWithIndexAndStorage(DataType dataType, int[] shape, Object storage,
+        Object expectedCombinedArray) {
       final Array array = Array.factory(dataType, Index.factory(shape), storage);
       assertThat(array.getShape()).isEqualTo(shape);
     }
 
-    @Test
-    public void shouldCombineTwoArrays() {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldCombineTwoArrays(DataType dataType, int[] shape, Object storage, Object expectedCombinedArray) {
       // tested separately below
       assumeTrue(dataType != DataType.STRUCTURE);
 
@@ -99,8 +93,10 @@ public class TestArray {
       assertThat(combinedArray.getStorage()).isEqualTo(expectedCombinedArray);
     }
 
-    @Test
-    public void shouldCombineTwoArrayStructures() {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldCombineTwoArrayStructures(DataType dataType, int[] shape, Object storage,
+        Object expectedCombinedArray) {
       // skip structures within structures
       assumeTrue(dataType != DataType.STRUCTURE);
 
@@ -121,7 +117,8 @@ public class TestArray {
     }
   }
 
-  public static class TestArrayNonParameterized {
+  @Nested
+  class TestArrayNonParameterized {
 
     @Test
     public void shouldCombineTwoArrayStructuresWithDifferentValues() {

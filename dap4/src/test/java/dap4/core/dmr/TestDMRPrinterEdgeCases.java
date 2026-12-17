@@ -10,7 +10,7 @@ import static com.google.common.truth.Truth.assertThat;
 import dap4.core.util.IndentWriter;
 import java.io.IOException;
 import java.io.StringWriter;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestDMRPrinterEdgeCases {
   @Test

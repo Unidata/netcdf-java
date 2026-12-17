@@ -32,8 +32,8 @@
 
 package opendap.test;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dods.DODSNetcdfFile;
@@ -92,13 +92,13 @@ public class TestGroups extends UnitTestCommon {
   public void testGroup() throws Exception {
     // Run with usegroups == true
     if (!usegroups)
-      Assert.assertTrue("TestGroups: Group Support not enabled", false);
+      Assertions.assertTrue(false, "TestGroups: Group Support not enabled");
     System.out.println("TestGroups:");
     for (Testcase testcase : testcases) {
       System.out.println("url: " + testcase.url);
       boolean pass = process1(testcase);
       if (!pass)
-        Assert.assertTrue("Testing " + testcase.title, pass);
+        Assertions.assertTrue(pass, "Testing " + testcase.title);
     }
   }
 

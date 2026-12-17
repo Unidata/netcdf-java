@@ -5,11 +5,8 @@
 
 package ucar.nc2.iosp.hdf4;
 
-import org.junit.AfterClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.util.DebugFlagsImpl;
@@ -21,23 +18,23 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Collection;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Read all hdf4 files in cdmUnitTestDir + "formats/hdf4/"
  *
  * @author caron
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH4readAll {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   static private String testDir = TestDir.cdmUnitTestDir + "formats/hdf4/";
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     H4header.setDebugFlags(new DebugFlagsImpl("")); // make sure debug flags are off
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() throws IOException {
     Collection<Object[]> filenames = new ArrayList<>();
 
@@ -45,7 +42,7 @@ public class TestH4readAll {
       TestDir.actOnAllParameterized(testDir, new H4FileFilter(), filenames);
       // TestDir.actOnAllParameterized("D:/hdf4/" , new H4FileFilter(), filenames);
     } catch (IOException e) {
-      // JUnit *always* executes a test class's @Parameters method, even if it won't subsequently run the class's tests
+      // JUnit *always* executes a test class's method, even if it won't subsequently run the class's tests
       // due to an @Category exclusion. Therefore, we must not let it throw an exception, or else we'll get a build
       // failure. Instead, we return a collection containing a nonsense value (to wit, the exception message).
       //
@@ -60,12 +57,12 @@ public class TestH4readAll {
 
   String filename;
 
-  public TestH4readAll(String filename) {
-    this.filename = filename;
-  }
+  
 
-  @Test
-  public void readAll() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void readAll(String filename) throws IOException {
+    this.filename = filename;
     TestDir.readAll(filename);
   }
 

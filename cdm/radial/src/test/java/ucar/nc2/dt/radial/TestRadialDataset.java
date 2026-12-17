@@ -4,8 +4,7 @@
  */
 package ucar.nc2.dt.radial;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dt.*;
@@ -23,7 +22,7 @@ import java.util.List;
 import java.util.Formatter;
 
 /** Test radial datasets in the JUnit framework. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestRadialDataset {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 

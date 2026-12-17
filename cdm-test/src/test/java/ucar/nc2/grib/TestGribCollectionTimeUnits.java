@@ -7,8 +7,7 @@ package ucar.nc2.grib;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -34,7 +33,7 @@ public class TestGribCollectionTimeUnits {
       TestDir.cdmUnitTestDir + "/tds/ncep/NDFD_NWS_CONUS_conduit_2p5km_#yyyyMMdd_HHmm#\\.grib2$";
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void shouldUseDefaultUnitsInGrib2Collection() throws IOException {
     final FeatureCollectionConfig config = new FeatureCollectionConfig(NAME, NAME, FeatureCollectionType.GRIB2,
         MIXED_UNITS_SPEC, null, null, null, "file", null);
@@ -46,7 +45,7 @@ public class TestGribCollectionTimeUnits {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void shouldConvertTimeToMinutesInGrib2Collection() throws IOException {
     final FeatureCollectionConfig config = new FeatureCollectionConfig(NAME, NAME, FeatureCollectionType.GRIB2,
         MIXED_UNITS_SPEC, null, null, null, "file", null);
@@ -58,7 +57,7 @@ public class TestGribCollectionTimeUnits {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void shouldConvertTimeToHoursInGrib2Collection() throws IOException {
     final FeatureCollectionConfig config = new FeatureCollectionConfig(NAME, NAME, FeatureCollectionType.GRIB2,
         MIXED_UNITS_SPEC, null, null, null, "file", null);

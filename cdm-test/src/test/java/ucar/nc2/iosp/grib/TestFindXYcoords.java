@@ -1,8 +1,7 @@
 package ucar.nc2.iosp.grib;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -28,7 +27,7 @@ public class TestFindXYcoords {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testCoordExtract() throws IOException {
     try (ucar.nc2.dt.grid.GridDataset dataset =
         GridDataset.open(TestDir.cdmUnitTestDir + "formats/grib2/coordExtract/TestCoordExtract.grib2")) {
@@ -90,8 +89,8 @@ public class TestFindXYcoords {
       System.out.println("looking up lat=" + p.getLatitude() + "  lon=" + p.getLongitude());
       int[] xy = gcs.findXYindexFromLatLon(p.getLatitude(), p.getLongitude(), null);
       System.out.println("index= (" + xy[0] + ", " + xy[1] + ")");
-      Assert.assertEquals(xy[0], 1);
-      Assert.assertEquals(xy[1], 1);
+      Assertions.assertEquals(xy[0], 1);
+      Assertions.assertEquals(xy[1], 1);
 
       // --------------------------------------------------------------------------
       double latMin = -20.D, latMax = -10.D, lonMin = 35.D, lonMax = 45.D;
@@ -127,8 +126,8 @@ public class TestFindXYcoords {
       System.out.println("looking up lat=" + p.getLatitude() + "  lon=" + p.getLongitude());
       xy = gcs2.findXYindexFromLatLon(p.getLatitude(), p.getLongitude(), null);
       System.out.println("index= (" + xy[0] + ", " + xy[1] + ")");
-      Assert.assertEquals(xy[0], 1);
-      Assert.assertEquals(xy[1], 1);
+      Assertions.assertEquals(xy[0], 1);
+      Assertions.assertEquals(xy[1], 1);
 
     } catch (IOException | InvalidRangeException e) {
       e.printStackTrace();

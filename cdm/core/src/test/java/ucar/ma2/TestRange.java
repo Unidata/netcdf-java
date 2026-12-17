@@ -32,8 +32,8 @@
 
 package ucar.ma2;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -53,10 +53,10 @@ public class TestRange {
     Range r = new Range(0, nx - 1, 9);
     System.out.printf("%s%n", r);
     System.out.printf("%d %d %d %d%n", r.first(), r.last(), r.stride(), r.length());
-    Assert.assertEquals(0, r.first());
-    Assert.assertEquals(9, r.stride());
-    Assert.assertEquals(138, r.length());
-    Assert.assertEquals(1233, r.last());
+    Assertions.assertEquals(0, r.first());
+    Assertions.assertEquals(9, r.stride());
+    Assertions.assertEquals(138, r.length());
+    Assertions.assertEquals(1233, r.last());
 
     Section s = new Section(r, r);
     Section.Iterator iter = s.getIterator(new int[] {nx, nx});
@@ -72,7 +72,7 @@ public class TestRange {
         count++;
       }
     }
-    Assert.assertEquals(138 * 138, count);
+    Assertions.assertEquals(138 * 138, count);
 
   }
 }

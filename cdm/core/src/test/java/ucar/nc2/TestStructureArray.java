@@ -5,9 +5,9 @@
 package ucar.nc2;
 
 import junit.framework.*;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -23,13 +23,13 @@ public class TestStructureArray {
 
   private NetcdfFile ncfile;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     ncfile = NetcdfFile.open(TestDir.cdmLocalTestDataDir + "testStructures.nc", -1, null,
         NetcdfFile.IOSP_MESSAGE_ADD_RECORD_STRUCTURE);
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     ncfile.close();
   }

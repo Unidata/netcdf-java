@@ -9,11 +9,8 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 import java.util.List;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
-
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 /**
  * Test data from Meteo Swiss CH2
  * https://data.geo.admin.ch/browser/#/collections/ch.meteoschweiz.ogd-forecasting-icon-ch2?.language=en
@@ -22,12 +19,11 @@ import org.junit.runners.JUnit4;
  * PDS (Secton 4) output from ecCodes grib_dump at the end of the file, uses as a basis for
  * testing PDS (Secton 4) parsing
  */
-@RunWith(JUnit4.class)
 public class TestPds41 {
 
   private Grib2Pds pds;
 
-  @Before
+  @BeforeEach
   public void openTestFile() throws IOException {
     String testfile = "../grib/src/test/data/index/icon-ch2-eps-202606230000-0-poacsnc-ctrl.grib2.gbx9";
 

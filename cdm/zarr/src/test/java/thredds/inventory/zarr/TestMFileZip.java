@@ -13,24 +13,23 @@ import java.util.Random;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import java.util.zip.ZipOutputStream;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.experimental.runners.Enclosed;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
-@RunWith(Enclosed.class)
 public class TestMFileZip {
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
-  @RunWith(Parameterized.class)
-  public static class TestMFileZipParameterized {
+  @Nested
+  @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+  class TestMFileZipParameterized {
 
-    @Parameterized.Parameters(name = "{0}, {1}")
-    public static List<Integer[]> getTestParameters() {
+    public List<Integer[]> getTestParameters() {
       List<Integer[]> result = new ArrayList<>();
       result.add(new Integer[] {0, 0});
       result.add(new Integer[] {0, 1});
@@ -39,14 +38,9 @@ public class TestMFileZip {
       return result;
     }
 
-    @Parameterized.Parameter(0)
-    public int entrySize;
-
-    @Parameterized.Parameter(1)
-    public int numberOfEntries;
-
-    @Test
-    public void shouldWriteZipToStream() throws IOException {
+    @ParameterizedTest(name = "{0}, {1}")
+    @MethodSource("getTestParameters")
+    public void shouldWriteZipToStream(int entrySize, int numberOfEntries) throws IOException {
       try (ZipFile zipFile = createTemporaryZipFile("TestWriteZip", entrySize, numberOfEntries)) {
         final MFileZip mFile = new MFileZip(zipFile.getName());
 
@@ -56,8 +50,9 @@ public class TestMFileZip {
       }
     }
 
-    @Test
-    public void shouldWritePartialZipToStream() throws IOException {
+    @ParameterizedTest(name = "{0}, {1}")
+    @MethodSource("getTestParameters")
+    public void shouldWritePartialZipToStream(int entrySize, int numberOfEntries) throws IOException {
       try (ZipFile zipFile = createTemporaryZipFile("TestWritePartialZip", entrySize, numberOfEntries)) {
         final MFileZip mFile = new MFileZip(zipFile.getName());
         final int length = (int) mFile.getLength();
@@ -76,7 +71,8 @@ public class TestMFileZip {
     }
   }
 
-  public static class TestMFileZipNonParameterized {
+  @Nested
+  class TestMFileZipNonParameterized {
     @Test
     public void shouldReturnTrueForExistingFile() throws IOException {
       try (ZipFile zipFile = createTemporaryZipFile("TestExists", 2, 0)) {
@@ -114,7 +110,7 @@ public class TestMFileZip {
   }
 
   private static ZipFile createTemporaryZipFile(String name, int size, int numberOfFiles) throws IOException {
-    final File zipFile = tempFolder.newFile(name + "-" + size + "-" + numberOfFiles + ".zip");
+    final File zipFile = Files.createFile(tempFolder.toPath().resolve(name + "-" + size + "-" + numberOfFiles + ".zip")).toFile();
 
     try (FileOutputStream fos = new FileOutputStream(zipFile.getPath());
         ZipOutputStream zipOS = new ZipOutputStream(fos)) {
@@ -135,7 +131,7 @@ public class TestMFileZip {
   }
 
   private static File createTemporaryFile(int size) throws IOException {
-    final File tempFile = tempFolder.newFile();
+    final File tempFile = File.createTempFile("temp", null, tempFolder);
 
     byte[] bytes = new byte[size];
     new Random().nextBytes(bytes);

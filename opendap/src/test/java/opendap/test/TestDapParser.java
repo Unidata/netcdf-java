@@ -5,17 +5,15 @@
 
 package opendap.test;
 
-import junitparams.JUnitParamsRunner;
-import junitparams.Parameters;
 import opendap.dap.DAP2Exception;
 import opendap.dap.DAS;
 import opendap.dap.DDS;
 import opendap.dap.parsers.ParseException;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.Diff;
@@ -26,8 +24,8 @@ import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.lang.invoke.MethodHandles;
 import java.net.URL;
+import java.util.stream.Stream;
 
-@RunWith(JUnitParamsRunner.class)
 public class TestDapParser extends TestFiles {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -47,15 +45,15 @@ public class TestDapParser extends TestFiles {
     setTitle("DAP Parser Tests");
   }
 
-  private Object[] extensionValues() {
-    return new Object[] {new Object[] {".das", ".das"}, // Test that the DAS parsing is correct
-        new Object[] {".dds", ".dds"}, // Test that the DDS parsing is correct
-        new Object[] {".err", ".err"} // Test that the error body parsing is correct
-    };
+  private static Stream<Arguments> extensionValues() {
+    return Stream.of(Arguments.of(".das", ".das"), // Test that the DAS parsing is correct
+        Arguments.of(".dds", ".dds"), // Test that the DDS parsing is correct
+        Arguments.of(".err", ".err") // Test that the error body parsing is correct
+    );
   }
 
-  @Test
-  @Parameters(method = "extensionValues")
+  @ParameterizedTest
+  @MethodSource("extensionValues")
   public void testDapParser(String extension, String baseextension) throws Exception {
     // Check that resultsdir exists and is writeable
     File resultsfile = new File(resultsdir);
@@ -106,10 +104,10 @@ public class TestDapParser extends TestFiles {
     }
   }
 
-  @Test
-  @Ignore("dods.mbari.org has been extremely unstable for the past several months")
-  @Parameters(method = "extensionValues")
-  @Category(NeedsExternalResource.class)
+  @ParameterizedTest
+  @Disabled("dods.mbari.org has been extremely unstable for the past several months")
+  @MethodSource("extensionValues")
+  @NeedsExternalResource
   public void testDapParserSpecial(String extension, String baseextension) throws Exception {
     // Test special cases
     for (int i = 0; i < specialtests.length; i++) {
@@ -193,7 +191,7 @@ public class TestDapParser extends TestFiles {
     Diff diff = new Diff(test);
     boolean pass = !diff.doDiff(baseline, result);
     if (!pass)
-      Assert.assertTrue(testname, pass);
+      Assertions.assertTrue(pass, testname);
     System.out.flush();
     System.err.flush();
   }

@@ -9,7 +9,7 @@ import java.util.ArrayList;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestSuperComboBox {
 

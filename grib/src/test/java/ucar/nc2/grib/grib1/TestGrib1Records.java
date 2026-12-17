@@ -4,21 +4,19 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.grib.grib1.tables.Grib1Customizer;
 import ucar.nc2.time.CalendarDate;
 import ucar.unidata.io.RandomAccessFile;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestGrib1Records {
   interface Callback {
     boolean call(RandomAccessFile raf, Grib1Record gr) throws IOException;
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result
@@ -57,39 +55,39 @@ public class TestGrib1Records {
   long datalen;
   CalendarDate refdate;
 
-  public TestGrib1Records(String ds, int gdsTemplate, int param, long datalen, CalendarDate refdate) {
-    this.filename = "../grib/src/test/data/" + ds;
-    this.gdsTemplate = gdsTemplate;
-    this.param = param;
-    this.datalen = datalen;
-    this.refdate = refdate;
-    this.check = gdsTemplate >= 0;
-  }
+  
 
-  @Test
-  public void testRead() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testRead(String ds, int gdsTemplate, int param, long datalen, CalendarDate refdate) throws IOException {
+    this.filename = "../grib/src/test/data/" + ds;
+      this.gdsTemplate = gdsTemplate;
+      this.param = param;
+      this.datalen = datalen;
+      this.refdate = refdate;
+      this.check = gdsTemplate >= 0;
     readFile(filename, (raf, gr) -> {
       Grib1Gds gds = gr.getGDS();
       if (check)
-        Assert.assertEquals(gdsTemplate, gds.template);
+        Assertions.assertEquals(gdsTemplate, gds.template);
       if (check)
-        Assert.assertTrue(gds.toString().contains("template=" + gdsTemplate));
+        Assertions.assertTrue(gds.toString().contains("template=" + gdsTemplate));
       gds.testHorizCoordSys(new Formatter());
 
       Grib1SectionProductDefinition pds = gr.getPDSsection();
       if (check)
-        Assert.assertEquals(param, pds.getParameterNumber());
+        Assertions.assertEquals(param, pds.getParameterNumber());
       Formatter f = new Formatter();
       pds.showPds(Grib1Customizer.factory(gr, null), f);
       if (check)
-        Assert.assertTrue(f.toString().contains(String.format("Parameter Name : (%d)", param))
+        Assertions.assertTrue(f.toString().contains(String.format("Parameter Name : (%d)", param))
             || f.toString().contains(String.format("Parameter %d not found", param)));
       if (check)
-        Assert.assertEquals(this.refdate, pds.getReferenceDate());
+        Assertions.assertEquals(this.refdate, pds.getReferenceDate());
 
       float[] data = gr.readData(raf);
       if (check)
-        Assert.assertEquals(datalen, data.length);
+        Assertions.assertEquals(datalen, data.length);
       System.out.printf("%s: template,param,len=  %d, %d, %d, %s %n", filename, gds.template, pds.getParameterNumber(),
           data.length, pds.getReferenceDate());
       return true;

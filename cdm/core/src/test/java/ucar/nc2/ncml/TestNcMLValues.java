@@ -4,10 +4,10 @@
  */
 package ucar.nc2.ncml;
 
-import static org.junit.Assert.assertArrayEquals;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.ArrayInt;
@@ -32,7 +32,7 @@ public class TestNcMLValues {
   ArrayInt expectedIntValues = null;
   String[] intVarNames = null;
 
-  @Before
+  @BeforeEach
   public void setUp() {
     ncml = "<?xml version='1.0' encoding='UTF-8'?>\n"
         + "<netcdf xmlns='http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2'>\n"
@@ -78,7 +78,7 @@ public class TestNcMLValues {
 
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws IOException {
     ncfile.close();
   }

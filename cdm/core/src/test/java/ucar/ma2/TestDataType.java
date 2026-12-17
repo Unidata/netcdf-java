@@ -1,7 +1,7 @@
 package ucar.ma2;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -18,17 +18,15 @@ public class TestDataType {
 
   @Test
   public void testUnsignedLongToBigInt() {
-    Assert.assertEquals("The long round-trips as expected.", Long.MAX_VALUE,
-        DataType.unsignedLongToBigInt(Long.MAX_VALUE).longValueExact());
+    Assertions.assertEquals(Long.MAX_VALUE, DataType.unsignedLongToBigInt(Long.MAX_VALUE).longValueExact(), "The long round-trips as expected.");
 
     BigInteger overflowAsBigInt = BigInteger.valueOf(Long.MAX_VALUE).add(BigInteger.ONE);
-    Assert.assertEquals(new BigInteger("9223372036854775808"), overflowAsBigInt);
+    Assertions.assertEquals(new BigInteger("9223372036854775808"), overflowAsBigInt);
 
     long overflowAsLong = overflowAsBigInt.longValue();
-    Assert.assertEquals(-9223372036854775808L, overflowAsLong);
+    Assertions.assertEquals(-9223372036854775808L, overflowAsLong);
 
-    Assert.assertEquals("Interpret signed long as unsigned long", overflowAsBigInt,
-        DataType.unsignedLongToBigInt(overflowAsLong));
+    Assertions.assertEquals(overflowAsBigInt, DataType.unsignedLongToBigInt(overflowAsLong), "Interpret signed long as unsigned long");
   }
 
   @Test
@@ -81,7 +79,7 @@ public class TestDataType {
 
   // Asserts tha numbers have the same type and value.
   private static void assertSameNumber(Number expected, Number actual) {
-    Assert.assertEquals(expected.getClass(), actual.getClass());
-    Assert.assertEquals(expected, actual);
+    Assertions.assertEquals(expected.getClass(), actual.getClass());
+    Assertions.assertEquals(expected, actual);
   }
 }

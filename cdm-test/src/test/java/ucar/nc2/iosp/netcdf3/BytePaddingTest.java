@@ -1,9 +1,7 @@
 package ucar.nc2.iosp.netcdf3;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -17,8 +15,9 @@ import ucar.unidata.util.test.TestDir;
 import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
+import java.nio.file.Files;
 /**
  * testing netcdf3 byte padding
  *
@@ -28,8 +27,8 @@ import static org.junit.Assert.*;
 public class BytePaddingTest {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
   public static String testDir = TestDir.cdmUnitTestDir + "formats/netcdf3/";
 
   @Test
@@ -82,7 +81,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadOneDimByteArrayOnlyRecordVar() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -112,7 +111,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadOneDimByteArrayOneOfTwoRecordVars() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -152,7 +151,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadTwoDimByteArrayOnlyRecordVar() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -185,7 +184,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadTwoDimByteArrayOneOfTwoRecordVars() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -221,7 +220,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadOneDimCharArrayOnlyRecordVar() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -252,7 +251,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadOneDimCharArrayOneOfTwoRecordVars() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -289,7 +288,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadOneDimShortArrayOnlyRecordVar() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -320,7 +319,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadOneDimShortArrayOneOfTwoRecordVars() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -357,7 +356,7 @@ public class BytePaddingTest {
 
   @Test
   public void checkPaddingOnWriteReadOriginalByteArrayPaddingTest() throws IOException, InvalidRangeException {
-    File tmpDataDir = tempFolder.newFolder();
+    File tmpDataDir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     File testFile = new File(tmpDataDir, "file.nc");
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(testFile.getPath());
@@ -390,7 +389,7 @@ public class BytePaddingTest {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void checkReadWithPaddingInVsize() throws IOException {
     File dataFile = new File(testDir, "files/tst_small.nc");
     try (NetcdfFile ncFile = NetcdfFiles.open(dataFile.getPath(), null)) {
@@ -400,7 +399,7 @@ public class BytePaddingTest {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void checkReadWithoutPaddingInVsize() throws IOException {
     File dataFile = new File(testDir, "files/tst_small_withoutPaddingInVsize.nc");
     try (NetcdfFile ncFile = NetcdfFiles.open(dataFile.getPath(), null)) {

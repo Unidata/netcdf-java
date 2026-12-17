@@ -1,8 +1,8 @@
 package tests.runtime;
 
 import examples.runtime.runtimeloadingTutorial;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.FileNotFoundException;
 import java.io.IOException;
@@ -11,7 +11,7 @@ public class TestRuntimeloadingTutorial {
 
   @Test
   public void testRegisterIOSP() {
-    Assert.assertThrows(ClassNotFoundException.class, () -> {
+    Assertions.assertThrows(ClassNotFoundException.class, () -> {
       runtimeloadingTutorial.registerIOSP("");
     });
   }
@@ -23,7 +23,7 @@ public class TestRuntimeloadingTutorial {
 
   @Test
   public void testRegisterCoordTransBuilder() throws ClassNotFoundException {
-    Assert.assertThrows(ClassNotFoundException.class, () -> {
+    Assertions.assertThrows(ClassNotFoundException.class, () -> {
       runtimeloadingTutorial.registerCoordTransBuilder("", "");
     });
   }
@@ -40,28 +40,28 @@ public class TestRuntimeloadingTutorial {
 
   @Test
   public void testRegisterGRIBLookupTable() throws IOException {
-    Assert.assertThrows(NumberFormatException.class, () -> {
+    Assertions.assertThrows(NumberFormatException.class, () -> {
       runtimeloadingTutorial.registerGRIBLookupTable("");
     });
   }
 
   @Test
   public void testRegisterBUFRTable() throws IOException {
-    Assert.assertThrows(FileNotFoundException.class, () -> {
+    Assertions.assertThrows(FileNotFoundException.class, () -> {
       runtimeloadingTutorial.registerBUFRTable("");
     });
   }
 
   @Test
   public void testPassConfigurationToCDM() throws IOException {
-    Assert.assertThrows(FileNotFoundException.class, () -> {
+    Assertions.assertThrows(FileNotFoundException.class, () -> {
       runtimeloadingTutorial.passConfigurationToCDM("");
     });
   }
 
   @Test
   public void testPassConfigurationToolsUI() {
-    Assert.assertThrows(NullPointerException.class, () -> {
+    Assertions.assertThrows(NullPointerException.class, () -> {
       runtimeloadingTutorial.passConfigurationToolsUI();
     });
   }

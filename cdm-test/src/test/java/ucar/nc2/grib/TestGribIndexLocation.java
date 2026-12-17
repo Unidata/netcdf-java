@@ -8,13 +8,10 @@ import java.lang.invoke.MethodHandles;
 import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.filesystem.MFileOS;
@@ -22,14 +19,14 @@ import thredds.inventory.CollectionUpdateType;
 import thredds.inventory.MFile;
 import ucar.nc2.util.DiskCache2;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestGribIndexLocation {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private static final String DATA_DIR = "../grib/src/test/data/";
   private static final String INDEX_DIR = "../grib/src/test/data/index/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     return Arrays.asList(new Object[][] {
 
@@ -40,34 +37,34 @@ public class TestGribIndexLocation {
     });
   }
 
-  private final String filename;
-  private final String indexFilename;
-  private final boolean isGrib1;
+  private String filename;
+  private String indexFilename;
+  private boolean isGrib1;
 
-  public TestGribIndexLocation(String filename) {
-    this.filename = filename;
-    this.indexFilename = filename + GribIndex.GBX9_IDX;
-    this.isGrib1 = filename.endsWith(".grib1");
-  }
+  
 
-  @Rule
-  public final TemporaryFolder tempCacheFolder = new TemporaryFolder();
+  @TempDir
+  public File tempCacheFolder;
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Before
+  @BeforeEach
   public void setCacheLocation() {
-    System.getProperties().setProperty("nj22.cache", tempCacheFolder.getRoot().getPath());
+    System.getProperties().setProperty("nj22.cache", tempCacheFolder.getPath());
   }
 
-  @After
+  @AfterEach
   public void unsetCacheLocation() {
     System.clearProperty("nj22.cache");
   }
 
-  @Test
-  public void shouldCreateIndexInLocationOfDataFile() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldCreateIndexInLocationOfDataFile(String filename) throws IOException {
+    this.filename = filename;
+      this.indexFilename = filename + GribIndex.GBX9_IDX;
+      this.isGrib1 = filename.endsWith(".grib1");
     useCache(false);
 
     final MFile copiedFile = new MFileOS(copyToTempFolder(DATA_DIR + filename).getPath());
@@ -81,8 +78,12 @@ public class TestGribIndexLocation {
     assertTempFolderHas(copiedFile.getName() + GribIndex.GBX9_IDX);
   }
 
-  @Test
-  public void shouldUseIndexInLocationOfDataFile() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldUseIndexInLocationOfDataFile(String filename) throws IOException {
+    this.filename = filename;
+      this.indexFilename = filename + GribIndex.GBX9_IDX;
+      this.isGrib1 = filename.endsWith(".grib1");
     useCache(false);
 
     final MFile copiedFile = new MFileOS(copyToTempFolder(DATA_DIR + filename).getPath());
@@ -99,8 +100,12 @@ public class TestGribIndexLocation {
     assertThat(copiedIndexFile.lastModified()).isEqualTo(0);
   }
 
-  @Test
-  public void shouldCreateIndexInDefaultCache() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldCreateIndexInDefaultCache(String filename) throws IOException {
+    this.filename = filename;
+      this.indexFilename = filename + GribIndex.GBX9_IDX;
+      this.isGrib1 = filename.endsWith(".grib1");
     final DiskCache2 diskCache = useCache(true);
 
     final MFile copiedFile = new MFileOS(copyToTempFolder(DATA_DIR + filename).getPath());
@@ -114,8 +119,12 @@ public class TestGribIndexLocation {
     assertThat(diskCache.getCacheFile(copiedFile.getPath() + GribIndex.GBX9_IDX).exists()).isTrue();
   }
 
-  @Test
-  public void shouldReuseCachedIndex() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldReuseCachedIndex(String filename) throws IOException {
+    this.filename = filename;
+      this.indexFilename = filename + GribIndex.GBX9_IDX;
+      this.isGrib1 = filename.endsWith(".grib1");
     final DiskCache2 diskCache = useCache(true);
 
     final MFile copiedFile = new MFileOS(copyToTempFolder(DATA_DIR + filename).getPath());
@@ -143,20 +152,20 @@ public class TestGribIndexLocation {
 
   private File copyToTempFolder(String filename) throws IOException {
     final File file = new File(filename);
-    final File copiedFile = new File(tempFolder.getRoot(), file.getName());
+    final File copiedFile = new File(tempFolder, file.getName());
     Files.copy(file.toPath(), copiedFile.toPath());
     assertTempFolderHas(copiedFile.getName());
     return copiedFile;
   }
 
   private void assertTempFolderHas(String filename) {
-    final File[] filesInFolder = tempFolder.getRoot().listFiles();
+    final File[] filesInFolder = tempFolder.listFiles();
     assertThat(filesInFolder).isNotNull();
     assertThat(Arrays.stream(filesInFolder).anyMatch(file -> file.getName().equals(filename))).isTrue();
   }
 
   private void assertTempFolderHasSize(int size) {
-    final File[] filesInFolder = tempFolder.getRoot().listFiles();
+    final File[] filesInFolder = tempFolder.listFiles();
     assertThat(filesInFolder).isNotNull();
     assertThat(filesInFolder.length).isEqualTo(size);
   }

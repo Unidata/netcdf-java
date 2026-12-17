@@ -7,17 +7,16 @@ package ucar.unidata.io.s3;
 
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFiles;
 import ucar.nc2.Variable;
 import ucar.unidata.util.test.category.NeedsExternalResource;
 
-@Category(NeedsExternalResource.class)
+@NeedsExternalResource
 public class TestS3ExternalCompressionRead {
   private static final String compressedObject = "cdms3:unidata-nexrad-level2?1991/07/20/KTLX/KTLX19910720_160529.gz";
   private static final String fragment = "#delimiter=/";
@@ -41,7 +40,7 @@ public class TestS3ExternalCompressionRead {
       assertThat(ncfile.findDimension("radialR")).isNotNull();
 
       Variable reflectivity = ncfile.findVariable("Reflectivity");
-      Assert.assertNotNull(reflectivity);
+      Assertions.assertNotNull(reflectivity);
 
       // read array
       Array array = reflectivity.read();
@@ -55,7 +54,7 @@ public class TestS3ExternalCompressionRead {
   }
 
   @Test
-  @Ignore("Failing. Reason: This operation is not permitted on an archived blob. ?")
+  @Disabled("Failing. Reason: This operation is not permitted on an archived blob. ?")
   public void testMicrosoftBlobS3() throws IOException {
     // https://nexradsa.blob.core.windows.net/nexrad-l2/1997/07/07/KHPX/KHPX19970707_000827.gz
     String host = "nexradsa.blob.core.windows.net";
@@ -69,7 +68,7 @@ public class TestS3ExternalCompressionRead {
       assertThat(ncfile.findDimension("radialR")).isNotNull();
 
       Variable reflectivity = ncfile.findVariable("Reflectivity");
-      Assert.assertNotNull(reflectivity);
+      Assertions.assertNotNull(reflectivity);
 
       // read array
       Array array = reflectivity.read();

@@ -6,14 +6,12 @@
 package ucar.nc2.dt.grid;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertNotNull;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import org.junit.Ignore;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -37,22 +35,23 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import java.io.File;
 /**
  * Test CFGridWriter2
  *
  * @author caron
  * @since 7/30/2014
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCFWriter2 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testSubset() throws Exception {
     String fileIn = TestDir.cdmUnitTestDir + "ft/grid/testCFwriter.nc";
-    String fileOut = tempFolder.newFile().getAbsolutePath();
+    String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     String varName = "Temperature";
 
     try (ucar.nc2.dt.grid.GridDataset gds = GridDataset.open(fileIn)) {
@@ -158,7 +157,7 @@ public class TestCFWriter2 {
 
   // time_start=2014-10-01T21%3A00%3A00Z&time_end=2014-10-02T21%3A00%3A00Z
 
-  @Ignore("not visible on spock")
+  @Disabled("not visible on spock")
   @Test
   public void testWriteFileOnNarr() throws Exception {
 
@@ -169,7 +168,7 @@ public class TestCFWriter2 {
         "2014-10-01T21:00:00Z", "2014-10-02T21:00:00Z", null, false);
   }
 
-  @Ignore("not visible on spock")
+  @Disabled("not visible on spock")
   @Test
   public void testWriteFileOnNarr2() throws Exception {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/indexOnly"));
@@ -179,7 +178,7 @@ public class TestCFWriter2 {
     Grib.setDebugFlags(new DebugFlagsImpl(""));
   }
 
-  @Ignore("not visible on spock")
+  @Disabled("not visible on spock")
   @Test
   public void testWriteFileOnNarr3() throws Exception {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/indexOnly"));
@@ -190,7 +189,7 @@ public class TestCFWriter2 {
     Grib.setDebugFlags(new DebugFlagsImpl(""));
   }
 
-  @Ignore("not visible on spock")
+  @Disabled("not visible on spock")
   @Test
   public void testWriteFileOnNarr4() throws Exception {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/indexOnly"));
@@ -205,7 +204,7 @@ public class TestCFWriter2 {
       boolean writeFile) throws Exception {
     System.out.printf("Open %s%n", fileIn);
 
-    String fileOut = tempFolder.newFile().getAbsolutePath();
+    String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     long subsetSize;
 
     List<String> gridList = new ArrayList<>();
@@ -261,9 +260,9 @@ public class TestCFWriter2 {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testAxisProjUnitMismatch() throws Exception {
-    String fileOut = tempFolder.newFile().getAbsolutePath();
+    String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     String varName = "HNW";
 
     final double falseEastingMeters = 400000.0;

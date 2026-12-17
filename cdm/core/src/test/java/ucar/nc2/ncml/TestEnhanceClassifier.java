@@ -5,7 +5,7 @@ import static ucar.ma2.MAMath.nearlyEquals;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.nc2.Attribute;

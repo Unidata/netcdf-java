@@ -5,17 +5,15 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.util.Arrays;
 import java.util.List;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.constants.AxisType;
 import ucar.nc2.ft2.coverage.CoverageCoordAxis.Spacing;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestCoverageCoordAxisBuilder {
 
-  @Parameterized.Parameters
   public static List<Object[]> getTestParameters() {
     return Arrays.asList(
 
@@ -48,21 +46,21 @@ public class TestCoverageCoordAxisBuilder {
     );
   }
 
-  private final Spacing expectedSpacing;
-  private final double expectedResolution;
-  private final boolean isInterval;
-  private final double[] values;
+  private Spacing expectedSpacing;
+  private double expectedResolution;
+  private boolean isInterval;
+  private double[] values;
 
-  public TestCoverageCoordAxisBuilder(Spacing expectedSpacing, double expectedResolution, boolean isInterval,
+  
+
+  @ParameterizedTest
+  @MethodSource("getTestParameters")
+  public void shouldSetSpacingFromValues(Spacing expectedSpacing, double expectedResolution, boolean isInterval,
       double[] values) {
     this.expectedSpacing = expectedSpacing;
-    this.expectedResolution = expectedResolution;
-    this.isInterval = isInterval;
-    this.values = values;
-  }
-
-  @Test
-  public void shouldSetSpacingFromValues() {
+      this.expectedResolution = expectedResolution;
+      this.isInterval = isInterval;
+      this.values = values;
     final int nCoords = isInterval ? values.length / 2 : values.length;
     final CoverageCoordAxisBuilder coverageCoordAxisBuilder =
         new CoverageCoordAxisBuilder("name", "unit", "description", DataType.DOUBLE, AxisType.Time, null,

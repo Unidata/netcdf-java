@@ -5,10 +5,8 @@
 
 package ucar.nc2.grib.grib2;
 
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.grib.GribNumbers;
 import ucar.nc2.grib.grib2.Grib2Pds.PdsAerosol;
 import ucar.nc2.grib.grib2.Grib2Pds.PdsInterval;
@@ -22,12 +20,11 @@ import static com.google.common.truth.Truth.assertThat;
  * Test data from an RRFS 2dfld product, filtered to contain just aerosol records (templates 4.46 and 4.48), and used
  * to create a .gbx9 file for testing. Only the 4.48 sections are tested here.
  */
-@RunWith(JUnit4.class)
 public class TestPds46 {
 
   private List<Grib2Pds> sections;
 
-  @Before
+  @BeforeEach
   public void openTestFile() {
     String testfile = "../grib/src/test/data/index/rrfs.t00z.2dfld.3km.f003.conus.grib2.gbx9";
 

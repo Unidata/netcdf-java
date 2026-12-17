@@ -6,7 +6,7 @@
 package ucar.nc2.internal.xml;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
@@ -19,9 +19,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 import org.jdom2.Document;
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import thredds.client.catalog.Catalog;
 import thredds.client.catalog.builder.CatalogBuilder;
 import ucar.nc2.internal.ncml.NcmlReader;
@@ -36,7 +36,7 @@ public class TestSafeXml {
   private final AtomicInteger hits = new AtomicInteger();
   private String dtdUrl;
 
-  @Before
+  @BeforeEach
   public void startServer() throws IOException {
     server = HttpServer.create(new InetSocketAddress(InetAddress.getLoopbackAddress(), 0), 0);
     server.createContext("/", exchange -> {
@@ -50,7 +50,7 @@ public class TestSafeXml {
     dtdUrl = "http://" + server.getAddress().getHostString() + ":" + server.getAddress().getPort() + "/evil.dtd";
   }
 
-  @After
+  @AfterEach
   public void stopServer() {
     server.stop(0);
   }

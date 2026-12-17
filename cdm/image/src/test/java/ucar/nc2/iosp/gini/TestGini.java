@@ -4,11 +4,8 @@
  */
 package ucar.nc2.iosp.gini;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -25,12 +22,12 @@ import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 import java.util.Collection;
 
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+@NeedsCdmUnitTest
 public class TestGini {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection giniFiles() {
     Object[][] data =
         new Object[][] {{"n0r_20041013_1852-compress", "Reflectivity", 4736, 3000, -120.0, -80.190548, 23.0, 50.391550},
@@ -57,57 +54,57 @@ public class TestGini {
   int xSize, ySize;
   double min_lon, max_lon, min_lat, max_lat;
 
-  public TestGini(String fname, String varName, int nx, int ny, double min_lon, double max_lon, double min_lat,
-      double max_lat) {
-    this.fname = fname;
-    this.varName = varName;
-    this.xSize = nx;
-    this.ySize = ny;
-    this.min_lon = min_lon;
-    this.max_lon = max_lon;
-    this.min_lat = min_lat;
-    this.max_lat = max_lat;
-  }
+  
 
-  @Test
-  public void testGiniRead() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("giniFiles")
+  public void testGiniRead(String fname, String varName, int nx, int ny, double min_lon, double max_lon, double min_lat,
+      double max_lat) throws IOException {
+    this.fname = fname;
+      this.varName = varName;
+      this.xSize = nx;
+      this.ySize = ny;
+      this.min_lon = min_lon;
+      this.max_lon = max_lon;
+      this.min_lat = min_lat;
+      this.max_lat = max_lat;
     try (NetcdfFile ncfile = NetcdfFiles.open(TestDir.cdmUnitTestDir + "formats/gini/" + fname)) {
       Variable v = ncfile.findVariable(varName);
 
       // Make sure we can get the expected variable and that it is at-least 2D
-      Assert.assertNotNull(v);
-      Assert.assertNotNull(v.getDimension(0));
-      Assert.assertNotNull(v.getDimension(1));
+      Assertions.assertNotNull(v);
+      Assertions.assertNotNull(v.getDimension(0));
+      Assertions.assertNotNull(v.getDimension(1));
 
       // Make sure the variable has a grid mapping set and that it points
       // to a valid variable
       Attribute grid_mapping = v.findAttribute("grid_mapping");
-      Assert.assertNotNull(grid_mapping);
+      Assertions.assertNotNull(grid_mapping);
       Variable proj_var = ncfile.findVariable(grid_mapping.getStringValue());
-      Assert.assertNotNull(proj_var);
-      Assert.assertNotNull(proj_var.findAttribute("grid_mapping_name"));
+      Assertions.assertNotNull(proj_var);
+      Assertions.assertNotNull(proj_var.findAttribute("grid_mapping_name"));
 
       // Check size
-      Assert.assertEquals(ySize, v.getDimension(v.findDimensionIndex("y")).getLength());
-      Assert.assertEquals(xSize, v.getDimension(v.findDimensionIndex("x")).getLength());
+      Assertions.assertEquals(ySize, v.getDimension(v.findDimensionIndex("y")).getLength());
+      Assertions.assertEquals(xSize, v.getDimension(v.findDimensionIndex("x")).getLength());
 
       // Check projection info
-      Assert.assertEquals(min_lon, ncfile.findAttribute("@geospatial_lon_min").getNumericValue().doubleValue(), 1e-6);
-      Assert.assertEquals(max_lon, ncfile.findAttribute("@geospatial_lon_max").getNumericValue().doubleValue(), 1e-6);
-      Assert.assertEquals(min_lat, ncfile.findAttribute("@geospatial_lat_min").getNumericValue().doubleValue(), 1e-6);
-      Assert.assertEquals(max_lat, ncfile.findAttribute("@geospatial_lat_max").getNumericValue().doubleValue(), 1e-6);
+      Assertions.assertEquals(min_lon, ncfile.findAttribute("@geospatial_lon_min").getNumericValue().doubleValue(), 1e-6);
+      Assertions.assertEquals(max_lon, ncfile.findAttribute("@geospatial_lon_max").getNumericValue().doubleValue(), 1e-6);
+      Assertions.assertEquals(min_lat, ncfile.findAttribute("@geospatial_lat_min").getNumericValue().doubleValue(), 1e-6);
+      Assertions.assertEquals(max_lat, ncfile.findAttribute("@geospatial_lat_max").getNumericValue().doubleValue(), 1e-6);
 
       // Read the array and check that its size matches the variable's
       Array a = v.read();
-      Assert.assertNotNull(a);
-      Assert.assertEquals(v.getSize(), a.getSize());
+      Assertions.assertNotNull(a);
+      Assertions.assertEquals(v.getSize(), a.getSize());
 
       // For byte data, make sure it is specified as unsigned and
       // check that the actual number of bytes is proper
       if (v.getDataType() == DataType.BYTE) {
         byte[] arr = (byte[]) a.getStorage();
-        Assert.assertEquals(v.getSize(), arr.length);
-        Assert.assertNotNull(v.findAttribute(CDM.UNSIGNED));
+        Assertions.assertEquals(v.getSize(), arr.length);
+        Assertions.assertNotNull(v.findAttribute(CDM.UNSIGNED));
       }
     }
   }

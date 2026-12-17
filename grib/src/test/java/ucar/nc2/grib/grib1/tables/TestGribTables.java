@@ -32,13 +32,9 @@
 
 package ucar.nc2.grib.grib1.tables;
 
-import org.junit.*;
+import org.junit.jupiter.api.*;
 import java.io.File;
 import java.io.IOException;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
-
-@RunWith(JUnit4.class)
 public class TestGribTables {
 
   @Test

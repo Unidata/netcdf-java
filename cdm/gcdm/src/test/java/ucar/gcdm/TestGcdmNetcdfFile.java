@@ -11,23 +11,20 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.commons.io.filefilter.SuffixFileFilter;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.gcdm.client.GcdmNetcdfFile;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Test {@link GcdmNetcdfFile} */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGcdmNetcdfFile {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>(500);
     try {
@@ -67,14 +64,14 @@ public class TestGcdmNetcdfFile {
     return result;
   }
 
-  private final String filename;
+  private String filename;
 
-  public TestGcdmNetcdfFile(String filename) {
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doOne(String filename) throws Exception {
     this.filename = filename.replace("\\", "/");
-  }
-
-  @Test
-  public void doOne() throws Exception {
     compareFiles(filename);
   }
 }

@@ -4,10 +4,9 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.util.Set;
 import java.util.stream.Collectors;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.DatasetUrl;
@@ -29,18 +28,18 @@ import java.util.List;
  * @author John
  * @since 9/11/13
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestAggDatasetIsCached {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static final String JOIN_EXISTING_AGGREGATION = TestDir.cdmUnitTestDir + "agg/caching/wqb.ncml";
 
-  @BeforeClass
+  @BeforeAll
   public static void setupClass() {
     // All datasets, once opened, will be added to this cache.
     NetcdfDataset.initNetcdfFileCache(10, 20, -1);
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanupClass() {
     // Undo global changes we made in setupSpec() so that they do not affect subsequent test classes.
     NetcdfDataset.shutdown();

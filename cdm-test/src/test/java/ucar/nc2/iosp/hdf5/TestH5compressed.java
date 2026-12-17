@@ -4,7 +4,6 @@
  */
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.experimental.categories.Category;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -14,11 +13,11 @@ import java.io.*;
 import java.lang.invoke.MethodHandles;
 
 /** Test compressed data from H5 read JUnit framework. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5compressed {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadCompressedInt() throws IOException {
     // actually doesnt seem to be compressed ??
 
@@ -46,7 +45,7 @@ public class TestH5compressed {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadCompressedByte() throws IOException {
     // actually doesnt seem to be compressed ??
 
@@ -85,7 +84,7 @@ public class TestH5compressed {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testEndian() throws IOException {
     try (NetcdfFile ncfile = NetcdfFile.open(TestN4reading.testDir + "endianTest.nc4")) {
       Variable v = ncfile.findVariable("TMP");

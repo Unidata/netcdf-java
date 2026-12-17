@@ -6,7 +6,7 @@ package ucar.nc2.dods;
 
 import opendap.dap.*;
 import opendap.test.TestSources;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;

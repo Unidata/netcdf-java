@@ -4,13 +4,13 @@
  */
 package ucar.nc2.units;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.units.*;
 import java.lang.invoke.MethodHandles;
 import java.util.Date;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TestDate {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -108,8 +108,7 @@ public class TestDate {
     String isoDateTimeString = formatter.toDateTimeStringISO(d);
 
     String expectedValue = "1989-12-05T19:00:00Z";
-    assertEquals("Calculated date string [" + isoDateTimeString + "] not as expected [" + expectedValue + "].",
-        expectedValue, isoDateTimeString);
+    assertEquals(expectedValue, isoDateTimeString, "Calculated date string [" + isoDateTimeString + "] not as expected [" + expectedValue + "].");
   }
 
   @Test

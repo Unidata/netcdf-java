@@ -3,7 +3,8 @@ package ucar.nc2.util;
 import static com.google.common.truth.Truth.assertThat;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.*;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -21,7 +22,7 @@ public class DiskCache2Test {
 
   private static final List<File> filesToDelete = new ArrayList<>();
 
-  @BeforeClass
+  @BeforeAll
   public static void beforeClass() throws IOException {
     String cacheName = DiskCache2Test.class.getSimpleName();
     dirForStaticTests = Files.createTempDirectory(cacheName + "-static-tests");
@@ -59,7 +60,7 @@ public class DiskCache2Test {
     File file = Files.createTempFile(dirForStaticTests, "temp", null).toFile();
     filesToDelete.add(file);
 
-    Assert.assertTrue(file.exists());
+    Assertions.assertTrue(file.exists());
 
     // make unwritable
     assertThat(file.setWritable(false)).isTrue();
@@ -117,8 +118,8 @@ public class DiskCache2Test {
       // lock files should exist as well
       File firstLockFile = Paths.get(first.getCanonicalFile().toString() + lockFileExtention).toFile();
       File secondLockFile = Paths.get(second.getCanonicalFile().toString() + lockFileExtention).toFile();
-      Assert.assertTrue(firstLockFile.exists());
-      Assert.assertTrue(secondLockFile.exists());
+      Assertions.assertTrue(firstLockFile.exists());
+      Assertions.assertTrue(secondLockFile.exists());
       filesToDelete.add(firstLockFile);
       filesToDelete.add(secondLockFile);
 
@@ -135,7 +136,7 @@ public class DiskCache2Test {
     }
   }
 
-  @AfterClass
+  @AfterAll
   public static void afterClass() throws IOException {
     for (File f : filesToDelete) {
       Files.deleteIfExists(f.toPath());

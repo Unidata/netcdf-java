@@ -4,7 +4,6 @@
  */
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.experimental.categories.Category;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -15,11 +14,11 @@ import java.io.*;
 import java.lang.invoke.MethodHandles;
 
 /** Test nc2 read JUnit framework. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5ReadArray {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadArrayType() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/SDS_array_type.h5")) {
 

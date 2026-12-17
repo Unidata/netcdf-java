@@ -6,16 +6,15 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import ucar.httpservices.Escape;
 import ucar.nc2.util.IO;
 import ucar.unidata.util.test.category.NeedsExternalResource;
 
-@Category(NeedsExternalResource.class)
+@NeedsExternalResource
 public class TestDatasetUrlExamples {
 
   // matches the .dods file example in docs/src/site/pages/netcdfJava/developer/DatasetUrls.md
@@ -31,7 +30,7 @@ public class TestDatasetUrlExamples {
   private static File[] tempFiles;
   private static File dodsFile;
 
-  @BeforeClass
+  @BeforeAll
   public static void setup() throws IOException {
     Path tmpDownloadDir = Files.createTempDirectory("ncj_tests_");
     tmpDownloadDir.toFile().deleteOnExit();
@@ -55,7 +54,7 @@ public class TestDatasetUrlExamples {
     DatasetUrlExamples.gcsGoes16Example();
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void testOsdcS3Goes16Example() throws IOException {
     // osdcGoes16Example method uses Google Truth
@@ -68,7 +67,7 @@ public class TestDatasetUrlExamples {
     DatasetUrlExamples.openDodsBinaryFile(dodsFile.toString());
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanup() {
     for (File tempFile : tempFiles) {
       tempFile.delete();

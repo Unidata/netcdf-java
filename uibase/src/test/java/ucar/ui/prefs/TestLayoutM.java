@@ -8,7 +8,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ui.prefs.LayoutM.Constraint;
 
 public class TestLayoutM {

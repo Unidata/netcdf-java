@@ -2,8 +2,8 @@ package ucar.nc2;
 
 import static com.google.common.truth.Truth.assertThat;
 import com.google.common.collect.ImmutableList;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -17,8 +17,8 @@ public class TestDimensions {
   @Test
   public void testAnonDimFullName() throws Exception {
     Dimension dim = new Dimension(null, 5, false, false, false); // Anonymous dimension.
-    Assert.assertNull(dim.getShortName());
-    Assert.assertNull(dim.getFullName()); // This used to cause a NullPointerException.
+    Assertions.assertNull(dim.getShortName());
+    Assertions.assertNull(dim.getFullName()); // This used to cause a NullPointerException.
   }
 
   @Test

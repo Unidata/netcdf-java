@@ -5,8 +5,8 @@
 package ucar.nc2.dataset;
 
 import com.google.common.collect.Lists;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -33,9 +33,9 @@ public class TestSectionFillValue {
     String filename = TestDir.cdmLocalTestDataDir + "standardVar.nc";
     try (NetcdfDataset ncfile = NetcdfDatasets.openDataset(filename)) {
       VariableDS v = (VariableDS) ncfile.findVariable("t3");
-      Assert.assertNotNull("t3", v);
-      Assert.assertTrue(v.hasFillValue());
-      Assert.assertNotNull(v.findAttribute("_FillValue"));
+      Assertions.assertNotNull(v, "t3");
+      Assertions.assertTrue(v.hasFillValue());
+      Assertions.assertNotNull(v.findAttribute("_FillValue"));
 
       int rank = v.getRank();
       List<Range> ranges = new ArrayList<>();
@@ -45,9 +45,9 @@ public class TestSectionFillValue {
       }
 
       VariableDS v_section = (VariableDS) v.section(ranges);
-      Assert.assertNotNull(v_section.findAttribute("_FillValue"));
+      Assertions.assertNotNull(v_section.findAttribute("_FillValue"));
       System.out.println(v_section.findAttribute("_FillValue"));
-      Assert.assertTrue(v_section.hasFillValue());
+      Assertions.assertTrue(v_section.hasFillValue());
     }
   }
 
@@ -65,8 +65,8 @@ public class TestSectionFillValue {
 
         VariableDS ve = (VariableDS) ncd.findVariable(v.getFullName());
         if (varWithFill.contains(v.getShortName())) {
-          Assert.assertNotNull(v.findAttribute("_FillValue"));
-          Assert.assertTrue(ve.hasFillValue());
+          Assertions.assertNotNull(v.findAttribute("_FillValue"));
+          Assertions.assertTrue(ve.hasFillValue());
           Number fillValue = v.findAttribute("_FillValue").getNumericValue();
 
           Array data = v.read();
@@ -81,16 +81,16 @@ public class TestSectionFillValue {
             double valde = ((Number) vale).doubleValue();
             if (ve.isFillValue(vald)) {
               if (v.getDataType().isFloatingPoint())
-                Assert.assertTrue(Double.toString(valde), Double.isNaN(valde));
+                Assertions.assertTrue(Double.isNaN(valde), Double.toString(valde));
               else
-                Assert.assertTrue(vale.toString(), fillValue.equals(vale));
+                Assertions.assertTrue(fillValue.equals(vale), vale.toString());
             }
           }
         } else {
-          Assert.assertNull(v.findAttribute("_FillValue"));
-          Assert.assertTrue(ve.hasFillValue());
+          Assertions.assertNull(v.findAttribute("_FillValue"));
+          Assertions.assertTrue(ve.hasFillValue());
           Number fillValue = N3iosp.getFillValueDefault(v.getDataType());
-          Assert.assertNotNull(v.getDataType().toString(), fillValue);
+          Assertions.assertNotNull(fillValue, v.getDataType().toString());
 
           Array data = v.read();
           Array dataE = ve.read();
@@ -103,13 +103,13 @@ public class TestSectionFillValue {
             double vald = ((Number) val).doubleValue();
             double valde = ((Number) vale).doubleValue();
             if (val.equals(fillValue))
-              Assert.assertTrue(ve.isFillValue(vald));
+              Assertions.assertTrue(ve.isFillValue(vald));
 
             if (ve.isFillValue(vald)) {
               if (v.getDataType().isFloatingPoint())
-                Assert.assertTrue(Double.toString(valde), Double.isNaN(valde));
+                Assertions.assertTrue(Double.isNaN(valde), Double.toString(valde));
               else
-                Assert.assertTrue(vale.toString(), fillValue.equals(vale));
+                Assertions.assertTrue(fillValue.equals(vale), vale.toString());
             }
           }
         }

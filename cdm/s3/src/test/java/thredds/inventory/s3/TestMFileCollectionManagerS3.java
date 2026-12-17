@@ -8,22 +8,20 @@ import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 import java.util.List;
 import java.util.regex.Pattern;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.inventory.CollectionManager;
 import thredds.inventory.MFileCollectionManager;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestMFileCollectionManagerS3 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private static final String BUCKET = "cdms3:thredds-test-data";
   private static final String DELIMITER = "#delimiter=/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     return Arrays.asList(new Object[][] {
 
@@ -48,24 +46,24 @@ public class TestMFileCollectionManagerS3 {
         {BUCKET + "?" + "ncss/GFS/CONUS_80km/.*notAFileEnding", false, false, false},});
   }
 
-  private final String spec;
-  private final Pattern pattern;
-  private final boolean haveFilesWithoutDelimiter;
-  private final boolean haveFilesWithDelimiter;
-  private final boolean throwsWithoutDelimiter;
+  private String spec;
+  private Pattern pattern;
+  private boolean haveFilesWithoutDelimiter;
+  private boolean haveFilesWithDelimiter;
+  private boolean throwsWithoutDelimiter;
 
-  public TestMFileCollectionManagerS3(String spec, boolean haveFilesWithoutDelimiter, boolean haveFilesWithDelimiter,
-      boolean throwsWithoutDelimiter) {
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldGetFilteredS3FilesWithoutDelimiter(String spec, boolean haveFilesWithoutDelimiter, boolean haveFilesWithDelimiter,
+      boolean throwsWithoutDelimiter) throws IOException {
     this.spec = spec;
-    this.pattern = Pattern.compile(spec.replace("?", Pattern.quote("?")).replace("**", ".*"));
-
-    this.haveFilesWithoutDelimiter = haveFilesWithoutDelimiter;
-    this.haveFilesWithDelimiter = haveFilesWithDelimiter;
-    this.throwsWithoutDelimiter = throwsWithoutDelimiter;
-  }
-
-  @Test
-  public void shouldGetFilteredS3FilesWithoutDelimiter() throws IOException {
+      this.pattern = Pattern.compile(spec.replace("?", Pattern.quote("?")).replace("**", ".*"));
+  
+      this.haveFilesWithoutDelimiter = haveFilesWithoutDelimiter;
+      this.haveFilesWithDelimiter = haveFilesWithDelimiter;
+      this.throwsWithoutDelimiter = throwsWithoutDelimiter;
     try {
       final CollectionManager collectionManager = MFileCollectionManager.open("testWithoutDelimiter", spec, null, null);
       final List<String> fileList = collectionManager.getFilenames();
@@ -80,8 +78,16 @@ public class TestMFileCollectionManagerS3 {
     }
   }
 
-  @Test
-  public void shouldGetFilteredS3FilesWithDelimiter() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void shouldGetFilteredS3FilesWithDelimiter(String spec, boolean haveFilesWithoutDelimiter, boolean haveFilesWithDelimiter,
+      boolean throwsWithoutDelimiter) throws IOException {
+    this.spec = spec;
+      this.pattern = Pattern.compile(spec.replace("?", Pattern.quote("?")).replace("**", ".*"));
+  
+      this.haveFilesWithoutDelimiter = haveFilesWithoutDelimiter;
+      this.haveFilesWithDelimiter = haveFilesWithDelimiter;
+      this.throwsWithoutDelimiter = throwsWithoutDelimiter;
     final CollectionManager collectionManager =
         MFileCollectionManager.open("testWithDelimiter", spec + DELIMITER, null, null);
     final List<String> fileList = collectionManager.getFilenames();

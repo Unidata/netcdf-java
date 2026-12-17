@@ -6,9 +6,8 @@
 package ucar.nc2.write;
 
 import static com.google.common.truth.Truth.assertThat;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -30,12 +29,12 @@ import java.util.List;
 public class TestWriteMiscProblems {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testWriteBigString() throws IOException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     int len = 120000;
     ArrayChar.D1 arrayCharD1 = new ArrayChar.D1(len);
@@ -55,7 +54,7 @@ public class TestWriteMiscProblems {
 
   @Test
   public void testCharMultidim() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     Dimension Time_dim = writerb.addUnlimitedDimension("Time");
@@ -94,7 +93,7 @@ public class TestWriteMiscProblems {
   @Test
   public void testRemove() throws IOException, InvalidRangeException {
     String inName = TestDir.cdmLocalTestDataDir + "testWrite.nc";
-    String outName = tempFolder.newFile().getAbsolutePath();
+    String outName = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     DatasetUrl durl = DatasetUrl.create(null, inName);
     try (NetcdfDataset ncd = NetcdfDataset.acquireDataset(durl, true, null)) {
@@ -113,28 +112,30 @@ public class TestWriteMiscProblems {
     }
   }
 
-  @Test(expected = IllegalArgumentException.class)
+  @Test
   public void testFileHandleReleaseAfterHeaderWriteFailure() throws IOException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     Attribute invalidNc3Attr = Attribute.builder().setName("will_fail").setNumericValue(1, true).build();
     writerb.addAttribute(invalidNc3Attr);
 
-    try (NetcdfFormatWriter writer = writerb.build()) {
-      // this call *should* trigger a runtime exception (IllegalArgumentException)
-    } catch (IllegalArgumentException iae) {
-      // if we throw a runtime error during writerb.build(), we ended up in a state
-      // where the underlying RAF was not closed because the code would encounter the same issue and
-      // throw another runtime error. If a user was trying to handle the runtime error, this could end
-      // up causing a file handle leak.
-      // this test makes sure we are able to close the file.
-      File fileToDelete = new File(filename);
-      assertThat(fileToDelete.exists()).isTrue();
-      // if the file handle has not been released, the file delete will fail
-      // assertThat(fileToDelete.delete()).isTrue();
-      // still want the IllegalArgumentException to happen, we'd just like to make sure the file handle is released
-      throw iae;
-    }
+    org.junit.jupiter.api.Assertions.assertThrows(IllegalArgumentException.class, () -> {
+      try (NetcdfFormatWriter writer = writerb.build()) {
+        // this call *should* trigger a runtime exception (IllegalArgumentException)
+      } catch (IllegalArgumentException iae) {
+        // if we throw a runtime error during writerb.build(), we ended up in a state
+        // where the underlying RAF was not closed because the code would encounter the same issue and
+        // throw another runtime error. If a user was trying to handle the runtime error, this could end
+        // up causing a file handle leak.
+        // this test makes sure we are able to close the file.
+        File fileToDelete = new File(filename);
+        assertThat(fileToDelete.exists()).isTrue();
+        // if the file handle has not been released, the file delete will fail
+        // assertThat(fileToDelete.delete()).isTrue();
+        // still want the IllegalArgumentException to happen, we'd just like to make sure the file handle is released
+        throw iae;
+      }
+    });
   }
 }

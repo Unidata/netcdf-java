@@ -4,10 +4,9 @@
  */
 package ucar.nc2.ncml;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -23,20 +22,20 @@ import ucar.unidata.util.test.TestDir;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestOffAggDirDateFormat {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private static GridDataset gds;
   private final int ntimes = 8;
 
-  @BeforeClass
+  @BeforeAll
   public static void setupClass() throws IOException {
     String filename = "file:" + TestDir.cdmUnitTestDir + "formats/gini/aggDateFormat.ncml";
     gds = ucar.nc2.dt.grid.GridDataset.open(filename);
   }
 
-  @AfterClass
+  @AfterAll
   public static void teardownClass() throws IOException {
     if (gds != null) { // Could be null if setupClass() throws an exception.
       gds.close();

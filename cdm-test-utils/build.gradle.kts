@@ -12,13 +12,14 @@ extra["project.title"] = "NetCDF-Java testing utilities"
 
 dependencies {
   implementation(platform(project(":netcdf-java-platform")))
+  implementation(platform(ncjLibs.junit5.bom))
 
   api(project(":cdm-core"))
 
   implementation(project(":httpservices"))
 
   implementation(ncjLibs.jdom2)
-  implementation(ncjLibs.junit4)
+  implementation(ncjLibs.junit5.jupiterApi)
   implementation(ncjLibs.re2j)
   implementation(ncjLibs.slf4j.api)
   implementation(ncjLibs.testcontainers)

@@ -5,9 +5,9 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.Variable;
 import ucar.nc2.dataset.NetcdfDataset;
 
@@ -17,13 +17,13 @@ import ucar.nc2.dataset.NetcdfDataset;
 public class TestLogicalViews {
   private static NetcdfDataset ncDataset;
 
-  @BeforeClass
+  @BeforeAll
   public static void setupSpec() throws URISyntaxException, IOException {
     File testFile = new File(TestLogicalViews.class.getResource("afterLogicalViews.ncml").toURI());
     ncDataset = NetcdfDataset.openDataset(testFile.getAbsolutePath());
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanupSpec() throws IOException {
     ncDataset.close();
   }

@@ -5,11 +5,11 @@
 package ucar.unidata.io.s3;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.BeforeClass;
-import org.junit.AfterClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.DatasetUrl;
@@ -33,12 +33,12 @@ public class TestS3NetcdfFileCache {
   private static final String BUCKET = "thredds-test-data"; // public S3 bucket owned by Unidata
   private static final String S3_URI = "cdms3:" + BUCKET + "?" + FILENAME;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() {
     cache = new FileCache(5, 100, 60 * 60);
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() {
     cache.clearCache(true);
   }

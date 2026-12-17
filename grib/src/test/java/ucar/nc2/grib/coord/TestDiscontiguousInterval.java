@@ -7,9 +7,8 @@ package ucar.nc2.grib.coord;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import thredds.featurecollection.FeatureCollectionConfig;
 import thredds.featurecollection.FeatureCollectionType;
 import thredds.inventory.CollectionUpdateType;
@@ -40,7 +39,7 @@ public class TestDiscontiguousInterval {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testTimeCoord1D_fromIntervals_isStrictlyMonotonicallyIncreasing_Dataset2() throws IOException {
     String testfile = TestDir.cdmUnitTestDir + "formats/grib1/wrf-em.wmo";
     String varName = "Total_precipitation_surface_Mixed_intervals_Accumulation";
@@ -49,7 +48,7 @@ public class TestDiscontiguousInterval {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testTimeCoord1D_fromIntervals_isStrictlyMonotonicallyIncreasing_Dataset3() throws IOException {
     String testfile = TestDir.cdmUnitTestDir + "formats/grib1/nomads/ruc2_252_20110830_2300_008.grb";
     String varName = "Convective_precipitation_surface_Mixed_intervals_Accumulation";
@@ -58,7 +57,7 @@ public class TestDiscontiguousInterval {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testTimeCoord1D_fromIntervals_isStrictlyMonotonicallyIncreasing_Dataset4() throws IOException {
     String testfile = TestDir.cdmUnitTestDir + "formats/grib2/cosmo_de_eps_m001_2009051100.grib2";
     String varName = "Total_precipitation_rate_surface_Mixed_intervals_Accumulation_ens";
@@ -70,7 +69,7 @@ public class TestDiscontiguousInterval {
       throws IOException {
     try (NetcdfFile nc = NetcdfFiles.open(testfile)) {
       Variable dataVar = nc.findVariable(varName);
-      Assert.assertNotNull(dataVar);
+      Assertions.assertNotNull(dataVar);
 
       Dimension timeDim = null;
       for (Dimension dim : dataVar.getDimensions()) {
@@ -80,11 +79,11 @@ public class TestDiscontiguousInterval {
         }
       }
       Variable timeCoordVar = nc.findVariable(timeDim.getShortName());
-      Assert.assertNotNull(timeCoordVar);
+      Assertions.assertNotNull(timeCoordVar);
 
       Attribute att = timeCoordVar.findAttribute("bounds");
-      Assert.assertNotNull(att);
-      Assert.assertEquals(timeDim.getShortName() + "_bounds", att.getStringValue());
+      Assertions.assertNotNull(att);
+      Assertions.assertEquals(timeDim.getShortName() + "_bounds", att.getStringValue());
 
       Array timeCoordValues = timeCoordVar.read();
       checkTimeCoordinateVariable1D_IsStrictlyMonotonicallyIncreasing(timeDim.getLength(), timeCoordValues);
@@ -100,8 +99,7 @@ public class TestDiscontiguousInterval {
     for (int i = 1; i < timeDimLength; i++) {
       currentValue = timeCoordValues.getDouble(i);
       valuesSoFar.append(", ").append(currentValue);
-      Assert.assertTrue("Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]",
-          currentValue > prevValue);
+      Assertions.assertTrue(currentValue > prevValue, "Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]");
       prevValue = currentValue;
     }
   }
@@ -115,7 +113,7 @@ public class TestDiscontiguousInterval {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testFeatureCollectionBest_isStrictlyMonotonicallyIncreasing() throws IOException {
     final String spec =
         TestDir.cdmUnitTestDir + "/gribCollections/nonMonotonicTime/GFS_CONUS_80km_#yyyyMMdd_HHmm#\\.grib1$";
@@ -138,7 +136,7 @@ public class TestDiscontiguousInterval {
       String groupName) throws IOException {
     try (NetcdfFile nc = NetcdfFiles.open(testfile)) {
       Variable dataVar = nc.findVariable(groupName + varName);
-      Assert.assertNotNull(dataVar);
+      Assertions.assertNotNull(dataVar);
 
       Dimension timeDim = null;
       for (Dimension dim : dataVar.getDimensions()) {
@@ -148,11 +146,11 @@ public class TestDiscontiguousInterval {
         }
       }
       Variable timeCoordVar = nc.findVariable(groupName + timeDim.getShortName());
-      Assert.assertNotNull(timeCoordVar);
+      Assertions.assertNotNull(timeCoordVar);
 
       Attribute att = timeCoordVar.findAttribute("bounds");
-      Assert.assertNotNull(att);
-      Assert.assertEquals(timeDim.getShortName() + "_bounds", att.getStringValue());
+      Assertions.assertNotNull(att);
+      Assertions.assertEquals(timeDim.getShortName() + "_bounds", att.getStringValue());
 
       Array timeCoordValues = timeCoordVar.read();
       checkTimeCoordVariable2D_IsStrictlyMonotonicallyIncreasing(timeDim.getLength(), timeCoordValues);
@@ -167,8 +165,7 @@ public class TestDiscontiguousInterval {
     for (int i = 1; i < timeDimLength; i++) {
       currentValue = timeCoordValues.getDouble(i);
       valuesSoFar.append(", ").append(currentValue);
-      Assert.assertTrue("Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]",
-          currentValue > prevValue);
+      Assertions.assertTrue(currentValue > prevValue, "Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]");
       prevValue = currentValue;
     }
   }

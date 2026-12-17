@@ -5,7 +5,7 @@ import java.util.Date;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.Duration;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestTimeDuration {
 

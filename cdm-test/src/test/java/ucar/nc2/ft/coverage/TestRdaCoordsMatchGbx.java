@@ -4,13 +4,10 @@
  */
 package ucar.nc2.ft.coverage;
 
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.grib.GribCoordsMatchGbx;
@@ -22,25 +19,26 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Read one file from each directory
  *
  * @author caron
  * @since 6/30/2016.
  */
-@RunWith(Parameterized.class)
-@Category(NeedsRdaData.class)
+@NeedsRdaData
 public class TestRdaCoordsMatchGbx {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static final boolean showFileCounters = true;
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     countersAll = GribCoordsMatchGbx.getCounters();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
     System.out.printf("countersAll = %s%n", countersAll);
@@ -50,7 +48,6 @@ public class TestRdaCoordsMatchGbx {
 
   static String topdir = "D:/work/rdavm/"; // LOOK how can we handle this better?
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result.add(new Object[] {topdir + "ds628.0/fcst_surf/2012/ds628.0_fcst_surf-2012.ncx4"});
@@ -68,12 +65,12 @@ public class TestRdaCoordsMatchGbx {
 
   String endpoint;
 
-  public TestRdaCoordsMatchGbx(String endpoint) {
-    this.endpoint = endpoint;
-  }
+  
 
-  @Test
-  public void doOneFile() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doOneFile(String endpoint) throws IOException {
+    this.endpoint = endpoint;
     System.out.printf("%s%n", endpoint);
     ucar.nc2.util.Counters fileCounters = GribCoordsMatchGbx.getCounters();
     GribCoordsMatchGbx helper = new GribCoordsMatchGbx(endpoint, fileCounters);
@@ -83,6 +80,6 @@ public class TestRdaCoordsMatchGbx {
       System.out.printf("fileCounters= %s%n", fileCounters);
     countersAll.addTo(fileCounters);
 
-    Assert.assertEquals(0, fail);
+    Assertions.assertEquals(0, fail);
   }
 }

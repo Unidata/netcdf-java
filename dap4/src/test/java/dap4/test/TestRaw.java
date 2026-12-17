@@ -6,11 +6,9 @@
 package dap4.test;
 
 import dap4.core.util.DapConstants;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.NetcdfDataset;
@@ -19,6 +17,8 @@ import java.nio.file.NoSuchFileException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * This Test uses the JUNIT Version 4 parameterized test mechanism.
  * The set of arguments for each test is encapsulated in a class
@@ -26,7 +26,6 @@ import java.util.List;
  * tests by adding fields to the TestCase object.
  */
 
-@RunWith(Parameterized.class)
 public class TestRaw extends DapTestCommon implements Dap4ManifestIF {
 
   //////////////////////////////////////////////////
@@ -85,7 +84,6 @@ public class TestRaw extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Test Generator
 
-  @Parameterized.Parameters(name = "{index}: {0}")
   public static List<TestCaseCommon> defineTestCases() {
     List<TestCaseCommon> testcases = new ArrayList<>();
     String[][] manifest = excludeNames(dap4_manifest, EXCLUSIONS);
@@ -107,21 +105,20 @@ public class TestRaw extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Constructor(s)
 
-  public TestRaw(TestCaseCommon tc) {
-    super();
-    this.tc = (TestCase) tc;
-  }
+  
 
   //////////////////////////////////////////////////
   // Junit test method(s)
 
-  @Before
+  @BeforeEach
   public void setup() {
     super.setup();
   }
 
-  @Test
-  public void test() throws Exception {
+  @ParameterizedTest(name = "{index}: {0}")
+  @MethodSource("defineTestCases")
+  public void test(TestCaseCommon tcParam) throws Exception {
+    this.tc = (TestCase) tcParam;
     StringBuilder sb = new StringBuilder();
     String url = tc.url;
     NetcdfDataset ncfile;
@@ -156,7 +153,7 @@ public class TestRaw extends DapTestCommon implements Dap4ManifestIF {
         regexpFilterLine(sb, RE_CHECKSUM, true);
         baselinecontent = sb.toString();
       } catch (NoSuchFileException nsf) {
-        Assert.fail(tc.name + ": ***Fail: test comparison file not found: " + tc.baseline);
+        Assertions.fail(tc.name + ": ***Fail: test comparison file not found: " + tc.baseline);
       }
     }
     if (props.prop_visual) {
@@ -166,7 +163,7 @@ public class TestRaw extends DapTestCommon implements Dap4ManifestIF {
     }
     if (!props.prop_baseline && props.prop_diff) { // compare with baseline
       System.err.println("Comparison: vs " + tc.baseline);
-      Assert.assertTrue("*** FAIL", same(getTitle(), baselinecontent, testresult));
+      Assertions.assertTrue(same(getTitle(), baselinecontent, testresult), "*** FAIL");
       System.out.println(tc.name + ": Passed");
     }
   }

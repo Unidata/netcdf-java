@@ -5,9 +5,8 @@
 
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -23,7 +22,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 10/27/2014
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5problem {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -37,11 +36,11 @@ public class TestH5problem {
       Variable v = ncfile.findVariable("/sample/ids");
       assert v != null;
       int[] shape = v.getShape();
-      Assert.assertEquals(1, shape.length);
-      Assert.assertEquals(3107, shape[0]);
+      Assertions.assertEquals(1, shape.length);
+      Assertions.assertEquals(3107, shape[0]);
       Array data = v.read();
-      Assert.assertEquals(1, data.getRank());
-      Assert.assertEquals(3107, data.getShape()[0]);
+      Assertions.assertEquals(1, data.getRank());
+      Assertions.assertEquals(3107, data.getShape()[0]);
       // NCdumpW.printArray(data, "sample/ids", System.out, null);
     }
   }
@@ -53,12 +52,12 @@ public class TestH5problem {
       Variable v = ncfile.findVariable("/sample/ids");
       assert v != null;
       int[] shape = v.getShape();
-      Assert.assertEquals(1, shape.length);
-      Assert.assertEquals(3107, shape[0]);
+      Assertions.assertEquals(1, shape.length);
+      Assertions.assertEquals(3107, shape[0]);
 
       Array dataSection = v.read("700:900:2"); // make sure to go acrross a chunk boundary
-      Assert.assertEquals(1, dataSection.getRank());
-      Assert.assertEquals(101, dataSection.getShape()[0]);
+      Assertions.assertEquals(1, dataSection.getRank());
+      Assertions.assertEquals(101, dataSection.getShape()[0]);
     }
   }
 

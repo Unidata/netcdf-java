@@ -4,7 +4,7 @@
  */
 package ucar.units;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Provides support for testing the ucar.units package.

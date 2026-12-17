@@ -6,7 +6,7 @@ package ucar.nc2.dataset;
 
 import java.io.IOException;
 import java.util.Objects;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.nc2.Attribute;
 import ucar.nc2.NetcdfFile;

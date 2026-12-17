@@ -6,13 +6,9 @@
 package ucar.ui.prefs;
 
 import java.awt.HeadlessException;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.util.prefs.PreferencesExt;
@@ -22,13 +18,13 @@ import java.lang.invoke.MethodHandles;
 import java.util.*;
 import javax.swing.*;
 
-@RunWith(JUnit4.class)
+import java.io.File;
 public class TestPanel2 {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @ClassRule
-  public static TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   static {
     System.setProperty("java.util.prefs.PreferencesFactory", "ucar.util.prefs.PreferencesExtFactory");
@@ -37,10 +33,10 @@ public class TestPanel2 {
   private static XMLStore xstore;
   private static PreferencesExt store;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() {
     try {
-      xstore = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      xstore = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
     } catch (java.io.IOException e) {
     }
     store = xstore.getPreferences();

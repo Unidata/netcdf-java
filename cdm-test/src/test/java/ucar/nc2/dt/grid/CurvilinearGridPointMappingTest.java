@@ -1,8 +1,7 @@
 package ucar.nc2.dt.grid;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -19,7 +18,7 @@ import ucar.unidata.util.test.TestDir;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Collections;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
  * Test index to coordinate space mapping for curvilinear grids, e.g., lat(i,j), lon(i,j).
@@ -29,7 +28,7 @@ import static org.junit.Assert.assertEquals;
  * @author edavis
  * @since 4.1
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class CurvilinearGridPointMappingTest {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -66,8 +65,8 @@ public class CurvilinearGridPointMappingTest {
     // gridCoordSys.getYHorizAxis();
     LatLonPoint llPnt = gridCoordSys.getLatLon(170, 62);
 
-    Assert.assertEquals(lat, llPnt.getLatitude(), 0.001);
-    Assert.assertEquals(lon, llPnt.getLongitude(), 0.001);
+    Assertions.assertEquals(lat, llPnt.getLatitude(), 0.001);
+    Assertions.assertEquals(lon, llPnt.getLongitude(), 0.001);
   }
 
   /**

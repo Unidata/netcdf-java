@@ -4,10 +4,9 @@
  */
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -22,20 +21,20 @@ import java.lang.invoke.MethodHandles;
 /**
  * Test nc2 read JUnit framework.
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5Vlength {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   File tempFile;
   PrintStream out;
 
-  @Before
+  @BeforeEach
   public void setUp() throws Exception {
     tempFile = File.createTempFile("TestLongOffset", "out");
     out = new PrintStream(new FileOutputStream(tempFile));
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws Exception {
     out.close();
     boolean status = tempFile.delete();

@@ -14,7 +14,7 @@ import java.nio.IntBuffer;
 import java.nio.LongBuffer;
 import java.nio.ShortBuffer;
 import java.nio.CharBuffer;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestArrayByteOrder {
 

@@ -10,9 +10,8 @@ import static com.google.common.truth.Truth.assertWithMessage;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -40,7 +39,7 @@ import ucar.unidata.util.test.TestDir;
  * @author John
  * @since 8/24/2015
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageCurvilinear {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -52,20 +51,20 @@ public class TestCoverageCurvilinear {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
-      Assert.assertEquals(7, gds.getCoverageCount());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
+      Assertions.assertEquals(7, gds.getCoverageCount());
 
       HorizCoordSys hcs = gds.getHorizCoordSys();
-      Assert.assertNotNull(endpoint, hcs);
-      Assert.assertTrue(endpoint, !hcs.isProjection());
-      Assert.assertNull(endpoint, hcs.getTransform());
+      Assertions.assertNotNull(hcs, endpoint);
+      Assertions.assertTrue(!hcs.isProjection(), endpoint);
+      Assertions.assertNull(hcs.getTransform(), endpoint);
 
       String covName = "Mixed_layer_depth_surface";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       GeoReferencedArray geo = cover.readData(new SubsetParams());
       TestCoverageSubsetTime.testGeoArray(geo, null, null, null);
@@ -80,20 +79,20 @@ public class TestCoverageCurvilinear {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
-      Assert.assertEquals(7, gds.getCoverageCount());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
+      Assertions.assertEquals(7, gds.getCoverageCount());
 
       HorizCoordSys hcs = gds.getHorizCoordSys();
-      Assert.assertNotNull(endpoint, hcs);
-      Assert.assertTrue(endpoint, !hcs.isProjection());
-      Assert.assertNull(endpoint, hcs.getTransform());
+      Assertions.assertNotNull(hcs, endpoint);
+      Assertions.assertTrue(!hcs.isProjection(), endpoint);
+      Assertions.assertNull(hcs.getTransform(), endpoint);
 
       String covName = "Mixed_layer_depth_surface";
       Coverage coverage = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, coverage);
+      Assertions.assertNotNull(coverage, covName);
 
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(64.0, -61.), LatLonPoint.create(59.0, -52.));
 
@@ -103,10 +102,10 @@ public class TestCoverageCurvilinear {
 
       Array data = geo.getData();
       logger.debug("data shape={}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(geo.getCoordSysForData().getShape(), data.getShape());
+      Assertions.assertArrayEquals(geo.getCoordSysForData().getShape(), data.getShape());
 
       int[] expectedShape = new int[] {1, 165, 161};
-      Assert.assertArrayEquals(expectedShape, data.getShape());
+      Assertions.assertArrayEquals(expectedShape, data.getShape());
     }
   }
 
@@ -117,15 +116,15 @@ public class TestCoverageCurvilinear {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
-      Assert.assertEquals(20, gds.getCoverageCount());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
+      Assertions.assertEquals(20, gds.getCoverageCount());
 
       String covName = "u";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams().setVertCoord(-.05).set(SubsetParams.timePresent, true);
       GeoReferencedArray geo = cover.readData(params);
@@ -133,7 +132,7 @@ public class TestCoverageCurvilinear {
       Array data = geo.getData();
       Index ima = data.getIndex();
       int[] expectedShape = new int[] {1, 1, 22, 12};
-      Assert.assertArrayEquals(expectedShape, data.getShape());
+      Assertions.assertArrayEquals(expectedShape, data.getShape());
       Assert2.assertNearlyEquals(0.0036624447, data.getDouble(ima.set(0, 0, 0, 0)), 1e-6);
       Assert2.assertNearlyEquals(0.20564626, data.getDouble(ima.set(0, 0, 21, 11)), 1e-6);
     }
@@ -146,15 +145,15 @@ public class TestCoverageCurvilinear {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
-      Assert.assertEquals(10, gds.getCoverageCount());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
+      Assertions.assertEquals(10, gds.getCoverageCount());
 
       String covName = "hs";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true);
       GeoReferencedArray geo = cover.readData(params);
@@ -162,7 +161,7 @@ public class TestCoverageCurvilinear {
       Array data = geo.getData();
       Index ima = data.getIndex();
       int[] expectedShape = new int[] {1, 151, 171};
-      Assert.assertArrayEquals(expectedShape, data.getShape());
+      Assertions.assertArrayEquals(expectedShape, data.getShape());
       Assert2.assertNearlyEquals(1.782, data.getDouble(ima.set(0, 0, 0)), 1e-6);
       Assert2.assertNearlyEquals(1.769, data.getDouble(ima.set(0, 11, 0)), 1e-6);
     } catch (InvalidRangeException e) {
@@ -226,20 +225,20 @@ public class TestCoverageCurvilinear {
     logger.debug("open {}", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.CURVILINEAR);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "salt";
       Coverage coverage = gcs.findCoverage(gribId);
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
 
       int[] expectedOrgShape = new int[] {1, 20, 64, 128};
-      Assert.assertArrayEquals(expectedOrgShape, cs.getShape());
+      Assertions.assertArrayEquals(expectedOrgShape, cs.getShape());
       logger.debug("org shape={}", Arrays.toString(cs.getShape()));
 
       // just try to bisect ot along the width
@@ -251,10 +250,10 @@ public class TestCoverageCurvilinear {
 
       Array data = geo.getData();
       logger.debug("data shape={}", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(geo.getCoordSysForData().getShape(), data.getShape());
+      Assertions.assertArrayEquals(geo.getCoordSysForData().getShape(), data.getShape());
 
       int[] expectedShape = new int[] {1, 20, 64, 75};
-      Assert.assertArrayEquals(expectedShape, data.getShape());
+      Assertions.assertArrayEquals(expectedShape, data.getShape());
     }
   }
 }

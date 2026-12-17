@@ -4,9 +4,9 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.iosp.hdf5.H5header.Vinfo;
@@ -20,12 +20,12 @@ public class TestDataBTree {
 
   private NetcdfFile netcdfFile;
 
-  @Before
+  @BeforeEach
   public void open() throws Exception {
     netcdfFile = NetcdfFile.open(TEST_FILE);
   }
 
-  @After
+  @AfterEach
   public void close() throws Exception {
     netcdfFile.close();
   }

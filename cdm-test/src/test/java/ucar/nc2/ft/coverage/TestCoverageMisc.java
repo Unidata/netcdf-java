@@ -6,9 +6,8 @@ package ucar.nc2.ft.coverage;
 
 import com.google.common.collect.Lists;
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -32,7 +31,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 10/6/2015.
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageMisc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -43,22 +42,22 @@ public class TestCoverageMisc {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       String covName = "Temperature_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(25243920, size);
+      Assertions.assertEquals(25243920, size);
 
       covName = "Relative_humidity_layer_between_two_sigmas_layer";
       cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       size = cover.getSizeInBytes();
-      Assert.assertEquals(870480, size);
+      Assertions.assertEquals(870480, size);
     }
   }
 
@@ -69,18 +68,18 @@ public class TestCoverageMisc {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       // CFGridCoverageWriter2 adds another (dependent) time coordinate, so we need to test this case
       ucar.nc2.util.Optional<Long> opt = CFGridCoverageWriter2.getSizeOfOutput(gds,
           Lists.newArrayList("Temperature_isobaric"), new SubsetParams(), false);
-      Assert.assertTrue(opt.isPresent());
+      Assertions.assertTrue(opt.isPresent());
 
       long size = opt.get();
-      Assert.assertEquals(25245084, size); // Includes sizes of non-coverage variables.
+      Assertions.assertEquals(25245084, size); // Includes sizes of non-coverage variables.
     }
   }
 
@@ -91,16 +90,16 @@ public class TestCoverageMisc {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       String covName = "Temperature_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(25243920, size);
+      Assertions.assertEquals(25243920, size);
 
       CoverageCoordSys csys = cover.getCoordSys();
       LatLonRect llbb = gds.getLatlonBoundingBox();
@@ -113,11 +112,11 @@ public class TestCoverageMisc {
 
       SubsetParams subset = new SubsetParams().setLatLonBoundingBox(gds.getLatlonBoundingBox()); // should be the same!
       Optional<CoverageCoordSys> opt = csys.subset(subset);
-      Assert.assertTrue(opt.isPresent());
+      Assertions.assertTrue(opt.isPresent());
 
       CoverageCoordSys csyss = opt.get();
-      Assert.assertEquals(csys.getXAxis().getNcoords(), csyss.getXAxis().getNcoords());
-      Assert.assertEquals(csys.getYAxis().getNcoords(), csyss.getYAxis().getNcoords());
+      Assertions.assertEquals(csys.getXAxis().getNcoords(), csyss.getXAxis().getNcoords());
+      Assertions.assertEquals(csys.getYAxis().getNcoords(), csyss.getYAxis().getNcoords());
     }
   }
 
@@ -128,16 +127,16 @@ public class TestCoverageMisc {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.GRID, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.GRID, gds.getCoverageType());
 
       String covName = "Pressure_surface";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(6433128, size);
+      Assertions.assertEquals(6433128, size);
 
       CoverageCoordSys csys = cover.getCoordSys();
       LatLonRect llbb = gds.getLatlonBoundingBox();
@@ -150,11 +149,11 @@ public class TestCoverageMisc {
 
       SubsetParams subset = new SubsetParams().setLatLonBoundingBox(gds.getLatlonBoundingBox()); // should be the same!
       Optional<CoverageCoordSys> opt = csys.subset(subset);
-      Assert.assertTrue(opt.isPresent());
+      Assertions.assertTrue(opt.isPresent());
 
       CoverageCoordSys csyss = opt.get();
-      Assert.assertEquals(csys.getXAxis().getNcoords(), csyss.getXAxis().getNcoords());
-      Assert.assertEquals(csys.getYAxis().getNcoords(), csyss.getYAxis().getNcoords());
+      Assertions.assertEquals(csys.getXAxis().getNcoords(), csyss.getXAxis().getNcoords());
+      Assertions.assertEquals(csys.getYAxis().getNcoords(), csyss.getYAxis().getNcoords());
     }
   }
 
@@ -167,16 +166,16 @@ public class TestCoverageMisc {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.FMRC, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.FMRC, gds.getCoverageType());
 
       String covName = "Temperature_isobaric";
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       long size = cover.getSizeInBytes();
-      Assert.assertEquals(25243920, size);
+      Assertions.assertEquals(25243920, size);
 
       SubsetParams subset = new SubsetParams().setVertCoord(300.0).setTimeOffset(42.0);
       GeoReferencedArray geo = cover.readData(subset);

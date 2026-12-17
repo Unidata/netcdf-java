@@ -4,7 +4,6 @@
  */
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.experimental.categories.Category;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -24,7 +23,7 @@ import java.lang.invoke.MethodHandles;
  * TestSuite that runs all the sample testsNew
  *
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -89,7 +88,7 @@ public class TestH5 {
   //////////////////////////////////////////////////////////////////////////
 
   // file that is offset 2048 bytes - NPP!
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testSuperblockIsOffset() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("superblockIsOffsetNPP.h5")) {
 
@@ -105,7 +104,7 @@ public class TestH5 {
   }
 
   // file that is offset 512 bytes - MatLab, using compact layout (!)
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testOffsetCompactLayout() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("matlab_cols.mat")) {
 
@@ -153,7 +152,7 @@ public class TestH5 {
    * }
    * }
    */
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testGroupHardLinks() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("groupHasCycle.h5")) {
       System.out.printf("%s%n", ncfile);

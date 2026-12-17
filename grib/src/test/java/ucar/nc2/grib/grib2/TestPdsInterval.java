@@ -1,6 +1,6 @@
 package ucar.nc2.grib.grib2;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.Attribute;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFiles;

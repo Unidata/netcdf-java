@@ -3,8 +3,7 @@ package ucar.nc2.iosp.gini;
 import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.MAMath;
 import ucar.ma2.MAMath.MinMax;
@@ -14,7 +13,7 @@ import ucar.nc2.Variable;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGiniNegativeCalibrationValues {
 
   @Test

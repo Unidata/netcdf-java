@@ -12,11 +12,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.constants.FeatureType;
@@ -24,9 +21,10 @@ import ucar.unidata.util.test.CheckPointFeatureDataset;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 import ucar.unidata.util.test.TestDir;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Test PointFeatureTypes. */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestPointDatasets {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -170,7 +168,6 @@ public class TestPointDatasets {
     return result;
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -181,20 +178,20 @@ public class TestPointDatasets {
     return result;
   }
 
-  private final String location;
-  private final FeatureType ftype;
-  private final int countExpected;
+  private String location;
+  private FeatureType ftype;
+  private int countExpected;
   private final boolean show = false;
 
-  public TestPointDatasets(String location, FeatureType ftype, int countExpected) {
-    this.location = location;
-    this.ftype = ftype;
-    this.countExpected = countExpected;
-  }
+  
 
-  @Test
-  public void checkPointFeatureDataset() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void checkPointFeatureDataset(String location, FeatureType ftype, int countExpected) throws IOException {
+    this.location = location;
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, ftype, show);
-    Assert.assertEquals("npoints", countExpected, checker.check());
+    Assertions.assertEquals(countExpected, checker.check(), "npoints");
   }
 }

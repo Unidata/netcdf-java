@@ -2,7 +2,7 @@ package ucar.unidata.geoloc;
 
 import static ucar.unidata.geoloc.Bearing.calculateBearing;
 import static ucar.unidata.geoloc.Bearing.findPoint;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestBearing {
 

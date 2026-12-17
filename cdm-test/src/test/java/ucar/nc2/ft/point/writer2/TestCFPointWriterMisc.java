@@ -10,12 +10,10 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Assume;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.DataType;
@@ -49,29 +47,29 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
  */
 public class TestCFPointWriterMisc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testPointProblem() throws IOException {
     CFPointWriterConfig config = CFPointWriterConfig.builder().build();
     String filename = TestDir.cdmLocalFromTestDataDir + "point/stationMultidimUnlimited.nc";
-    TestCFPointWriter.writeDataset(filename, FeatureType.STATION, config, false, tempFolder.newFile());
+    TestCFPointWriter.writeDataset(filename, FeatureType.STATION, config, false, File.createTempFile("temp", null, tempFolder));
   }
 
   @Test
   public void testProfileProblem() throws IOException {
     CFPointWriterConfig config = CFPointWriterConfig.builder().build();
     String filename = TestDir.cdmLocalFromTestDataDir + "point/profileMultidimZJoin.ncml";
-    TestCFPointWriter.writeDataset(filename, FeatureType.PROFILE, config, false, tempFolder.newFile());
+    TestCFPointWriter.writeDataset(filename, FeatureType.PROFILE, config, false, File.createTempFile("temp", null, tempFolder));
   }
 
   @Test
   public void testStationProfileProblem() throws IOException {
     CFPointWriterConfig config = CFPointWriterConfig.builder().build();
     String filename = TestDir.cdmLocalFromTestDataDir + "point/stationProfileSingle.ncml";
-    TestCFPointWriter.writeDataset(filename, FeatureType.STATION_PROFILE, config, false, tempFolder.newFile());
+    TestCFPointWriter.writeDataset(filename, FeatureType.STATION_PROFILE, config, false, File.createTempFile("temp", null, tempFolder));
   }
 
   @Test
@@ -136,7 +134,7 @@ public class TestCFPointWriterMisc {
   @Test
   public void testAltUnits() throws Exception {
     // Ignore this test if NetCDF-4 isn't present.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
 
     String file = TestDir.cdmLocalFromTestDataDir + "point/stationRaggedContig.ncml";
     Formatter buf = new Formatter();
@@ -167,15 +165,15 @@ public class TestCFPointWriterMisc {
     Formatter buf = new Formatter();
     try (FeatureDatasetPoint fdpoint =
         (FeatureDatasetPoint) FeatureDatasetFactoryManager.open(FeatureType.POINT, file, null, buf)) {
-      Assert.assertNotNull(fdpoint);
+      Assertions.assertNotNull(fdpoint);
       List<DsgFeatureCollection> collectionList = fdpoint.getPointFeatureCollectionList();
       assert (collectionList.size() == 1) : "Can't handle point data with multiple collections";
       DsgFeatureCollection fc = collectionList.get(0);
       assert fc instanceof PointFeatureCollection;
 
       NetcdfFile ncfile = fdpoint.getNetcdfFile();
-      Assert.assertNotNull(ncfile);
-      Assert.assertNotNull("cant find variable 'z' in netcdf file", ncfile.findVariable("z"));
+      Assertions.assertNotNull(ncfile);
+      Assertions.assertNotNull(ncfile.findVariable("z"), "cant find variable 'z' in netcdf file");
 
       CFPointWriterConfig config = CFPointWriterConfig.builder().build();
       FeatureDatasetPoint rewrite = rewriteDataset(fdpoint, "nc3", config);
@@ -184,8 +182,8 @@ public class TestCFPointWriterMisc {
       assert fc instanceof PointFeatureCollection;
 
       ncfile = rewrite.getNetcdfFile();
-      Assert.assertNotNull(ncfile);
-      Assert.assertNotNull("cant find variable 'z' in rewritten netcdf file", ncfile.findVariable("z"));
+      Assertions.assertNotNull(ncfile);
+      Assertions.assertNotNull(ncfile.findVariable("z"), "cant find variable 'z' in rewritten netcdf file");
 
       rewrite.close();
     }
@@ -198,15 +196,15 @@ public class TestCFPointWriterMisc {
     Formatter buf = new Formatter();
     try (FeatureDatasetPoint fdpoint =
         (FeatureDatasetPoint) FeatureDatasetFactoryManager.open(FeatureType.STATION, file, null, buf)) {
-      Assert.assertNotNull(fdpoint);
+      Assertions.assertNotNull(fdpoint);
       List<DsgFeatureCollection> collectionList = fdpoint.getPointFeatureCollectionList();
       assert (collectionList.size() == 1) : "Can't handle point data with multiple collections";
       DsgFeatureCollection fc = collectionList.get(0);
       assert fc instanceof StationTimeSeriesFeatureCollection;
 
       NetcdfFile ncfile = fdpoint.getNetcdfFile();
-      Assert.assertNotNull(ncfile);
-      Assert.assertNotNull("cant find variable 'z' in netcdf file", ncfile.findVariable("z"));
+      Assertions.assertNotNull(ncfile);
+      Assertions.assertNotNull(ncfile.findVariable("z"), "cant find variable 'z' in netcdf file");
 
       CFPointWriterConfig config = CFPointWriterConfig.builder().build();
       FeatureDatasetPoint rewrite = rewriteDataset(fdpoint, "nc3", config);
@@ -215,14 +213,14 @@ public class TestCFPointWriterMisc {
       assert fc instanceof StationTimeSeriesFeatureCollection;
 
       ncfile = rewrite.getNetcdfFile();
-      Assert.assertNotNull(ncfile);
-      Assert.assertNotNull("cant find variable 'z' in rewritten netcdf file", ncfile.findVariable("z"));
+      Assertions.assertNotNull(ncfile);
+      Assertions.assertNotNull(ncfile.findVariable("z"), "cant find variable 'z' in rewritten netcdf file");
 
       Variable data = ncfile.findVariable("data");
-      Assert.assertNotNull("cant find variable 'data' in rewritten netcdf file", data);
-      Assert.assertEquals(2, data.getRank());
-      Assert.assertEquals("obs", data.getDimension(0).getShortName());
-      Assert.assertEquals("z", data.getDimension(1).getShortName());
+      Assertions.assertNotNull(data, "cant find variable 'data' in rewritten netcdf file");
+      Assertions.assertEquals(2, data.getRank());
+      Assertions.assertEquals("obs", data.getDimension(0).getShortName());
+      Assertions.assertEquals("z", data.getDimension(1).getShortName());
 
       rewrite.close();
     }
@@ -242,7 +240,7 @@ public class TestCFPointWriterMisc {
     // NetcdfFileWriter.Version.netcdf4) ? ".nc4" : ".nc4c";
     if (!name.endsWith(prefix))
       name = name + prefix;
-    File fileOut = tempFolder.newFile();
+    File fileOut = File.createTempFile("temp", null, tempFolder);
 
     // String absIn = fileIn.getAbsolutePath();
     // absIn = StringUtil2.replace(absIn, "\\", "/");

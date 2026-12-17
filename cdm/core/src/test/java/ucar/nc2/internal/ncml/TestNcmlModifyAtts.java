@@ -8,9 +8,9 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -32,7 +32,7 @@ public class TestNcmlModifyAtts {
   private static NetcdfFile aggregationNcFile = null;
   private static NetcdfFile aggregationScanNcFile = null;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException {
     String filename = "file:" + TestNcmlRead.topDir + "modifyAtts.xml";
     ncfile = NcmlReader.readNcml(filename, null, null).build();
@@ -44,7 +44,7 @@ public class TestNcmlModifyAtts {
     aggregationScanNcFile = NcmlReader.readNcml(aggregationScanFilename, null, null).build();
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws IOException {
     ncfile.close();
     aggregationNcFile.close();

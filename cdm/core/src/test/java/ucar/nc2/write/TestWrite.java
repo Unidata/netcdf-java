@@ -6,9 +6,10 @@ package ucar.nc2.write;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.*;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runners.MethodSorters;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.TestMethodOrder;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -23,19 +24,20 @@ import ucar.nc2.NetcdfFiles;
 import ucar.nc2.Variable;
 import ucar.nc2.constants.CDM;
 
+import java.io.File;
 /** Test NetcdfFormatWriter */
-@FixMethodOrder(MethodSorters.NAME_ASCENDING)
+@TestMethodOrder(MethodOrderer.MethodName.class)
 public class TestWrite {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @ClassRule
-  public static TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   private static String writerLocation;
 
-  @BeforeClass
+  @BeforeAll
   public static void setupClass() throws IOException {
-    writerLocation = tempFolder.newFile().getAbsolutePath();
+    writerLocation = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(writerLocation);
 
@@ -272,7 +274,7 @@ public class TestWrite {
 
       // read char variable
       Variable c = ncfile.findVariable("svar");
-      Assert.assertNotNull(c);
+      Assertions.assertNotNull(c);
       try {
         tA = c.read();
       } catch (IOException e) {
@@ -286,7 +288,7 @@ public class TestWrite {
 
       // read char variable 2
       Variable c2 = ncfile.findVariable("svar2");
-      Assert.assertNotNull(c2);
+      Assertions.assertNotNull(c2);
       try {
         tA = c2.read();
       } catch (IOException e) {
@@ -294,11 +296,11 @@ public class TestWrite {
       }
       assert (tA instanceof ArrayChar);
       ArrayChar ac2 = (ArrayChar) tA;
-      Assert.assertEquals("Two pairs of ladies stockings!", ac2.getString());
+      Assertions.assertEquals("Two pairs of ladies stockings!", ac2.getString());
 
       // read String Array
       Variable c3 = ncfile.findVariable("names");
-      Assert.assertNotNull(c3);
+      Assertions.assertNotNull(c3);
       try {
         tA = c3.read();
       } catch (IOException e) {
@@ -314,7 +316,7 @@ public class TestWrite {
 
       // read String Array - 2
       Variable c4 = ncfile.findVariable("names2");
-      Assert.assertNotNull(c4);
+      Assertions.assertNotNull(c4);
       try {
         tA = c4.read();
       } catch (IOException e) {
@@ -333,7 +335,7 @@ public class TestWrite {
   public void testNC3WriteExisting() throws IOException, InvalidRangeException {
     try (NetcdfFormatWriter writer = NetcdfFormatWriter.openExisting(writerLocation).build()) {
       Variable v = writer.findVariable("temperature");
-      Assert.assertNotNull(v);
+      Assertions.assertNotNull(v);
       int[] shape = v.getShape();
       ArrayDouble A = new ArrayDouble.D2(shape[0], shape[1]);
       int i, j;
@@ -357,7 +359,7 @@ public class TestWrite {
 
       // write char variable
       v = writer.findVariable("svar");
-      Assert.assertNotNull(v);
+      Assertions.assertNotNull(v);
       shape = v.getShape();
       int[] origin1 = new int[1];
       ArrayChar ac = new ArrayChar.D1(shape[0]);
@@ -379,7 +381,7 @@ public class TestWrite {
 
       // write char variable
       v = writer.findVariable("bvar");
-      Assert.assertNotNull(v);
+      Assertions.assertNotNull(v);
       shape = v.getShape();
       int len = shape[0];
       ArrayByte.D1 barray = new ArrayByte.D1(len, false);
@@ -400,7 +402,7 @@ public class TestWrite {
 
       // write char variable as String
       v = writer.findVariable("svar2");
-      Assert.assertNotNull(v);
+      Assertions.assertNotNull(v);
       shape = v.getShape();
       len = shape[0];
       try {
@@ -417,7 +419,7 @@ public class TestWrite {
 
       // write char variable using writeStringDataToChar
       v = writer.findVariable("names");
-      Assert.assertNotNull(v);
+      Assertions.assertNotNull(v);
       shape = new int[] {v.getDimension(0).getLength()};
       Array data = Array.factory(DataType.STRING, shape);
       ima = data.getIndex();
@@ -428,7 +430,7 @@ public class TestWrite {
 
       // write another String array
       v = writer.findVariable("names2");
-      Assert.assertNotNull(v);
+      Assertions.assertNotNull(v);
       shape = v.getShape();
       ArrayChar ac2 = new ArrayChar.D2(shape[0], shape[1]);
       ac2.setString(0, "0 pairs of ladies stockings!");
@@ -441,7 +443,7 @@ public class TestWrite {
         ArrayDouble.D0 datas = new ArrayDouble.D0();
         datas.set(222.333);
         v = writer.findVariable("scalar");
-        Assert.assertNotNull(v);
+        Assertions.assertNotNull(v);
         writer.write(v, datas);
       } catch (IOException e) {
         System.err.println("ERROR writing scalar");
@@ -506,7 +508,7 @@ public class TestWrite {
 
       // read char variable
       Variable c = ncfile.findVariable("svar");
-      Assert.assertNotNull(c);
+      Assertions.assertNotNull(c);
       try {
         tA = c.read();
       } catch (IOException e) {
@@ -520,7 +522,7 @@ public class TestWrite {
 
       // read char variable 2
       Variable c2 = ncfile.findVariable("svar2");
-      Assert.assertNotNull(c2);
+      Assertions.assertNotNull(c2);
       try {
         tA = c2.read();
       } catch (IOException e) {
@@ -532,7 +534,7 @@ public class TestWrite {
 
       // read String Array
       Variable c3 = ncfile.findVariable("names");
-      Assert.assertNotNull(c3);
+      Assertions.assertNotNull(c3);
       try {
         tA = c3.read();
       } catch (IOException e) {
@@ -548,7 +550,7 @@ public class TestWrite {
 
       // read String Array - 2
       Variable c4 = ncfile.findVariable("names2");
-      Assert.assertNotNull(c4);
+      Assertions.assertNotNull(c4);
       try {
         tA = c4.read();
       } catch (IOException e) {
@@ -565,7 +567,7 @@ public class TestWrite {
 
   @Test
   public void testWriteRecordOneAtaTime() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     // define dimensions, including unlimited
@@ -623,7 +625,7 @@ public class TestWrite {
   // fix for bug introduced 2/9/10, reported by Christian Ward-Garrison cwardgar@usgs.gov
   @Test
   public void testRecordSizeBug() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     int size = 10;
     Array timeDataAll = Array.factory(DataType.INT, new int[] {size});
 
@@ -647,7 +649,7 @@ public class TestWrite {
 
     try (NetcdfFile ncFile = NetcdfFiles.open(filename)) {
       Array result = ncFile.readSection("time");
-      Assert.assertEquals("0 12 24 36 48 60 72 84 96 108", result.toString().trim());
+      Assertions.assertEquals("0 12 24 36 48 60 72 84 96 108", result.toString().trim());
     }
   }
 }

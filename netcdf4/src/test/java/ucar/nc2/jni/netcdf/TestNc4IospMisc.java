@@ -5,9 +5,8 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.Array;
 import ucar.ma2.ArrayChar;
 import ucar.ma2.DataType;
@@ -20,8 +19,8 @@ import ucar.nc2.Variable;
 
 public class TestNc4IospMisc {
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   /*
    * Demonstrates bug from https://www.unidata.ucar.edu/mailing_lists/archives/netcdf-java/2017/msg00012.html
@@ -80,7 +79,7 @@ public class TestNc4IospMisc {
 
   @Test
   public void shouldWriteUnlimitedDimension() throws Exception {
-    File tempFile = new File(tempFolder.getRoot(), "Nc4IospMiscSpec.nc4");
+    File tempFile = new File(tempFolder, "Nc4IospMiscSpec.nc4");
 
     try (NetcdfFileWriter ncWriter =
         NetcdfFileWriter.createNew(NetcdfFileWriter.Version.netcdf4, tempFile.getAbsolutePath())) {
@@ -98,7 +97,7 @@ public class TestNc4IospMisc {
 
   @Test
   public void shouldCreateFileWithNullValuedAttributes() throws Exception {
-    File tempFile = new File(tempFolder.getRoot(), "Nc4IospMiscSpec.nc4");
+    File tempFile = new File(tempFolder, "Nc4IospMiscSpec.nc4");
 
     try (NetcdfFileWriter ncWriter =
         NetcdfFileWriter.createNew(NetcdfFileWriter.Version.netcdf4, tempFile.getAbsolutePath())) {

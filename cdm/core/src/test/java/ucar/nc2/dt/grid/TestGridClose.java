@@ -32,9 +32,8 @@
 
 package ucar.nc2.dt.grid;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -58,15 +57,15 @@ import java.lang.invoke.MethodHandles;
 public class TestGridClose {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private String newVarName = "some_data";
 
   @Test
   public void testClose() throws IOException {
     File org = new File(TestDir.cdmLocalTestDataDir + "rankTest.nc");
-    File copy = tempFolder.newFile();
+    File copy = File.createTempFile("temp", null, tempFolder);
     IO.copyFile(org, copy);
 
     String url = copy.getPath();

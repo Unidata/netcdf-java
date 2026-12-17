@@ -32,11 +32,8 @@
 
 package ucar.nc2.ft.fmrc;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -56,20 +53,20 @@ import java.util.Arrays;
 import java.util.Collection;
 import java.util.Formatter;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test FMRC aggregation
  *
  * @author caron
  * @since Feb 25, 2010
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestFmrc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static String datadir = TestDir.cdmUnitTestDir + "ft/fmrc/";
   private static boolean showDetails = true;
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() {
     return Arrays.asList(new Object[][] {
         {TestDir.cdmUnitTestDir + "ft/fmrc/fp_precision/sediment_thickness_#yyMMddHHmm#.*\\.nc$", 2, 2, 4, 0,
@@ -107,23 +104,23 @@ public class TestFmrc {
   String gridName;
   int nruns, ntimes, nbest;
 
-  public TestFmrc(String pathname, int ngrids, int ncoordSys, int ncoordAxes, int nVertCooordAxes, String gridName,
-      int nruns, int ntimes, int nbest, boolean regular) {
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doOne2D(String pathname, int ngrids, int ncoordSys, int ncoordAxes, int nVertCooordAxes, String gridName,
+      int nruns, int ntimes, int nbest, boolean regular) throws Exception {
     this.pathname = pathname;
-    this.ngrids = ngrids;
-    this.ncoordSys = ncoordSys;
-    this.ncoordAxes = ncoordAxes;
-    this.nVertCooordAxes = nVertCooordAxes;
-    this.gridName = gridName;
-    this.nruns = nruns;
-    this.ntimes = ntimes;
-    this.nbest = nbest;
-
-    FeatureCollectionConfig.setRegularizeDefault(regular);
-  }
-
-  @Test
-  public void doOne2D() throws Exception {
+      this.ngrids = ngrids;
+      this.ncoordSys = ncoordSys;
+      this.ncoordAxes = ncoordAxes;
+      this.nVertCooordAxes = nVertCooordAxes;
+      this.gridName = gridName;
+      this.nruns = nruns;
+      this.ntimes = ntimes;
+      this.nbest = nbest;
+  
+      FeatureCollectionConfig.setRegularizeDefault(regular);
 
     System.out.printf("%n====================2D dataset %s%n", pathname);
     Formatter errlog = new Formatter();
@@ -172,9 +169,9 @@ public class TestFmrc {
       }
 
       if (ngrids >= 0)
-        Assert.assertEquals("Number of Grids", ngrids, countGrids);
+        Assertions.assertEquals(ngrids, countGrids, "Number of Grids");
       if (ncoordSys >= 0)
-        Assert.assertEquals("Number of CoordSys", ncoordSys, countCoordSys);
+        Assertions.assertEquals(ncoordSys, countCoordSys, "Number of CoordSys");
 
       if (ncoordAxes >= 0 && showDetails) { // && (ncoordAxes != countCoordAxes)) {
         for (CoordinateAxis axis : ncd.getCoordinateAxes()) {
@@ -194,17 +191,17 @@ public class TestFmrc {
       }
 
       if (ncoordAxes >= 0)
-        Assert.assertEquals("Number of CoordAxes", ncoordAxes, countCoordAxes);
+        Assertions.assertEquals(ncoordAxes, countCoordAxes, "Number of CoordAxes");
       if (nVertCooordAxes >= 0)
-        Assert.assertEquals("Number of VertCooordAxes", nVertCooordAxes, countVertCooordAxes);
+        Assertions.assertEquals(nVertCooordAxes, countVertCooordAxes, "Number of VertCooordAxes");
 
       if (nruns >= 0)
-        Assert.assertEquals("Number of runs", nruns, runtime.getSize());
+        Assertions.assertEquals(nruns, runtime.getSize(), "Number of runs");
       assert runtime.getSize() == nruns : runtime.getSize() + " != " + nruns;
       if (nruns >= 0)
-        Assert.assertEquals("Time Dimension(0) length", nruns, time.getDimension(0).getLength());
+        Assertions.assertEquals(nruns, time.getDimension(0).getLength(), "Time Dimension(0) length");
       if (ntimes >= 0)
-        Assert.assertEquals("Time Dimension(1) ntimes", ntimes, time.getDimension(1).getLength());
+        Assertions.assertEquals(ntimes, time.getDimension(1).getLength(), "Time Dimension(1) ntimes");
     }
   }
 
@@ -213,8 +210,21 @@ public class TestFmrc {
       f.format("%f ", d);
   }
 
-  @Test
-  public void doOneBest() throws Exception {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doOneBest(String pathname, int ngrids, int ncoordSys, int ncoordAxes, int nVertCooordAxes, String gridName,
+      int nruns, int ntimes, int nbest, boolean regular) throws Exception {
+    this.pathname = pathname;
+      this.ngrids = ngrids;
+      this.ncoordSys = ncoordSys;
+      this.ncoordAxes = ncoordAxes;
+      this.nVertCooordAxes = nVertCooordAxes;
+      this.gridName = gridName;
+      this.nruns = nruns;
+      this.ntimes = ntimes;
+      this.nbest = nbest;
+  
+      FeatureCollectionConfig.setRegularizeDefault(regular);
 
     System.out.printf("%n=========================Best dataset %s grid=%s%n", pathname, gridName);
     Formatter errlog = new Formatter();
@@ -252,7 +262,7 @@ public class TestFmrc {
     }
 
     if (ngrids >= 0)
-      Assert.assertEquals("Number of Grids", ngrids, countGrids);
+      Assertions.assertEquals(ngrids, countGrids, "Number of Grids");
 
     GridDatatype grid = gridDs.findGridDatatype(gridName);
     GridCoordSystem gcs = grid.getCoordinateSystem();
@@ -262,14 +272,14 @@ public class TestFmrc {
 
     CoordinateAxis time = gcs.getTimeAxis();
     assert (time != null) : "Cant find time for " + gridName;
-    Assert.assertEquals("Rank of Best times", 1, time.getRank());
+    Assertions.assertEquals(1, time.getRank(), "Rank of Best times");
 
     if (showDetails) {
       System.out.println(" ntimes=" + time.getDimension(0).getLength());
     }
 
     if (nbest >= 0)
-      Assert.assertEquals("Number of Best times for " + gridName, nbest, time.getDimension(0).getLength());
+      Assertions.assertEquals(nbest, time.getDimension(0).getLength(), "Number of Best times for " + gridName);
 
     gridDs.close();
   }

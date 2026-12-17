@@ -1,9 +1,7 @@
 package ucar.nc2.iosp.sigmet;
 
 import org.apache.commons.io.filefilter.WildcardFileFilter;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -15,13 +13,13 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Collection;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestIdeamCo {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   String filename;
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() throws IOException {
     final Collection<Object[]> filenames = new ArrayList<>();
 
@@ -34,7 +32,7 @@ public class TestIdeamCo {
             }
           }, true);
     } catch (IOException e) {
-      // JUnit *always* executes a test class's @Parameters method, even if it won't subsequently run the class's tests
+      // JUnit *always* executes a test class's method, even if it won't subsequently run the class's tests
       // due to an @Category exclusion. Therefore, we must not let it throw an exception, or else we'll get a build
       // failure. Instead, we return a collection containing a nonsense value (to wit, the exception message).
       //
@@ -47,12 +45,12 @@ public class TestIdeamCo {
     return filenames;
   }
 
-  public TestIdeamCo(String filename) {
-    this.filename = filename;
-  }
+  
 
-  @Test
-  public void testOpen() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testOpen(String filename) throws IOException {
+    this.filename = filename;
     try (NetcdfFile nc = NetcdfFiles.open(filename)) {
 
     }

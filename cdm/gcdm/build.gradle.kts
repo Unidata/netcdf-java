@@ -45,10 +45,11 @@ dependencies {
   testImplementation(ncjLibs.grpc.testing)
   testImplementation(ncjLibs.mockito.core)
 
-  testCompileOnly(ncjLibs.junit4)
+  testImplementation(ncjLibs.junit5.jupiterApi)
+  testImplementation(ncjLibs.junit5.jupiterParams)
 
   testRuntimeOnly(ncjLibs.junit5.platformLauncher)
-  testRuntimeOnly(ncjLibs.junit5.vintageEngine)
+  testRuntimeOnly(ncjLibs.junit5.jupiterEngine)
 }
 
 val libCatalog = extensions.getByType(VersionCatalogsExtension::class.java).named("ncjLibs")

@@ -1,8 +1,8 @@
 package tests.writingiosp;
 
 import examples.writingiosp.LightningExampleTutorial;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.ArrayDouble;
 import ucar.ma2.ArrayInt;
@@ -26,7 +26,7 @@ public class TestLightningExampleTutorial {
 
   private static int nRecords = 190;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpTest() throws IOException {
     raf = RandomAccessFile.acquire(testFilePath);
   }
@@ -102,9 +102,9 @@ public class TestLightningExampleTutorial {
         lonArray);
   }
 
-  @Test(expected = ClassNotFoundException.class)
-  public void testRegisterIospTutorial()
-      throws InstantiationException, IllegalAccessException, ClassNotFoundException {
-    LightningExampleTutorial.registerIOSP();
+  @Test
+  public void testRegisterIospTutorial() {
+    org.junit.jupiter.api.Assertions.assertThrows(ClassNotFoundException.class,
+        LightningExampleTutorial::registerIOSP);
   }
 }

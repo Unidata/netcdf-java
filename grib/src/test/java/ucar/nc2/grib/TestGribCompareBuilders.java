@@ -1,6 +1,6 @@
 package ucar.nc2.grib;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 import com.google.common.collect.ImmutableList;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
@@ -8,10 +8,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -20,9 +17,10 @@ import ucar.nc2.util.CompareNetcdf2;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Compare objects in Gribiosp with and without builders. */
-@Category(NeedsCdmUnitTest.class)
-@RunWith(Parameterized.class)
+@NeedsCdmUnitTest
 public class TestGribCompareBuilders {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -30,7 +28,6 @@ public class TestGribCompareBuilders {
   // TODO refactor this framework: need a way to pass in compareData, these files are too big.
   // , TestDir.cdmUnitTestDir + "/formats/grib1", TestDir.cdmUnitTestDir + "/formats/grib2");
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() {
     Collection<Object[]> filenames = new ArrayList<>();
     // TODO look into this test
@@ -49,14 +46,14 @@ public class TestGribCompareBuilders {
     return filenames;
   }
 
-  private final String filename;
+  private String filename;
 
-  public TestGribCompareBuilders(String filename) {
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareWithBuilder(String filename) throws IOException {
     this.filename = filename;
-  }
-
-  @Test
-  public void compareWithBuilder() throws IOException {
     System.out.printf("TestBuilders on %s%n", filename);
     try (NetcdfFile org = NetcdfFile.open(filename)) {
       try (NetcdfFile withBuilder = NetcdfFiles.open(filename)) {

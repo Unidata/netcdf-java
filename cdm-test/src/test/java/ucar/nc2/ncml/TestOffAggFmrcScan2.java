@@ -8,9 +8,8 @@
 
 package ucar.nc2.ncml;
 
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -19,11 +18,11 @@ import ucar.unidata.util.test.TestDir;
 import java.io.StringReader;
 import java.lang.invoke.MethodHandles;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestOffAggFmrcScan2 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Ignore("Cant use Fmrc on GRIB")
+  @Disabled("Cant use Fmrc on GRIB")
   @Test
   public void testOpen() throws Exception {
     String dataDir = TestDir.cdmUnitTestDir + "ft/fmrc/rtmodels/";
@@ -44,7 +43,7 @@ public class TestOffAggFmrcScan2 {
     ncfile.close();
   }
 
-  @Ignore("Cant use Fmrc on GRIB")
+  @Disabled("Cant use Fmrc on GRIB")
   @Test
   public void testOpenNomads() throws Exception {
     String dataDir = TestDir.cdmUnitTestDir + "ft/fmrc/nomads/";

@@ -9,8 +9,7 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.io.StringReader;
 import java.lang.invoke.MethodHandles;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -29,7 +28,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
  *
  * @author caron
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestOffAggExistingTimeUnitsChange {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

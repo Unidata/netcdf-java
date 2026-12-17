@@ -8,11 +8,10 @@ package ucar.nc2.jni.netcdf;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Formatter;
-import org.junit.Assert;
-import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -36,19 +35,19 @@ import ucar.unidata.util.test.TestDir;
  * @author caron
  * @since 7/3/12
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNc4IospReading {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   public static String testDir = TestDir.cdmUnitTestDir + "formats/hdf5/";
   private boolean showCompareResults = true;
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   // i dont trust our code, compare with jni reading
@@ -59,22 +58,22 @@ public class TestNc4IospReading {
       Variable v = ncfile.findVariable("/sample/ids");
       assert v != null;
       int[] shape = v.getShape();
-      Assert.assertEquals(1, shape.length);
-      Assert.assertEquals(3107, shape[0]);
+      Assertions.assertEquals(1, shape.length);
+      Assertions.assertEquals(3107, shape[0]);
 
       Array dataSection = v.read("700:900:2"); // make sure to go acrross a chunk boundary
-      Assert.assertEquals(1, dataSection.getRank());
-      Assert.assertEquals(101, dataSection.getShape()[0]);
+      Assertions.assertEquals(1, dataSection.getRank());
+      Assertions.assertEquals(101, dataSection.getShape()[0]);
 
       Variable v2 = jni.findVariable("/sample/ids");
       assert v2 != null;
       int[] shape2 = v2.getShape();
-      Assert.assertEquals(1, shape2.length);
-      Assert.assertEquals(3107, shape2[0]);
+      Assertions.assertEquals(1, shape2.length);
+      Assertions.assertEquals(3107, shape2[0]);
 
       Array dataSection2 = v2.read("700:900:2");
-      Assert.assertEquals(1, dataSection2.getRank());
-      Assert.assertEquals(101, dataSection2.getShape()[0]);
+      Assertions.assertEquals(1, dataSection2.getRank());
+      Assertions.assertEquals(101, dataSection2.getShape()[0]);
 
       CompareNetcdf2.compareData(v2.getShortName(), dataSection, dataSection2);
     }
@@ -144,7 +143,7 @@ public class TestNc4IospReading {
     doCompare(filename, false, false, false);
 
     try (NetcdfFile ncfile = NetcdfFiles.open(filename)) {
-      Assert.assertNotNull(ncfile.findVariable("h"));
+      Assertions.assertNotNull(ncfile.findVariable("h"));
     }
   }
 

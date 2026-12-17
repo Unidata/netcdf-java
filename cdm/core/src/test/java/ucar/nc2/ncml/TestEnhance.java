@@ -6,7 +6,7 @@ package ucar.nc2.ncml;
 
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.Variable;

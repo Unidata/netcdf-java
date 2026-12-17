@@ -11,11 +11,10 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.Formatter;
 import org.apache.commons.io.FileUtils;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import software.amazon.awssdk.regions.Region;
 import ucar.nc2.util.CompareNetcdf2;
 import ucar.unidata.io.InMemoryRandomAccessFile;
@@ -35,13 +34,13 @@ public class TestNetcdfFilesRafs {
   private final String inMemLocation = "slurp://" + baseHttpLocation;
   private final String httpsLocation = "https://" + baseHttpLocation;
 
-  @BeforeClass
+  @BeforeAll
   public static void setup() {
     System.setProperty("aws.region", Region.US_EAST_1.toString());
   }
 
   @Test
-  @Category(NeedsExternalResource.class)
+  @NeedsExternalResource
   public void testHttpRaf() throws IOException {
     try (NetcdfFile ncf = NetcdfFiles.open(httpsLocation)) {
       Object raf = ncf.iosp.sendIospMessage(NetcdfFile.IOSP_MESSAGE_RANDOM_ACCESS_FILE);
@@ -50,7 +49,7 @@ public class TestNetcdfFilesRafs {
   }
 
   @Test
-  @Category(NeedsExternalResource.class)
+  @NeedsExternalResource
   public void testRedirectedHttpRaf() throws IOException {
     String httpLocation = "http://" + baseHttpLocation;
     try (NetcdfFile ncf = NetcdfFiles.open(httpLocation)) {
@@ -60,7 +59,7 @@ public class TestNetcdfFilesRafs {
   }
 
   @Test
-  @Category(NeedsExternalResource.class)
+  @NeedsExternalResource
   public void testInMemoryRaf() throws IOException {
     try (NetcdfFile ncf = NetcdfFiles.open(inMemLocation)) {
       Object raf = ncf.iosp.sendIospMessage(NetcdfFile.IOSP_MESSAGE_RANDOM_ACCESS_FILE);
@@ -69,7 +68,7 @@ public class TestNetcdfFilesRafs {
   }
 
   @Test
-  @Category(NeedsExternalResource.class)
+  @NeedsExternalResource
   public void compareRafs() throws IOException {
     // download a local copy of the file
     File tempFile = File.createTempFile("ncj-", null);
@@ -97,14 +96,14 @@ public class TestNetcdfFilesRafs {
       Formatter f = new Formatter();
       CompareNetcdf2 comparer = new CompareNetcdf2(f, false, false, true);
 
-      Assert.assertTrue(comparer.compare(local, inMem));
-      Assert.assertTrue(comparer.compare(local, http));
-      Assert.assertTrue(comparer.compare(local, s3));
+      Assertions.assertTrue(comparer.compare(local, inMem));
+      Assertions.assertTrue(comparer.compare(local, http));
+      Assertions.assertTrue(comparer.compare(local, s3));
     }
   }
 
   @Test
-  @Category(NeedsExternalResource.class)
+  @NeedsExternalResource
   public void testS3Raf() throws IOException {
     try (NetcdfFile ncf = NetcdfFiles.open(s3uri)) {
       Object raf = ncf.iosp.sendIospMessage(NetcdfFile.IOSP_MESSAGE_RANDOM_ACCESS_FILE);
@@ -112,7 +111,7 @@ public class TestNetcdfFilesRafs {
     }
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanup() {
     System.clearProperty("aws.region");
   }

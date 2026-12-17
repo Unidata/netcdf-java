@@ -4,9 +4,8 @@
  */
 package ucar.nc2.write;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -16,16 +15,17 @@ import ucar.nc2.constants.CDM;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
+import java.io.File;
 /** Test create a new netCDF file with a "record structure" */
 public class TestWriteRecordStructure {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testWriteRecordStructure() throws IOException, InvalidRangeException {
-    String fileName = tempFolder.newFile().getAbsolutePath();
+    String fileName = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(fileName).setFill(false);
     writerb.addUnlimitedDimension("time");

@@ -1,7 +1,7 @@
 package ucar.nc2;
 
 import static com.google.common.truth.Truth.assertThat;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 
 public class TestNetcdfFileBuilder {

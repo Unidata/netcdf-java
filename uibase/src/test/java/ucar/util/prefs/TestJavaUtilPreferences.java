@@ -5,11 +5,9 @@
 
 package ucar.util.prefs;
 
-import org.junit.Before;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.Assert2;
@@ -19,12 +17,11 @@ import java.util.prefs.BackingStoreException;
 import java.util.prefs.InvalidPreferencesFormatException;
 import java.util.prefs.Preferences;
 
-@RunWith(JUnit4.class)
 public class TestJavaUtilPreferences {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   // only works if System.setProperty called before anything else
-  @Before
+  @BeforeEach
   public void testWho() {
     System.setProperty("java.util.prefs.PreferencesFactory", "ucar.util.prefs.PreferencesExtFactory");
 
@@ -112,7 +109,7 @@ public class TestJavaUtilPreferences {
   }
 
   @Test
-  // @Ignore("This doesn't actually assert that the substitute and export features work.")
+  // @Disabled("This doesn't actually assert that the substitute and export features work.")
   public void testExport() throws IOException, BackingStoreException, InvalidPreferencesFormatException {
     Preferences userRoot = Preferences.userRoot();
     Preferences fromNode = userRoot.node("SemperUbi");

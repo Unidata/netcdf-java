@@ -7,7 +7,7 @@ package ucar.nc2.grib.collection;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import thredds.inventory.MFile;
 import thredds.inventory.MFiles;
 

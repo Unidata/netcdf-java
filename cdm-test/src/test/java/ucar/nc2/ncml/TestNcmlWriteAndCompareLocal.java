@@ -8,10 +8,9 @@ import java.util.Formatter;
 import java.util.List;
 import org.apache.commons.io.filefilter.SuffixFileFilter;
 import org.jdom2.Element;
-import org.junit.*;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -22,6 +21,8 @@ import ucar.nc2.write.NcmlWriter;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.StringUtil2;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * TestWrite NcML, read back and compare with original.
  *
@@ -30,14 +31,12 @@ import ucar.unidata.util.StringUtil2;
  * @author caron
  * @since 11/2/13
  */
-@RunWith(Parameterized.class)
 public class TestNcmlWriteAndCompareLocal {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>(500);
 
@@ -58,10 +57,7 @@ public class TestNcmlWriteAndCompareLocal {
   boolean showFiles = true;
   boolean compareData = false;
 
-  public TestNcmlWriteAndCompareLocal(String location) throws IOException {
-    this.location = StringUtil2.replace(location, '\\', "/");
-    this.durl = DatasetUrl.findDatasetUrl(location);
-  }
+  
 
   String location;
   DatasetUrl durl;
@@ -69,8 +65,11 @@ public class TestNcmlWriteAndCompareLocal {
   int fail = 0;
   int success = 0;
 
-  @Test
-  public void compareNcML() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareNcML(String location) throws IOException {
+    this.location = StringUtil2.replace(location, '\\', "/");
+      this.durl = DatasetUrl.findDatasetUrl(location);
     compareNcML(true, true, true);
     compareNcML(true, false, false);
     compareNcML(false, true, false);
@@ -96,7 +95,7 @@ public class TestNcmlWriteAndCompareLocal {
 
     // create a file and write it out
     int pos = location.lastIndexOf("/");
-    String ncmlOut = tempFolder.newFile().getAbsolutePath();
+    String ncmlOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     if (showFiles)
       System.out.println(" output filename= " + ncmlOut);
 
@@ -138,7 +137,7 @@ public class TestNcmlWriteAndCompareLocal {
             useRecords, explicit, openDataset, compareData);
         success++;
       }
-      Assert.assertTrue(location, ok);
+      Assertions.assertTrue(ok, location);
     } finally {
       org.close();
       copy.close();

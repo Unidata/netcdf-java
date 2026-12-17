@@ -2,7 +2,7 @@ package ucar.nc2.iosp.bufr.writer;
 
 import java.io.ByteArrayOutputStream;
 import java.io.OutputStream;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFiles;
 import ucar.nc2.dataset.NetcdfDataset;

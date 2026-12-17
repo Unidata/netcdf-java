@@ -2,33 +2,27 @@ package ucar.ui.prefs;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.lenient;
 import com.google.common.collect.ImmutableList;
 import java.io.IOException;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
-import org.mockito.junit.MockitoJUnit;
-import org.mockito.junit.MockitoRule;
+import org.mockito.junit.jupiter.MockitoExtension;
 import ucar.util.prefs.PreferencesExt;
 
-@RunWith(JUnit4.class)
+@ExtendWith(MockitoExtension.class)
 public class TestComboBox {
-  @Rule
-  public MockitoRule mockitoRule = MockitoJUnit.rule();
-
   @Mock
   PreferencesExt prefs;
 
   private static long lastEvent;
 
-  @Before
+  @BeforeEach
   public void setup() {
     ImmutableList<String> choices = ImmutableList.of("1", "2", "3");
-    when(prefs.getList(any(), any())).thenReturn(choices);
+    lenient().when(prefs.getList(any(), any())).thenReturn(choices);
   }
 
   @Test

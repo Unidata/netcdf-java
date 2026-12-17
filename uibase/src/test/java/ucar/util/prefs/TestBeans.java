@@ -6,33 +6,30 @@
 package ucar.util.prefs;
 
 import java.awt.Rectangle;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import ucar.util.prefs.TestObjectEncode.TesterBean;
 
-@RunWith(JUnit4.class)
+import java.io.File;
 public class TestBeans {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
   String prefsFilename;
 
   static {
     System.setProperty("java.util.prefs.PreferencesFactory", "ucar.util.prefs.PreferencesExtFactory");
   }
 
-  @Before
+  @BeforeEach
   public void setup() throws IOException {
-    prefsFilename = tempFolder.newFile().getAbsolutePath();
+    prefsFilename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
   }
 
   @Test

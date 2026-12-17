@@ -5,12 +5,8 @@
 
 package ucar.nc2.geotiff;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.geoloc.LatLonPoint;
@@ -22,22 +18,23 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.io.File;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * GeoTiffWriter2 writing geotiffs
  *
  * @author caron
  * @since 7/31/2014
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGeoTiffWriter2 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
   public static String topdir = TestDir.cdmUnitTestDir;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -54,15 +51,15 @@ public class TestGeoTiffWriter2 {
   String filename, field;
   LatLonRect llbb;
 
-  public TestGeoTiffWriter2(String filename, String field, LatLonRect llbb) {
-    this.filename = filename;
-    this.field = field;
-    this.llbb = llbb;
-  }
+  
 
-  @Test
-  public void testWrite() throws IOException {
-    String fileOut = tempFolder.newFile().getAbsolutePath();
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testWrite(String filename, String field, LatLonRect llbb) throws IOException {
+    this.filename = filename;
+      this.field = field;
+      this.llbb = llbb;
+    String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     try (GeoTiffWriter2 writer = new GeoTiffWriter2(fileOut)) {
       writer.writeGrid(filename, field, 0, 0, true, llbb);

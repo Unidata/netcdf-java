@@ -5,9 +5,8 @@
 
 package ucar.nc2.dataset;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
@@ -34,7 +33,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
  *
  * @author caron
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestConventions {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -76,7 +75,7 @@ public class TestConventions {
       assert grid != null;
       GridCoordSystem gcs = grid.getCoordinateSystem();
       assert gcs.isLatLon();
-      Assert.assertEquals(DataType.BYTE, grid.getDataType());
+      Assertions.assertEquals(DataType.BYTE, grid.getDataType());
     }
   }
 
@@ -92,7 +91,7 @@ public class TestConventions {
     CoverageCoordSys cs = coverage.getCoordSys();
     HorizCoordSys hcs = cs.getHorizCoordSys();
     assert hcs.isProjection();
-    Assert.assertEquals(DataType.FLOAT, coverage.getDataType());
+    Assertions.assertEquals(DataType.FLOAT, coverage.getDataType());
   }
 
 }

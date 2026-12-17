@@ -12,18 +12,16 @@ import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.util.DiskCache2;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 public class TestCollectionSpecParser {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() throws URISyntaxException {
     return Arrays.asList(new Object[][] {
         {"/u00/FNMOC/NAVGEM/pressure/**/US058GMET-GR1mdl.0018_0056_00000F0..#yyyyMMddHH#_0102_000000-000000pres$",
@@ -82,23 +80,23 @@ public class TestCollectionSpecParser {
         {"dir/**/subdir/.*grib1", "dir", true, "subdir/.*grib1", null},});
   }
 
-  private final String spec;
-  private final String expectedRootDir;
-  private final boolean expectedWantSubDirs;
-  private final String expectedFilter;
-  private final String expectedDateFormatMark;
+  private String spec;
+  private String expectedRootDir;
+  private boolean expectedWantSubDirs;
+  private String expectedFilter;
+  private String expectedDateFormatMark;
 
-  public TestCollectionSpecParser(String spec, String expectedRootDir, boolean expectedWantSubDirs,
+  
+
+  @ParameterizedTest(name = "[{index}] {0}")
+  @MethodSource("getTestParameters")
+  public void shouldParseCollectionSpec(String spec, String expectedRootDir, boolean expectedWantSubDirs,
       String expectedFilter, String expectedDateFormatMark) {
     this.spec = spec;
-    this.expectedRootDir = expectedRootDir;
-    this.expectedWantSubDirs = expectedWantSubDirs;
-    this.expectedFilter = expectedFilter;
-    this.expectedDateFormatMark = expectedDateFormatMark;
-  }
-
-  @Test
-  public void shouldParseCollectionSpec() {
+      this.expectedRootDir = expectedRootDir;
+      this.expectedWantSubDirs = expectedWantSubDirs;
+      this.expectedFilter = expectedFilter;
+      this.expectedDateFormatMark = expectedDateFormatMark;
     final Formatter errlog = new Formatter();
     final CollectionSpecParser specp = new CollectionSpecParser(spec, errlog);
     logger.debug("spec= " + spec + "\n" + specp);

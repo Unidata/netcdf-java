@@ -4,12 +4,9 @@
  */
 package ucar.nc2.geotiff;
 
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -31,6 +28,8 @@ import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * GeotiffWriter writing geotiffs for coerced data types
  *
@@ -45,14 +44,12 @@ import java.util.List;
  * @author Ben Root
  * @since 5/9/2024
  */
-@RunWith(Parameterized.class)
 public class TestGeoTiffWriterCoerce {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}-{1}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result.add(new Object[] {DataType.BYTE, FieldType.SBYTE});
@@ -70,14 +67,14 @@ public class TestGeoTiffWriterCoerce {
   private DataType dtype;
   private FieldType expectedFieldType;
 
-  public TestGeoTiffWriterCoerce(DataType dtype, FieldType expectedFieldType) {
-    this.dtype = dtype;
-    this.expectedFieldType = expectedFieldType;
-  }
+  
 
-  @Test
-  public void testWriteCoverage() throws IOException, InvalidRangeException {
-    String gridOut = tempFolder.newFile().getAbsolutePath();
+  @ParameterizedTest(name = "{0}-{1}")
+  @MethodSource("getTestParameters")
+  public void testWriteCoverage(DataType dtype, FieldType expectedFieldType) throws IOException, InvalidRangeException {
+    this.dtype = dtype;
+      this.expectedFieldType = expectedFieldType;
+    String gridOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     // This file has data that ranges from 0 to 255. It'll coerce just fine for
     // most datatypes except for BYTE, which overflows.
     String filename = "src/test/data/ucar/nc2/geotiff/categorical.nc";
@@ -116,65 +113,65 @@ public class TestGeoTiffWriterCoerce {
       logger.debug("{}", geotiff.showInfo());
 
       IFDEntry photoTag = geotiff.findTag(Tag.PhotometricInterpretation);
-      Assert.assertNotNull(photoTag);
-      Assert.assertEquals(1, photoTag.count);
-      Assert.assertEquals(1, photoTag.value[0]);
+      Assertions.assertNotNull(photoTag);
+      Assertions.assertEquals(1, photoTag.count);
+      Assertions.assertEquals(1, photoTag.value[0]);
 
       IFDEntry sMinTag = geotiff.findTag(Tag.SMinSampleValue);
-      Assert.assertNotNull(sMinTag);
-      Assert.assertEquals(expectedFieldType, sMinTag.type);
-      Assert.assertEquals(1, sMinTag.count);
+      Assertions.assertNotNull(sMinTag);
+      Assertions.assertEquals(expectedFieldType, sMinTag.type);
+      Assertions.assertEquals(1, sMinTag.count);
       if (dtype != null && dtype.isFloatingPoint()) {
-        Assert.assertEquals(minmax.min, (float) sMinTag.valueD[0], 0.0);
+        Assertions.assertEquals(minmax.min, (float) sMinTag.valueD[0], 0.0);
       } else {
-        Assert.assertEquals((int) minmax.min, sMinTag.value[0]);
+        Assertions.assertEquals((int) minmax.min, sMinTag.value[0]);
       }
 
       IFDEntry sMaxTag = geotiff.findTag(Tag.SMaxSampleValue);
-      Assert.assertNotNull(sMaxTag);
-      Assert.assertEquals(expectedFieldType, sMaxTag.type);
-      Assert.assertEquals(1, sMaxTag.count);
+      Assertions.assertNotNull(sMaxTag);
+      Assertions.assertEquals(expectedFieldType, sMaxTag.type);
+      Assertions.assertEquals(1, sMaxTag.count);
       if (dtype != null && dtype.isFloatingPoint()) {
-        Assert.assertEquals(minmax.max, (float) sMaxTag.valueD[0], 0.0);
+        Assertions.assertEquals(minmax.max, (float) sMaxTag.valueD[0], 0.0);
       } else if (dtype == DataType.BYTE) {
         // This should have overflowed since 255 is outside the range of signed bytes,
         // so, we'll force the same overflow here and compare that.
-        Assert.assertEquals((byte) minmax.max, (byte) sMaxTag.value[0]);
+        Assertions.assertEquals((byte) minmax.max, (byte) sMaxTag.value[0]);
       } else {
-        Assert.assertEquals((int) minmax.max, sMaxTag.value[0]);
+        Assertions.assertEquals((int) minmax.max, sMaxTag.value[0]);
       }
 
       IFDEntry noDataTag = geotiff.findTag(Tag.GDALNoData);
       if (dtype != null && dtype.isFloatingPoint()) {
         // Technically, it would be ambiguous what was intended due to the
         // backwards compatibility shim, so FLOATS still get NoData tags.
-        Assert.assertNotNull(noDataTag);
-        Assert.assertEquals(String.valueOf(missingVal), noDataTag.valueS);
+        Assertions.assertNotNull(noDataTag);
+        Assertions.assertEquals(String.valueOf(missingVal), noDataTag.valueS);
       } else {
-        Assert.assertNull(noDataTag);
+        Assertions.assertNull(noDataTag);
       }
 
       IFDEntry sTypeTag = geotiff.findTag(Tag.SampleFormat);
-      Assert.assertNotNull(sTypeTag);
-      Assert.assertEquals(expectedSampleFormat, sTypeTag.value[0]);
+      Assertions.assertNotNull(sTypeTag);
+      Assertions.assertEquals(expectedSampleFormat, sTypeTag.value[0]);
 
       IFDEntry sSizeTag = geotiff.findTag(Tag.BitsPerSample);
-      Assert.assertNotNull(sSizeTag);
-      Assert.assertEquals(expectedFieldType.size * 8, sSizeTag.value[0]);
+      Assertions.assertNotNull(sSizeTag);
+      Assertions.assertEquals(expectedFieldType.size * 8, sSizeTag.value[0]);
 
-      String gridOut2 = tempFolder.newFile().getAbsolutePath();
+      String gridOut2 = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
       GeoReferencedArray covArray;
       try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
         assert cc != null;
         CoverageCollection gcd = cc.findCoverageDataset(type);
-        Assert.assertNotNull(type.toString(), gcd);
+        Assertions.assertNotNull(gcd, type.toString());
 
         int pos = field.indexOf("/");
         String covName = (pos > 0) ? field.substring(pos + 1) : field;
 
         Coverage coverage = gcd.findCoverage(covName);
-        Assert.assertNotNull(covName, coverage);
+        Assertions.assertNotNull(coverage, covName);
         CoverageCoordAxis1D z = (CoverageCoordAxis1D) coverage.getCoordSys().getZAxis();
         SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true);
         if (z != null)

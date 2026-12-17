@@ -4,15 +4,12 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import ucar.ma2.StructureMembers.Member;
 import ucar.ma2.StructureMembers.MemberBuilder;
 
-@RunWith(Parameterized.class)
 public class TestStructureMembers {
-  @Parameterized.Parameters()
   public static List<Object[]> getTestParameters() {
     final int[] shape = new int[] {1};
     List<Object[]> testCases = new ArrayList<>();
@@ -31,15 +28,14 @@ public class TestStructureMembers {
     return testCases;
   }
 
-  private final String name;
-  private final String description;
-  private final String units;
-  private final DataType dataType;
-  private final int[] shape;
-  private final boolean isEqual;
+  private String name;
+  private String description;
+  private String units;
+  private DataType dataType;
+  private int[] shape;
+  private boolean isEqual;
 
-  public TestStructureMembers(String name, String description, String units, DataType dataType, int[] shape,
-      boolean isEqual) {
+  private void init(String name, String description, String units, DataType dataType, int[] shape, boolean isEqual) {
     this.name = name;
     this.description = description;
     this.units = units;
@@ -48,8 +44,11 @@ public class TestStructureMembers {
     this.isEqual = isEqual;
   }
 
-  @Test
-  public void shouldCompareMembers() {
+  @ParameterizedTest
+  @MethodSource("getTestParameters")
+  public void shouldCompareMembers(String name, String description, String units, DataType dataType, int[] shape,
+      boolean isEqual) {
+    init(name, description, units, dataType, shape, isEqual);
     final Member member =
         StructureMembers.builder().addMember("name", "description", "units", DataType.BOOLEAN, new int[] {1}).build();
 
@@ -59,8 +58,11 @@ public class TestStructureMembers {
     assertThat(otherMember.equals(member)).isEqualTo(isEqual);
   }
 
-  @Test
-  public void shouldCompareStructureMembers() {
+  @ParameterizedTest
+  @MethodSource("getTestParameters")
+  public void shouldCompareStructureMembers(String name, String description, String units, DataType dataType,
+      int[] shape, boolean isEqual) {
+    init(name, description, units, dataType, shape, isEqual);
     final MemberBuilder memberBuilder =
         StructureMembers.builder().addMember("name", "description", "units", DataType.BOOLEAN, new int[] {1});
     final StructureMembers structureMembers = StructureMembers.builder().addMember(memberBuilder).build();
@@ -72,8 +74,11 @@ public class TestStructureMembers {
     assertThat(otherStructureMembers.equals(structureMembers)).isEqualTo(isEqual);
   }
 
-  @Test
-  public void shouldCompareStructureMembersWithMultipleMembers() {
+  @ParameterizedTest
+  @MethodSource("getTestParameters")
+  public void shouldCompareStructureMembersWithMultipleMembers(String name, String description, String units,
+      DataType dataType, int[] shape, boolean isEqual) {
+    init(name, description, units, dataType, shape, isEqual);
     final MemberBuilder memberBuilder =
         StructureMembers.builder().addMember("name1", "description1", "units1", DataType.INT, new int[] {2});
     final MemberBuilder memberBuilder2 =
@@ -92,8 +97,11 @@ public class TestStructureMembers {
     assertThat(otherStructureMembers.equals(structureMembers)).isEqualTo(isEqual);
   }
 
-  @Test
-  public void shouldCompareMembersThatAreStructures() {
+  @ParameterizedTest
+  @MethodSource("getTestParameters")
+  public void shouldCompareMembersThatAreStructures(String name, String description, String units, DataType dataType,
+      int[] shape, boolean isEqual) {
+    init(name, description, units, dataType, shape, isEqual);
     final MemberBuilder innerMemberBuilder =
         StructureMembers.builder().addMember("name", "description", "units", DataType.BOOLEAN, new int[] {1});
     final StructureMembers innerStructureMembers = StructureMembers.builder().addMember(innerMemberBuilder).build();

@@ -5,10 +5,8 @@
 
 package ucar.nc2.geotiff;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.TestDir;
@@ -19,20 +17,20 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * reading geotiff
  *
  * @author caron
  * @since 7/22/2014
  */
-@RunWith(Parameterized.class)
 public class TestGeotiffRead {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   public static File topdir = new File(TestDir.cdmUnitTestDir + "/formats/geotiff/");
 
   // Even if this class is being excluded due to the NeedsCdmUnitTest annotation, JUnit still calls this method.
   // So, it mustn't throw an exception. Instead, when cdmUnitTest/ isn't available, it'll return an empty list.
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result.addAll(getAllFilesInDirectory(topdir, null));
@@ -40,8 +38,9 @@ public class TestGeotiffRead {
   }
 
   // If cdmUnitTest/ is available, we should not be getting an empty list of files.
-  @Category(NeedsCdmUnitTest.class)
-  public static class GetAllFilesTest {
+  @Nested
+  @NeedsCdmUnitTest
+  class GetAllFilesTest {
     @Test
     public void notEmpty() {
       assert !getTestParameters().isEmpty() : "No test datasets found in " + topdir;
@@ -50,14 +49,14 @@ public class TestGeotiffRead {
 
   String filename;
 
-  public TestGeotiffRead(String filename) {
-    this.filename = filename;
-  }
+  
 
   // Will not run when we have an empty list of parameters, and thus cannot be used to indicate failure to find the
   // expected datasets. That's why we need GetAllFilesTest.
-  @Test
-  public void testRead() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testRead(String filename) throws IOException {
+    this.filename = filename;
     try (GeoTiff geotiff = new GeoTiff(filename)) {
       geotiff.read();
       StringWriter sw = new StringWriter();

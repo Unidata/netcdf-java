@@ -11,8 +11,8 @@ import java.util.Comparator;
 import java.util.LinkedList;
 import java.util.List;
 import com.google.common.collect.Ordering;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.DataType;
@@ -61,7 +61,7 @@ public class SortingStationPointFeatureCacheTest {
     }
 
     Collections.reverse(spfList);
-    Assert.assertTrue(
+    Assertions.assertTrue(
         PointTestUtil.equals(new PointIteratorAdapter(spfList.iterator()), cache.getPointFeatureIterator()));
   }
 
@@ -95,7 +95,7 @@ public class SortingStationPointFeatureCacheTest {
       }
     }
 
-    Assert.assertEquals(expectedStationNames, actualStationNames);
+    Assertions.assertEquals(expectedStationNames, actualStationNames);
   }
 
   @Test
@@ -116,7 +116,7 @@ public class SortingStationPointFeatureCacheTest {
       PointFeatureIterator pointIterExpected =
           new FlattenedDatasetPointCollection(fdExpected).getPointFeatureIterator();
       PointFeatureIterator pointIterActual = cache.getPointFeatureIterator();
-      Assert.assertTrue(PointTestUtil.equals(pointIterExpected, pointIterActual));
+      Assertions.assertTrue(PointTestUtil.equals(pointIterExpected, pointIterActual));
     }
   }
 }

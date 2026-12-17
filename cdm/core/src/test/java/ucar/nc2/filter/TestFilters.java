@@ -6,8 +6,8 @@
 package ucar.nc2.filter;
 
 import com.google.common.primitives.Ints;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.io.RandomAccessFile;
 
 import java.io.IOException;
@@ -24,7 +24,7 @@ public class TestFilters {
 
   private static byte[] decoded_data;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException {
     decoded_data = readAsByteArray("raw_data");
   }
