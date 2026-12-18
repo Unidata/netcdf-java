@@ -1,10 +1,8 @@
 /* Copyright */
 package ucar.nc2.ft.coverage;
 
-import org.junit.*;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -25,6 +23,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Read specific Grid Coverage fields and compare results with dt.GridDataset.
  * Generally the ones that are failing in TestDtWithCoverageReadingP
@@ -32,22 +32,20 @@ import java.util.List;
  * @author caron
  * @since 7/17/2015
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestDtWithCoverageReadingSingleP {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribDataReader.validator = new GribCoverageValidator();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     GribDataReader.validator = null;
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -124,36 +122,36 @@ public class TestDtWithCoverageReadingSingleP {
   Double vert_val;
   Integer time_idx;
 
-  public TestDtWithCoverageReadingSingleP(String endpoint, FeatureType type, String covName, String rt_val,
-      Double ens_val, String time_val, Double vert_val, Integer time_idx) {
-    this.endpoint = endpoint;
-    this.type = type;
-    this.covName = covName;
-    this.gridName = (type == FeatureType.FMRC) ? "TwoD/" + covName : "Best/" + covName;
-    this.rt_val = rt_val == null ? null : CalendarDate.parseISOformat(null, rt_val);
-    this.ens_val = ens_val;
-    this.time_val = time_val == null ? null : CalendarDate.parseISOformat(null, time_val);
-    this.vert_val = vert_val;
-    this.time_idx = time_idx;
-  }
+  
 
-  @Test
-  public void testReadGridCoverageSlice() throws IOException, InvalidRangeException { // read single slice
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testReadGridCoverageSlice(String endpoint, FeatureType type, String covName, String rt_valStr,
+      Double ens_val, String time_valStr, Double vert_val, Integer time_idx) throws IOException, InvalidRangeException {
+    this.endpoint = endpoint;
+      this.type = type;
+      this.covName = covName;
+      this.gridName = (type == FeatureType.FMRC) ? "TwoD/" + covName : "Best/" + covName;
+      this.rt_val = rt_valStr == null ? null : CalendarDate.parseISOformat(null, rt_valStr);
+      this.ens_val = ens_val;
+      this.time_val = time_valStr == null ? null : CalendarDate.parseISOformat(null, time_valStr);
+      this.vert_val = vert_val;
+      this.time_idx = time_idx; // read single slice
     System.out.printf("Test Dataset %s coverage %s%n", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = (type == null) ? cc.getCoverageCollections().get(0) : cc.findCoverageDataset(type);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       // check DtCoverageCS
       try (GridDataset ds = GridDataset.open(endpoint)) {
         GridDatatype dt = ds.findGridByName(gridName);
         if (dt == null)
           dt = ds.findGridByName(covName);
-        Assert.assertNotNull(gridName, dt);
+        Assertions.assertNotNull(dt, gridName);
 
         GridCoordSystem csys = dt.getCoordinateSystem();
         CoordinateAxis1DTime rtAxis = csys.getRunTimeAxis();

@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.dataset.conv;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.nc2.Variable;
 import ucar.nc2.constants.CF;
@@ -34,14 +39,14 @@ public class TestSimpleGeom {
     testCond = found.equals(expected);
     failMessage =
         format("This dataset used the %s convention, but should have used the %s convention.", found, expected);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // check that attributes were filled in correctly
     List<Variable> vars = ncd.getVariables();
     for (Variable v : vars) {
       if (v.findAttribute(CF.GEOMETRY) != null) {
-        Assert.assertNotNull(v.findAttribute(CF.NODE_COORDINATES));
-        Assert.assertNotNull(v.findAttribute(_Coordinate.Axes));
+        Assertions.assertNotNull(v.findAttribute(CF.NODE_COORDINATES));
+        Assertions.assertNotNull(v.findAttribute(_Coordinate.Axes));
       }
     }
     ncd.close();
@@ -64,14 +69,14 @@ public class TestSimpleGeom {
     testCond = found.equals(expected);
     failMessage =
         format("This dataset used the %s convention, but should have used the %s convention.", found, expected);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // check that attributes were filled in correctly
     List<Variable> vars = ncd.getVariables();
     for (Variable v : vars) {
       if (v.findAttribute(CF.GEOMETRY) != null) {
-        Assert.assertNotNull(v.findAttribute(CF.NODE_COORDINATES));
-        Assert.assertNotNull(v.findAttribute(_Coordinate.Axes));
+        Assertions.assertNotNull(v.findAttribute(CF.NODE_COORDINATES));
+        Assertions.assertNotNull(v.findAttribute(_Coordinate.Axes));
       }
     }
     ncd.close();

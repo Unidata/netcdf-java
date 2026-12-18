@@ -1,29 +1,30 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dt.grid;
 
-import org.junit.Rule;
-import org.junit.rules.TemporaryFolder;
-import org.junit.Test;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.*;
 import ucar.nc2.*;
 import ucar.nc2.dataset.*;
 import ucar.unidata.util.test.TestDir;
 import java.io.*;
 
+import java.io.File;
+
 /** Test grids with 1 dimensional z and/or t dimension */
 
 public class TestGridRanks {
 
   private boolean show = false;
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testWrite() throws Exception {
-    NetcdfFileWriter ncfile = NetcdfFileWriter.createNew(tempFolder.getRoot().getAbsolutePath() + "rankTest.nc", true);
+    NetcdfFileWriter ncfile = NetcdfFileWriter.createNew(tempFolder.getAbsolutePath() + "rankTest.nc", true);
 
     // define dimensions
     Dimension xDim = ncfile.addDimension("x", 3);

@@ -1,10 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.unidata.util.test;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import java.io.File;
 import java.io.IOException;
 
@@ -32,19 +32,19 @@ public class TestFileDirUtils {
 
   public static File addDirectory(File parentDir, String dirName, long lastModTime) {
     // Check that the parent directory already exists and is a directory.
-    Assert.assertTrue("Parent file does not exist <" + parentDir.getPath() + ">.", parentDir.exists());
-    Assert.assertTrue("Parent file not a directory <" + parentDir.getPath() + ">.", parentDir.isDirectory());
+    Assertions.assertTrue(parentDir.exists(), "Parent file does not exist <" + parentDir.getPath() + ">.");
+    Assertions.assertTrue(parentDir.isDirectory(), "Parent file not a directory <" + parentDir.getPath() + ">.");
 
     File newDir = new File(parentDir, dirName);
 
-    Assert.assertFalse("New directory already exists [" + newDir.getPath() + "].", newDir.exists());
+    Assertions.assertFalse(newDir.exists(), "New directory already exists [" + newDir.getPath() + "].");
 
     // Create the new directory (including any necessary but nonexistent parent directories).
-    Assert.assertTrue("Failed to create the new directory [" + newDir.getAbsolutePath() + "].", newDir.mkdirs());
+    Assertions.assertTrue(newDir.mkdirs(), "Failed to create the new directory [" + newDir.getAbsolutePath() + "].");
 
     if (lastModTime > 0)
-      Assert.assertTrue("Failed to set lastModified time on directory [" + newDir.getPath() + "].",
-          newDir.setLastModified(lastModTime));
+      Assertions.assertTrue(newDir.setLastModified(lastModTime),
+          "Failed to set lastModified time on directory [" + newDir.getPath() + "].");
 
     return newDir;
   }
@@ -64,25 +64,25 @@ public class TestFileDirUtils {
 
   public static File addFile(File parentDir, String fileName, long lastModTime) {
     // Check that the parent directory already exists and is a directory.
-    Assert.assertTrue("Parent file does not exist <" + parentDir.getPath() + ">.", parentDir.exists());
-    Assert.assertTrue("Parent file not a directory <" + parentDir.getPath() + ">.", parentDir.isDirectory());
+    Assertions.assertTrue(parentDir.exists(), "Parent file does not exist <" + parentDir.getPath() + ">.");
+    Assertions.assertTrue(parentDir.isDirectory(), "Parent file not a directory <" + parentDir.getPath() + ">.");
 
     File newFile = new File(parentDir, fileName);
 
-    Assert.assertFalse("New file [" + newFile.getAbsolutePath() + "] already exists.", newFile.exists());
+    Assertions.assertFalse(newFile.exists(), "New file [" + newFile.getAbsolutePath() + "] already exists.");
 
     // Make sure the new file is directly contained in the parent directory, not a subdirectory.
-    Assert.assertEquals("Multiple levels not allowed in file name <" + fileName + ">.", newFile.getParentFile(),
-        parentDir);
+    Assertions.assertEquals(newFile.getParentFile(), parentDir,
+        "Multiple levels not allowed in file name <" + fileName + ">.");
 
     try {
-      Assert.assertTrue("Failed to create new file [" + newFile.getAbsolutePath() + "].", newFile.createNewFile());
+      Assertions.assertTrue(newFile.createNewFile(), "Failed to create new file [" + newFile.getAbsolutePath() + "].");
     } catch (IOException e) {
-      Assert.fail("Failed to create new file <" + newFile.getAbsolutePath() + ">: " + e.getMessage());
+      Assertions.fail("Failed to create new file <" + newFile.getAbsolutePath() + ">: " + e.getMessage());
     }
     if (lastModTime > 0)
-      Assert.assertTrue("Failed to set lastModified time on file [" + newFile.getPath() + "].",
-          newFile.setLastModified(lastModTime));
+      Assertions.assertTrue(newFile.setLastModified(lastModTime),
+          "Failed to set lastModified time on file [" + newFile.getPath() + "].");
 
     return newFile;
   }

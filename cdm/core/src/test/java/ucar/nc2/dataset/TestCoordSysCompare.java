@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dataset;
@@ -10,9 +10,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Formatter;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -22,12 +20,13 @@ import ucar.nc2.util.CompareNetcdf2;
 import ucar.nc2.util.CompareNetcdf2.ObjFilter;
 import ucar.unidata.util.test.TestDir;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /** Compare CoordSysBuilder (new) and CoordSystemBuilderImpl (old) in cdmLocalTestDataDir */
-@RunWith(Parameterized.class)
 public class TestCoordSysCompare {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() {
     Collection<Object[]> filenames = new ArrayList<>();
     try {
@@ -41,12 +40,12 @@ public class TestCoordSysCompare {
 
   private String fileLocation;
 
-  public TestCoordSysCompare(String filename) {
-    this.fileLocation = "file:" + filename;
-  }
 
-  @Test
-  public void compareCoordSysBuilders() throws IOException {
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareCoordSysBuilders(String filename) throws IOException {
+    this.fileLocation = "file:" + filename;
     System.out.printf("Compare %s%n", fileLocation);
     logger.info("TestCoordSysCompare on {}%n", fileLocation);
     try (NetcdfDataset org = NetcdfDataset.openDataset(fileLocation)) {

@@ -1,9 +1,14 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.ui.widget;
 
 import java.awt.geom.AffineTransform;
 import java.awt.geom.Point2D;
 import java.awt.geom.Rectangle2D;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestScaledPanel {
 

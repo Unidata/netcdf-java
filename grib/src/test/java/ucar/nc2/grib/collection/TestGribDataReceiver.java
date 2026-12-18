@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -8,7 +8,7 @@ package ucar.nc2.grib.collection;
 import static com.google.common.truth.Truth.assertThat;
 
 import java.util.Arrays;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.InvalidRangeException;
 import ucar.ma2.Range;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -10,11 +10,9 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Formatter;
 import org.jdom2.Element;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -26,12 +24,12 @@ import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 /** TestWrite NcML, read back and compare with original. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNcmlWriteAndCompareProblem {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   /////////////////////////////////////////////////////////////
   boolean showFiles = true;
@@ -66,7 +64,7 @@ public class TestNcmlWriteAndCompareProblem {
       org = NetcdfDatasets.acquireFile(null, null, durl, -1, null, iospMessage);
 
     // create a file and write it out
-    String ncmlOut = location + ".ncml"; // tempFolder.newFile().getAbsolutePath();
+    String ncmlOut = location + ".ncml"; // File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     if (showFiles)
       System.out.println(" output filename= " + ncmlOut);
 
@@ -106,7 +104,7 @@ public class TestNcmlWriteAndCompareProblem {
         System.out.printf("--Compare %s is OK (useRecords=%s explicit=%s openDataset=%s compareData=%s)%n",
             durl.trueurl, useRecords, explicit, openDataset, compareData);
       }
-      Assert.assertTrue(durl.trueurl, ok);
+      Assertions.assertTrue(ok, durl.trueurl);
     } finally {
       org.close();
       copy.close();

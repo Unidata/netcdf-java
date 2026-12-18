@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -14,7 +14,7 @@ import java.nio.IntBuffer;
 import java.nio.LongBuffer;
 import java.nio.ShortBuffer;
 import java.nio.CharBuffer;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestArrayByteOrder {
 

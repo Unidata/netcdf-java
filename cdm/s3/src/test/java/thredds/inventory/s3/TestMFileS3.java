@@ -6,7 +6,7 @@
 package thredds.inventory.s3;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -15,14 +15,14 @@ import java.net.URISyntaxException;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.experimental.runners.Enclosed;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.services.s3.model.NoSuchKeyException;
@@ -33,7 +33,6 @@ import ucar.unidata.io.s3.CdmS3Uri;
 import ucar.unidata.io.s3.S3TestsCommon;
 import ucar.unidata.util.test.category.NotPullRequest;
 
-@RunWith(Enclosed.class)
 public class TestMFileS3 {
 
   private static final Logger logger = LoggerFactory.getLogger(TestMFileS3.class);
@@ -74,17 +73,18 @@ public class TestMFileS3 {
       S3TestsCommon.TOP_LEVEL_OSDC_BUCKET + "?" + G16_OBJECT_KEY_2.replaceFirst(G16_DIR, OSDC_G16_DIR);
   private static final String OSDC_G16_S3_URI_DIR = S3TestsCommon.TOP_LEVEL_OSDC_BUCKET + "?" + OSDC_G16_DIR;
 
-  @BeforeClass
+  @BeforeAll
   public static void setup() {
     System.setProperty(S3TestsCommon.AWS_REGION_PROP_NAME, S3TestsCommon.AWS_G16_REGION);
   }
 
-  @AfterClass
+  @AfterAll
   public static void teardown() {
     System.clearProperty(S3TestsCommon.AWS_REGION_PROP_NAME);
   }
 
-  public static class TestMFileS3NonParameterized {
+  @Nested
+  class TestMFileS3NonParameterized {
 
     /////////////////////////////////////////
     // CdmS3Uri for just the bucket (no key)
@@ -128,9 +128,9 @@ public class TestMFileS3 {
       checkWithBucketAndKey(GCS_G16_S3_OBJECT_1 + DELIMITER_FRAGMENT, G16_NAME_1, "/");
     }
 
-    @Ignore("Failing due to expired certificate on OSDC")
+    @Disabled("Failing due to expired certificate on OSDC")
     @Test
-    @Category(NotPullRequest.class)
+    @NotPullRequest
     public void bucketAndKeyOsdc() throws IOException {
       checkWithBucketAndKey(OSDC_G16_S3_OBJECT_1, OSDC_G16_OBJECT_KEY_1, null);
       checkWithBucketAndKey(OSDC_G16_S3_OBJECT_1 + DELIMITER_FRAGMENT, G16_NAME_1, "/");
@@ -220,7 +220,7 @@ public class TestMFileS3 {
       }
     }
 
-    @Ignore("Failing due to expired certificate on OSDC")
+    @Disabled("Failing due to expired certificate on OSDC")
     @Test
     public void shouldWriteObjectsToStream() throws IOException {
       final String[] objects = {AWS_G16_S3_OBJECT_1, GCS_G16_S3_OBJECT_1, OSDC_G16_S3_OBJECT_1};
@@ -515,11 +515,11 @@ public class TestMFileS3 {
     }
   }
 
-  @RunWith(Parameterized.class)
-  public static class TestMFileS3Parameterized {
+  @Nested
+  @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+  class TestMFileS3Parameterized {
 
-    @Parameterized.Parameters(name = "{0}, {1}, {2}")
-    public static List<Object[]> getTestParameters() {
+    public List<Object[]> getTestParameters() {
       return Arrays.asList(new Object[][] {
 
           {"cdms3:bucket?a/long/key/", "cdms3:bucket?a/long/", ""},
@@ -542,17 +542,10 @@ public class TestMFileS3 {
       });
     }
 
-    @Parameterized.Parameter(value = 0)
-    public String uri1;
-
-    @Parameterized.Parameter(value = 1)
-    public String uri2;
-
-    @Parameterized.Parameter(value = 2)
-    public String expectedRelativePath;
-
-    @Test
-    public void shouldRelativizeKey() throws URISyntaxException, IOException {
+    @ParameterizedTest(name = "{0}, {1}, {2}")
+    @MethodSource("getTestParameters")
+    public void shouldRelativizeKey(String uri1, String uri2, String expectedRelativePath)
+        throws URISyntaxException, IOException {
       final MFile mFile = new MFileS3(uri1);
       final MFile mFile2 = new MFileS3(uri2);
       assertThat(mFile.relativize(mFile2)).isEqualTo(expectedRelativePath);

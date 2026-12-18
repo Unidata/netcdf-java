@@ -1,14 +1,11 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.iosp.hdf4;
 
 import com.google.common.collect.Iterables;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.*;
@@ -20,18 +17,18 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * @author caron
  * @since Jan 1, 2008
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH4readAndCount {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   public static String testDir = TestDir.cdmUnitTestDir + "formats/hdf4/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -88,19 +85,19 @@ public class TestH4readAndCount {
   String filename;
   int ndims, nvars, ngatts, natts, nstructFields, ngroups;
 
-  public TestH4readAndCount(String filename, int ndims, int nvars, int ngatts, int natts, int nstructFields,
-      int ngroups) {
-    this.filename = filename;
-    this.ndims = ndims;
-    this.nvars = nvars;
-    this.ngatts = ngatts;
-    this.natts = natts;
-    this.nstructFields = nstructFields;
-    this.ngroups = ngroups;
-  }
+  
 
-  @Test
-  public void test() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void test(String filename, int ndims, int nvars, int ngatts, int natts, int nstructFields,
+      int ngroups) throws IOException {
+    this.filename = filename;
+      this.ndims = ndims;
+      this.nvars = nvars;
+      this.ngatts = ngatts;
+      this.natts = natts;
+      this.nstructFields = nstructFields;
+      this.ngroups = ngroups;
     try (NetcdfFile ncfile = NetcdfFile.open(filename)) {
       Counter c = new Counter();
       c.count(ncfile.getRootGroup());

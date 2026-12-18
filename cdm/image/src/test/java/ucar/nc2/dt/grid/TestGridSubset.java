@@ -1,12 +1,11 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dt.grid;
 
 import java.lang.invoke.MethodHandles;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -23,7 +22,7 @@ public class TestGridSubset {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGiniSubsetStride() throws Exception {
     try (GridDataset dataset =
         GridDataset.open(TestDir.cdmUnitTestDir + "formats/gini/WEST-CONUS_4km_IR_20070216_1500.gini")) {
@@ -70,7 +69,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testAggByteGiniSubsetStride() throws Exception {
     try (GridDataset dataset = GridDataset.open(TestDir.cdmUnitTestDir + "formats/gini/giniAggByte.ncml")) {
       logger.debug("Test {}", dataset.getLocation());

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2024-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft.point;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -8,8 +13,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.NoSuchElementException;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.ArrayObject;
 import ucar.ma2.StructureData;
@@ -48,7 +53,7 @@ public class TestPointIteratorFiltered {
         assertThat(getIdsOfPoints(pointIterFiltered)).isEqualTo(Arrays.asList("BBB", "EEE"));
 
         // we call next() when there are no more elements
-        NoSuchElementException e = Assert.assertThrows(NoSuchElementException.class, pointIterFiltered::next);
+        NoSuchElementException e = Assertions.assertThrows(NoSuchElementException.class, pointIterFiltered::next);
         assertThat(e.getMessage()).isEqualTo("This iterator has no more elements.");
       }
     }

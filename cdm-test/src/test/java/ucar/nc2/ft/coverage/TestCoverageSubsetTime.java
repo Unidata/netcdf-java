@@ -1,13 +1,17 @@
+/*
+ * Copyright (c) 2015-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft.coverage;
 
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -37,16 +41,16 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 /**
  * Test CoverageSubsetTime, esp 2DTime
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageSubsetTime {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribDataReader.validator = new GribCoverageValidator();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     GribDataReader.validator = null;
   }
@@ -59,11 +63,11 @@ public class TestCoverageSubsetTime {
     logger.debug("test1Runtime1TimeOffset Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       CalendarDate runtime = CalendarDate.parseISOformat(null, "2015-03-01T12:00:00Z");
@@ -88,11 +92,11 @@ public class TestCoverageSubsetTime {
     logger.debug("test1Runtime1TimeOffset Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       CalendarDate runtime = CalendarDate.parseISOformat(null, "2015-03-01T06:00:00Z");
@@ -119,11 +123,11 @@ public class TestCoverageSubsetTime {
     logger.debug("test1Runtime1TimeInterval Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       CalendarDate runtime = CalendarDate.parseISOformat(null, "2015-03-01T00:00:00Z");
@@ -153,11 +157,11 @@ public class TestCoverageSubsetTime {
     logger.debug("test1Runtime1TimeInterval Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       CalendarDate runtime = CalendarDate.parseISOformat(null, "2015-03-01T06:00:00Z");
@@ -186,11 +190,11 @@ public class TestCoverageSubsetTime {
     logger.debug("test1Runtime1Time Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       CalendarDate runtime = CalendarDate.parseISOformat(null, "2015-03-01T06:00:00Z");
@@ -217,11 +221,11 @@ public class TestCoverageSubsetTime {
     logger.debug("testConstantRuntime Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       CalendarDate runtime = CalendarDate.parseISOformat(null, "2015-03-01T12:00:00Z");
@@ -232,16 +236,16 @@ public class TestCoverageSubsetTime {
       CoverageCoordSys geoCs = geo.getCoordSysForData();
 
       CoverageCoordAxis runtimeAxis = geoCs.getAxis(AxisType.RunTime);
-      Assert.assertNotNull(runtimeAxis);
-      Assert.assertTrue(runtimeAxis instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(1, runtimeAxis.getNcoords());
+      Assertions.assertNotNull(runtimeAxis);
+      Assertions.assertTrue(runtimeAxis instanceof CoverageCoordAxis1D);
+      Assertions.assertEquals(1, runtimeAxis.getNcoords());
       CoverageCoordAxis1D runtimeAxis1D = (CoverageCoordAxis1D) runtimeAxis;
-      Assert.assertEquals("runtime coord", runtime, runtimeAxis.makeDate(runtimeAxis1D.getCoordMidpoint(0)));
+      Assertions.assertEquals(runtime, runtimeAxis.makeDate(runtimeAxis1D.getCoordMidpoint(0)), "runtime coord");
 
       CoverageCoordAxis1D timeAxis = (CoverageCoordAxis1D) geoCs.getAxis(AxisType.TimeOffset);
-      Assert.assertNotNull(timeAxis);
-      Assert.assertEquals(92, timeAxis.getNcoords());
-      Assert.assertEquals(CoverageCoordAxis.Spacing.discontiguousInterval, timeAxis.getSpacing());
+      Assertions.assertNotNull(timeAxis);
+      Assertions.assertEquals(92, timeAxis.getNcoords());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.discontiguousInterval, timeAxis.getSpacing());
       Assert2.assertNearlyEquals(0.0, timeAxis.getStartValue());
       Assert2.assertNearlyEquals(384.0, timeAxis.getEndValue());
 
@@ -257,11 +261,11 @@ public class TestCoverageSubsetTime {
     logger.debug("testConstantOffset Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       double offsetVal = 205.0;
@@ -273,20 +277,20 @@ public class TestCoverageSubsetTime {
       CoverageCoordSys geoCs = geo.getCoordSysForData();
 
       CoverageCoordAxis1D runtimeAxis = (CoverageCoordAxis1D) geoCs.getAxis(AxisType.RunTime);
-      Assert.assertNotNull(runtimeAxis);
-      Assert.assertEquals(4, runtimeAxis.getNcoords());
-      Assert.assertEquals(CoverageCoordAxis.Spacing.regularPoint, runtimeAxis.getSpacing());
+      Assertions.assertNotNull(runtimeAxis);
+      Assertions.assertEquals(4, runtimeAxis.getNcoords());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.regularPoint, runtimeAxis.getSpacing());
       Assert2.assertNearlyEquals(0.0, runtimeAxis.getCoordMidpoint(0));
       Assert2.assertNearlyEquals(6.0, runtimeAxis.getResolution());
 
       CoverageCoordAxis timeAxis = geoCs.getAxis(AxisType.TimeOffset);
-      Assert.assertNotNull(timeAxis);
-      Assert.assertTrue(timeAxis instanceof CoverageCoordAxis1D);
-      Assert.assertEquals(1, timeAxis.getNcoords());
+      Assertions.assertNotNull(timeAxis);
+      Assertions.assertTrue(timeAxis instanceof CoverageCoordAxis1D);
+      Assertions.assertEquals(1, timeAxis.getNcoords());
       CoverageCoordAxis1D timeAxis1D = (CoverageCoordAxis1D) timeAxis;
       if (timeAxis.isInterval()) {
-        Assert.assertTrue("time coord lower", timeAxis1D.getCoordEdge1(0) <= offsetVal); // lower <= time
-        Assert.assertTrue("time coord lower", timeAxis1D.getCoordEdge2(0) >= offsetVal); // upper >= time
+        Assertions.assertTrue(timeAxis1D.getCoordEdge1(0) <= offsetVal, "time coord lower"); // lower <= time
+        Assertions.assertTrue(timeAxis1D.getCoordEdge2(0) >= offsetVal, "time coord lower"); // upper >= time
 
       } else {
         Assert2.assertNearlyEquals(offsetVal, timeAxis1D.getCoordMidpoint(0));
@@ -304,11 +308,11 @@ public class TestCoverageSubsetTime {
     logger.debug("testConstantForecast Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       CalendarDate time = CalendarDate.parseISOformat(null, "2015-03-01T15:00:00Z");
@@ -320,34 +324,34 @@ public class TestCoverageSubsetTime {
       CoverageCoordSys geoCs = geo.getCoordSysForData();
 
       CoverageCoordAxis1D runtimeAxis = (CoverageCoordAxis1D) geoCs.getAxis(AxisType.RunTime);
-      Assert.assertNotNull(runtimeAxis);
-      Assert.assertEquals(3, runtimeAxis.getNcoords());
-      Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, runtimeAxis.getSpacing());
+      Assertions.assertNotNull(runtimeAxis);
+      Assertions.assertEquals(3, runtimeAxis.getNcoords());
+      Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, runtimeAxis.getSpacing());
       Assert2.assertNearlyEquals(0.0, runtimeAxis.getCoordMidpoint(0));
       Assert2.assertNearlyEquals(6.0, runtimeAxis.getResolution());
 
       CoverageCoordAxis timeAxis = geoCs.getAxis(AxisType.Time);
       if (timeAxis != null) {
-        Assert.assertTrue(timeAxis instanceof CoverageCoordAxis1D);
-        Assert.assertEquals(1, timeAxis.getNcoords());
+        Assertions.assertTrue(timeAxis instanceof CoverageCoordAxis1D);
+        Assertions.assertEquals(1, timeAxis.getNcoords());
         CoverageCoordAxis1D timeAxis1D = (CoverageCoordAxis1D) timeAxis;
         if (timeAxis.isInterval()) {
           CalendarDate lower = timeAxis1D.makeDate(timeAxis1D.getCoordEdge1(0));
-          Assert.assertTrue("time coord lower", !lower.isAfter(time)); // lower <= time
+          Assertions.assertTrue(!lower.isAfter(time), "time coord lower"); // lower <= time
           CalendarDate upper = timeAxis1D.makeDate(timeAxis1D.getCoordEdge2(0));
-          Assert.assertTrue("time coord lower", !upper.isBefore(time)); // upper >= time
+          Assertions.assertTrue(!upper.isBefore(time), "time coord lower"); // upper >= time
 
         } else {
-          Assert.assertEquals("time coord", time, timeAxis1D.makeDate(timeAxis1D.getCoordMidpoint(0)));
+          Assertions.assertEquals(time, timeAxis1D.makeDate(timeAxis1D.getCoordMidpoint(0)), "time coord");
         }
       }
 
       CoverageCoordAxis timeOffsetAxis = geoCs.getAxis(AxisType.TimeOffset);
       if (timeOffsetAxis != null) {
-        Assert.assertTrue(timeOffsetAxis instanceof TimeOffsetAxis);
-        Assert.assertEquals(3, timeOffsetAxis.getNcoords());
-        Assert.assertEquals(CoverageCoordAxis.DependenceType.dependent, timeOffsetAxis.getDependenceType());
-        Assert.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, timeOffsetAxis.getSpacing()); // LOOK wrong
+        Assertions.assertTrue(timeOffsetAxis instanceof TimeOffsetAxis);
+        Assertions.assertEquals(3, timeOffsetAxis.getNcoords());
+        Assertions.assertEquals(CoverageCoordAxis.DependenceType.dependent, timeOffsetAxis.getDependenceType());
+        Assertions.assertEquals(CoverageCoordAxis.Spacing.irregularPoint, timeOffsetAxis.getSpacing()); // LOOK wrong
       }
     }
   }
@@ -356,20 +360,20 @@ public class TestCoverageSubsetTime {
     CoverageCoordSys geoCs = geo.getCoordSysForData();
 
     CoverageCoordAxis runtimeAxis = geoCs.getAxis(AxisType.RunTime);
-    Assert.assertNotNull(runtimeAxis);
-    Assert.assertTrue(runtimeAxis instanceof CoverageCoordAxis1D);
-    Assert.assertEquals(1, runtimeAxis.getNcoords());
+    Assertions.assertNotNull(runtimeAxis);
+    Assertions.assertTrue(runtimeAxis instanceof CoverageCoordAxis1D);
+    Assertions.assertEquals(1, runtimeAxis.getNcoords());
     CoverageCoordAxis1D runtimeAxis1D = (CoverageCoordAxis1D) runtimeAxis;
     if (runtime != null)
-      Assert.assertEquals("runtime coord", runtime, runtimeAxis.makeDate(runtimeAxis1D.getCoordMidpoint(0)));
+      Assertions.assertEquals(runtime, runtimeAxis.makeDate(runtimeAxis1D.getCoordMidpoint(0)), "runtime coord");
 
     CoverageCoordAxis timeAxis = geoCs.getAxis(AxisType.TimeOffset);
     if (timeAxis == null)
       timeAxis = geoCs.getAxis(AxisType.Time);
 
-    Assert.assertNotNull(timeAxis);
-    Assert.assertTrue(timeAxis instanceof CoverageCoordAxis1D);
-    Assert.assertEquals(1, timeAxis.getNcoords());
+    Assertions.assertNotNull(timeAxis);
+    Assertions.assertTrue(timeAxis instanceof CoverageCoordAxis1D);
+    Assertions.assertEquals(1, timeAxis.getNcoords());
     CoverageCoordAxis1D timeAxis1D = (CoverageCoordAxis1D) timeAxis;
     if (offsetVal != null)
       time = timeAxis1D.makeDate(offsetVal);
@@ -377,18 +381,18 @@ public class TestCoverageSubsetTime {
     if (time != null) {
       if (timeAxis.isInterval()) {
         CalendarDate lower = timeAxis1D.makeDate(timeAxis1D.getCoordEdge1(0));
-        Assert.assertTrue("time coord lower", !lower.isAfter(time)); // lower <= time
+        Assertions.assertTrue(!lower.isAfter(time), "time coord lower"); // lower <= time
         CalendarDate upper = timeAxis1D.makeDate(timeAxis1D.getCoordEdge2(0));
-        Assert.assertTrue("time coord lower", !upper.isBefore(time)); // upper >= time
+        Assertions.assertTrue(!upper.isBefore(time), "time coord lower"); // upper >= time
       } else {
-        Assert.assertEquals("time coord", time, timeAxis1D.makeDate(timeAxis1D.getCoordMidpoint(0)));
+        Assertions.assertEquals(time, timeAxis1D.makeDate(timeAxis1D.getCoordMidpoint(0)), "time coord");
       }
     }
 
     int[] shapeCs = geoCs.getShape();
     int[] dataShape = geo.getData().getShape();
 
-    Assert.assertArrayEquals("geo shape", shapeCs, dataShape);
+    Assertions.assertArrayEquals(shapeCs, dataShape, "geo shape");
   }
 
 
@@ -403,11 +407,11 @@ public class TestCoverageSubsetTime {
     logger.debug("testBestPresent Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       params.set(SubsetParams.timePresent, true);
@@ -434,11 +438,11 @@ public class TestCoverageSubsetTime {
     logger.debug("testBestPresent Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       params.setTime(CalendarDate.parseISOformat(null, "2015-03-03T00:00:00Z"));
@@ -465,11 +469,11 @@ public class TestCoverageSubsetTime {
     logger.debug("testBestPresent Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       params.setTimeOffset(48.0);
@@ -499,11 +503,11 @@ public class TestCoverageSubsetTime {
     logger.debug("testSrcNoParams Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       SubsetParams params = new SubsetParams();
       logger.debug("  subset {}", params);
@@ -511,7 +515,7 @@ public class TestCoverageSubsetTime {
 
       int[] resultShape = geo.getData().getShape();
       int[] expectShape = new int[] {36, 29, 65, 93};
-      Assert.assertArrayEquals("shape", expectShape, resultShape);
+      Assertions.assertArrayEquals(expectShape, resultShape, "shape");
     }
   }
 
@@ -523,16 +527,16 @@ public class TestCoverageSubsetTime {
     logger.debug("testSrcTimePresent Dataset {} coverage {}", endpoint, covName);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       CoverageCoordSys cs = cover.getCoordSys();
       CoverageCoordAxis timeAxis = cs.getAxis(AxisType.Time);
-      Assert.assertNotNull("timeoffset axis", timeAxis);
-      Assert.assertEquals(36, timeAxis.getNcoords());
+      Assertions.assertNotNull(timeAxis, "timeoffset axis");
+      Assertions.assertEquals(36, timeAxis.getNcoords());
 
       SubsetParams params = new SubsetParams();
       params.set(SubsetParams.timePresent, true);
@@ -541,12 +545,12 @@ public class TestCoverageSubsetTime {
 
       int[] resultShape = geo.getData().getShape();
       int[] expectShape = new int[] {1, 29, 65, 93};
-      Assert.assertArrayEquals("shape", expectShape, resultShape);
+      Assertions.assertArrayEquals(expectShape, resultShape, "shape");
 
       CoverageCoordSys geocs = geo.getCoordSysForData();
       CoverageCoordAxis toAxis2 = geocs.getAxis(AxisType.Time);
-      Assert.assertNotNull("timeoffset axis", toAxis2);
-      Assert.assertEquals(1, toAxis2.getNcoords());
+      Assertions.assertNotNull(toAxis2, "timeoffset axis");
+      Assertions.assertEquals(1, toAxis2.getNcoords());
     }
   }
 

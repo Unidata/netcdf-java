@@ -1,17 +1,14 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.ui.prefs;
 
 import java.awt.HeadlessException;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.util.prefs.PreferencesExt;
@@ -19,13 +16,14 @@ import ucar.util.prefs.XMLStore;
 import java.beans.*;
 import java.lang.invoke.MethodHandles;
 
-@RunWith(JUnit4.class)
+import java.io.File;
+
 public class TestField {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @ClassRule
-  public static TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   static {
     System.setProperty("java.util.prefs.PreferencesFactory", "ucar.util.prefs.PreferencesExtFactory");
@@ -36,10 +34,10 @@ public class TestField {
 
   private int gotEvent1, gotEvent2;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() {
     try {
-      xstore = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      xstore = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
     } catch (java.io.IOException e) {
     }
     store = xstore.getPreferences();

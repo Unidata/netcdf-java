@@ -1,15 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE.txt for license information.
  */
 
 package ucar.nc2.dataset;
 
 import com.google.common.collect.ImmutableList;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
@@ -34,20 +31,20 @@ import ucar.unidata.util.Parameter;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * test projections
  *
  * @author caron
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestProjections {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private static String testDir = TestDir.cdmUnitTestDir + "transforms/";
   private static LatLonPoint testPoint = LatLonPoint.create(0, 145.0);
 
-  @Parameterized.Parameters(name = "{0}-{1}")
   public static Collection<Object[]> data() {
     Object[][] data = new Object[][] {
 
@@ -112,16 +109,16 @@ public class TestProjections {
   Class projClass;
   LatLonPoint testPt;
 
-  public TestProjections(String filename, String ctvName, String varName, Class projClass, LatLonPoint testPt) {
-    this.filename = filename;
-    this.ctvName = ctvName;
-    this.varName = varName;
-    this.projClass = projClass;
-    this.testPt = testPt;
-  }
+  
 
-  @Test
-  public void testOneProjection() throws IOException {
+  @ParameterizedTest(name = "{0}-{1}")
+  @MethodSource("data")
+  public void testOneProjection(String filename, String ctvName, String varName, Class projClass, LatLonPoint testPt) throws IOException {
+    this.filename = filename;
+      this.ctvName = ctvName;
+      this.varName = varName;
+      this.projClass = projClass;
+      this.testPt = testPt;
     logger.debug("Open= {}", filename);
     try (NetcdfDataset ncd = ucar.nc2.dataset.NetcdfDatasets.openDataset(filename)) {
 

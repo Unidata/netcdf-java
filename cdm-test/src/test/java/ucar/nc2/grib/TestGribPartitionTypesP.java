@@ -1,15 +1,12 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.grib;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -26,22 +23,22 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Describe
  *
  * @author caron
  * @since 3/7/2016.
  */
-@Ignore("until we add MRC Best")
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@Disabled("until we add MRC Best")
+@NeedsCdmUnitTest
 public class TestGribPartitionTypesP {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private static final String topdir = TestDir.cdmUnitTestDir + "gribCollections/gfs_conus80";
   private static final String spec = topdir + "/**/.*grib1";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -56,14 +53,14 @@ public class TestGribPartitionTypesP {
   String partitionType;
   boolean isTwoD;
 
-  public TestGribPartitionTypesP(String collectionName, String partitionType, Boolean isTwoD) {
-    this.collectionName = collectionName;
-    this.partitionType = partitionType;
-    this.isTwoD = isTwoD;
-  }
+  
 
-  @Test
-  public void testGFSconus80_dir() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testGFSconus80_dir(String collectionName, String partitionType, Boolean isTwoD) throws IOException {
+    this.collectionName = collectionName;
+      this.partitionType = partitionType;
+      this.isTwoD = isTwoD;
     Indent indent = new Indent(2);
 
     // create it
@@ -76,17 +73,17 @@ public class TestGribPartitionTypesP {
                                                                                                                       // index
                                                                                                                       // each
                                                                                                                       // time
-      Assert.assertNotNull(collectionName, gc);
+      Assertions.assertNotNull(gc, collectionName);
       indent.incr();
       openGC(gc.getLocation(), config, indent);
       indent.decr();
 
       /*
        * List<GribCollectionImmutable.Dataset> datasets = gc.getDatasets();
-       * Assert.assertEquals(isTwoD ? 2 : 1, datasets.size());
+       * Assertions.assertEquals(isTwoD ? 2 : 1, datasets.size());
        * if (isTwoD) {
-       * Assert.assertEquals(datasets.get(0).getType(), datasets.get(0).getType().isTwoD());
-       * Assert.assertEquals(GribCollectionImmutable.Type.Best, datasets.get(1).getType());
+       * Assertions.assertEquals(datasets.get(0).getType(), datasets.get(0).getType().isTwoD());
+       * Assertions.assertEquals(GribCollectionImmutable.Type.Best, datasets.get(1).getType());
        * }
        * 
        * indent.incr();
@@ -109,12 +106,12 @@ public class TestGribPartitionTypesP {
       return;
 
     try (GribCollectionImmutable gc = GribCdmIndex.openCdmIndex(indexFilename, config, true, logger)) {
-      Assert.assertNotNull(indexFilename, gc);
+      Assertions.assertNotNull(gc, indexFilename);
       System.out.printf("%sindex filename = %s %n", indent, gc.getLocation());
 
       int ndatasets = gc.getDatasets().size();
       if (isTwoD)
-        Assert.assertEquals(2, ndatasets);
+        Assertions.assertEquals(2, ndatasets);
 
       indent.incr();
       for (GribCollectionImmutable.Dataset dataset : gc.getDatasets()) {

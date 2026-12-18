@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -10,10 +10,9 @@ import static com.google.common.truth.Truth.assertThat;
 import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.Collections;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import thredds.inventory.CollectionConfig;
 import thredds.inventory.MFile;
 
@@ -27,14 +26,14 @@ import java.util.zip.ZipOutputStream;
 
 public class TestControllerZip {
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   private static File zipFile, zipFileBad;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException {
-    zipFile = tempFolder.newFile("test.zip");
+    zipFile = Files.createFile(tempFolder.toPath().resolve("test.zip")).toFile();
     try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(zipFile.toPath()))) {
       // file1 (top level)
       zos.putNextEntry(new ZipEntry("file1"));
@@ -52,7 +51,7 @@ public class TestControllerZip {
       zos.closeEntry();
     }
 
-    zipFileBad = tempFolder.newFile("test_bad.zip");
+    zipFileBad = Files.createFile(tempFolder.toPath().resolve("test_bad.zip")).toFile();
     try (ZipOutputStream zos = new ZipOutputStream(Files.newOutputStream(zipFileBad.toPath()))) {
       // good entries
       zos.putNextEntry(new ZipEntry("dir1/file_good1"));

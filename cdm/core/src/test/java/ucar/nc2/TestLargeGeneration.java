@@ -1,10 +1,13 @@
+/*
+ * Copyright (c) 2009-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2;
 
-import org.junit.Ignore;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.ArrayFloat;
@@ -25,12 +28,12 @@ import java.lang.invoke.MethodHandles;
  * In the future, potentially use the more general "Slow" category, because there's likely more places than just
  * Travis where we don't want to run this.
  */
-@Category(NotPullRequest.class)
+@NotPullRequest
 public class TestLargeGeneration {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   String latVarName = "lat";
   String lonVarName = "lon";
@@ -50,9 +53,9 @@ public class TestLargeGeneration {
   String units = "mm";
 
   @Test
-  @Ignore("takes too long")
+  @Disabled("takes too long")
   public void generateLargeFile() throws IOException, InvalidRangeException {
-    File tempFile = tempFolder.newFile();
+    File tempFile = File.createTempFile("temp", null, tempFolder);
     long startAll = System.nanoTime();
 
     try (NetcdfFileWriter writer = createLatLonTimeDataCube(tempFile.getPath())) {

@@ -7,9 +7,8 @@ package thredds.inventory;
 
 import com.google.common.collect.ImmutableList;
 import com.google.re2j.Pattern;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -31,7 +30,7 @@ import java.util.List;
  * @author caron
  * @since 6/20/11
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestDcm {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -57,7 +56,7 @@ public class TestDcm {
   }
 
   @Test
-  @Ignore("tests fail on jenkins due to file permisssions")
+  @Disabled("tests fail on jenkins due to file permisssions")
   public void testScanOlderThan() throws IOException, InterruptedException {
     Formatter f = new Formatter(System.out);
     CollectionManager dcm =
@@ -75,7 +74,7 @@ public class TestDcm {
   }
 
   @Test
-  @Ignore("tests fail on jenkins due to file permisssions")
+  @Disabled("tests fail on jenkins due to file permisssions")
   public void testScanFromConfig() throws IOException {
     // public FeatureCollectionConfig(String name, FeatureCollectionType fcType, String spec, String dateFormatMark,
     // String olderThan, String recheckAfter,
@@ -99,7 +98,7 @@ public class TestDcm {
   }
 
   @Test
-  @Ignore("tests fail on jenkins due to file permisssions")
+  @Disabled("tests fail on jenkins due to file permisssions")
   public void testOlderThanInDirectoryCollection() throws IOException {
     // public FeatureCollectionConfig(String name, String path, FeatureCollectionType fcType, String spec,
     // String dateFormatMark, String olderThan,

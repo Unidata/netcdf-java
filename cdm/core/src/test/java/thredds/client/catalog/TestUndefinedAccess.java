@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2020-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package thredds.client.catalog;
@@ -8,7 +8,7 @@ package thredds.client.catalog;
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.util.List;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.util.test.TestDir;
 
 public class TestUndefinedAccess {

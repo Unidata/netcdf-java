@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -12,12 +12,12 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.util.Arrays;
 import java.util.Collection;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.io.InMemoryRandomAccessFile;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestGrib2DataReaderCcsds {
   // Unsigned, most-significant byte first, with preprocessing (GRIB2 code table 5.42).
   private static final int COMPRESSION_OPTIONS = 4 | 8;
@@ -27,7 +27,6 @@ public class TestGrib2DataReaderCcsds {
   private static final int NX = 4;
 
   // Small unsigned sample streams encoded with libaec, using the settings above.
-  @Parameterized.Parameters(name = "{0} bits per sample")
   public static Collection<Object[]> parameters() {
     return Arrays.asList(new Object[][] {{8, "C01F8084425529F0", "C01E03844AA7C000"},
         {16, "E0000FC040020020010028028014FFF8", "E0000F01C0020020050053FFE0000000"},
@@ -35,48 +34,66 @@ public class TestGrib2DataReaderCcsds {
             "F00000000780E00000010000001000000280000029FFFFFFF000000000000000"}});
   }
 
-  private final int bits;
-  private final byte[] fullGrid;
-  private final byte[] withBitmap;
+  private int bits;
+  private byte[] fullGrid;
+  private byte[] withBitmap;
 
-  public TestGrib2DataReaderCcsds(int bits, String fullGrid, String withBitmap) {
+
+
+  @ParameterizedTest(name = "{0} bits per sample")
+  @MethodSource("parameters")
+  public void decodedArrayHasOneValuePerGridPoint(int bits, String fullGrid, String withBitmap) throws IOException {
     this.bits = bits;
     this.fullGrid = BaseEncoding.base16().decode(fullGrid);
     this.withBitmap = BaseEncoding.base16().decode(withBitmap);
-  }
-
-  @Test
-  public void decodedArrayHasOneValuePerGridPoint() throws IOException {
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     assertThat(read(values, null, 0)).isEqualTo(scaled(values));
   }
 
-  @Test
-  public void bitmapRetainsMissingGridPoints() throws IOException {
+  @ParameterizedTest(name = "{0} bits per sample")
+  @MethodSource("parameters")
+  public void bitmapRetainsMissingGridPoints(int bits, String fullGrid, String withBitmap) throws IOException {
+    this.bits = bits;
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 10, 20, (1L << bits) - 1};
     float[] scaled = scaled(values);
     float[] expected = {scaled[0], Float.NaN, scaled[1], scaled[2], Float.NaN, scaled[3], scaled[4], scaled[5]};
     assertThat(read(values, new byte[] {(byte) 0b10110111}, 0)).isEqualTo(expected);
   }
 
-  @Test
-  public void negativeXScanReversesEachRow() throws IOException {
+  @ParameterizedTest(name = "{0} bits per sample")
+  @MethodSource("parameters")
+  public void negativeXScanReversesEachRow(int bits, String fullGrid, String withBitmap) throws IOException {
+    this.bits = bits;
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     float[] scaled = scaled(values);
     float[] expected = {scaled[3], scaled[2], scaled[1], scaled[0], scaled[7], scaled[6], scaled[5], scaled[4]};
     assertThat(read(values, null, 128)).isEqualTo(expected);
   }
 
-  @Test
-  public void alternatingScanReversesOnlyAlternateRows() throws IOException {
+  @ParameterizedTest(name = "{0} bits per sample")
+  @MethodSource("parameters")
+  public void alternatingScanReversesOnlyAlternateRows(int bits, String fullGrid, String withBitmap)
+      throws IOException {
+    this.bits = bits;
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     float[] scaled = scaled(values);
     float[] expected = {scaled[0], scaled[1], scaled[2], scaled[3], scaled[7], scaled[6], scaled[5], scaled[4]};
     assertThat(read(values, null, 16)).isEqualTo(expected);
   }
 
-  @Test
-  public void decodedValuesRemainIndependentAfterOtherReads() throws IOException {
+  @ParameterizedTest(name = "{0} bits per sample")
+  @MethodSource("parameters")
+  public void decodedValuesRemainIndependentAfterOtherReads(int bits, String fullGrid, String withBitmap)
+      throws IOException {
+    this.bits = bits;
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     float[] first = read(values, null, 0);
     for (int i = 0; i < 16; i++) {

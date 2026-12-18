@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -7,12 +7,10 @@ package ucar.nc2;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -24,32 +22,34 @@ import ucar.nc2.write.NetcdfFormatWriter;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import java.io.File;
+
 /**
  * Test writing structure data into netcdf4.
  *
  * @author caron
  * @since 5/12/14
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNc4Structures {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   @Test
   public void writeStructureFromNids() throws IOException, InvalidRangeException {
     // String datasetIn = TestDir.cdmUnitTestDir + "formats/nexrad/level3/KBMX_SDUS64_NTVBMX_201104272341";
     String datasetIn = TestDir.cdmUnitTestDir + "formats/nexrad/level3/NVW_20041117_1657";
-    String datasetOut = tempFolder.newFile().getAbsolutePath();
+    String datasetOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     writeStructure(datasetIn, datasetOut);
   }
 

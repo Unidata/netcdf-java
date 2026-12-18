@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2011-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.time;
 
 import org.slf4j.Logger;
@@ -5,14 +10,15 @@ import org.slf4j.LoggerFactory;
 import ucar.nc2.units.DateFormatter;
 import ucar.nc2.units.DateUnit;
 import ucar.units.*;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Date;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * Test CalendarDateUnit
@@ -20,7 +26,6 @@ import java.util.Date;
  * @author caron
  * @since 3/25/11
  */
-@RunWith(Parameterized.class)
 public class TestCalendarDateUnit {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -44,7 +49,6 @@ public class TestCalendarDateUnit {
    * YYYY-MM-DDThh:mm:ss.sTZD (eg 1997-07-16T19:20:30.45+01:00)
    */
 
-  @Parameterized.Parameters(name = "{0}: {2}")
   public static Collection params() {
     Object[][] data = new Object[][] {{"W3CISO", null, "secs since 1997"}, {"W3CISO", null, "secs since 1997"},
         {"W3CISO", null, "secs since 1997-07"}, {"W3CISO", null, "secs since 1997-07-16"},
@@ -86,13 +90,10 @@ public class TestCalendarDateUnit {
     return Arrays.asList(data);
   }
 
-  @Parameterized.Parameter
   public String category;
 
-  @Parameterized.Parameter(value = 1)
   public String calendar;
 
-  @Parameterized.Parameter(value = 2)
   public String datestring;
 
   private Date getBase(String s) throws Exception {
@@ -102,20 +103,28 @@ public class TestCalendarDateUnit {
     return tu.getOrigin();
   }
 
-  @Test
-  public void testBase() throws Exception {
+  @ParameterizedTest(name = "{0}: {2}")
+  @MethodSource("params")
+  public void testBase(String categoryParam, String calendarParam, String datestringParam) throws Exception {
+    this.category = categoryParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     Date base = getBase(datestring);
 
     CalendarDateUnit cdu = CalendarDateUnit.of(calendar, datestring);
 
-    Assert.assertEquals("Difference (ms): " + (base.getTime() - cdu.getBaseDate().getTime()), cdu.getBaseDate(), base);
-    Assert.assertEquals(
-        "Difference (ms): " + (CalendarDate.of(base).getMillis() - cdu.getBaseCalendarDate().getMillis()),
-        cdu.getBaseCalendarDate(), CalendarDate.of(base));
+    Assertions.assertEquals(cdu.getBaseDate(), base,
+        "Difference (ms): " + (base.getTime() - cdu.getBaseDate().getTime()));
+    Assertions.assertEquals(cdu.getBaseCalendarDate(), CalendarDate.of(base),
+        "Difference (ms): " + (CalendarDate.of(base).getMillis() - cdu.getBaseCalendarDate().getMillis()));
   }
 
-  // @Test
-  public void testCoords() {
+  // @ParameterizedTest(name = "{0}: {2}")
+  @MethodSource("params")
+  public void testCoords(String categoryParam, String calendarParam, String datestringParam) {
+    this.category = categoryParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     boolean test = false;
     testCoords("days", test);
     testCoords("hours", test);
@@ -147,8 +156,12 @@ public class TestCalendarDateUnit {
     }
   }
 
-  // @Test
-  public void testCoordsByCalendarField() {
+  // @ParameterizedTest(name = "{0}: {2}")
+  @MethodSource("params")
+  public void testCoordsByCalendarField(String categoryParam, String calendarParam, String datestringParam) {
+    this.category = categoryParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     boolean test = false;
     testCoordsByCalendarField("calendar days", test);
     testCoordsByCalendarField("calendar hours", test);
@@ -175,8 +188,12 @@ public class TestCalendarDateUnit {
     System.out.printf("%n");
   }
 
-  // @Test
-  public void testBig() {
+  // @ParameterizedTest(name = "{0}: {2}")
+  @MethodSource("params")
+  public void testBig(String categoryParam, String calendarParam, String datestringParam) {
+    this.category = categoryParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     CalendarDateUnit cdu = CalendarDateUnit.of(null, "years since 1970-01-01");
     long val = 50 * 1000 * 1000;
     CalendarDate cd = cdu.makeCalendarDate(val);

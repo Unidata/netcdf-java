@@ -1,17 +1,13 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.geotiff;
 
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.apache.commons.io.FileUtils;
-import org.junit.runners.Parameterized;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -33,21 +29,22 @@ import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * GeotiffWriter writing geotiffs
  *
  * @author caron
  * @since 7/31/2014
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGeoTiffWriter {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}-{3}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -80,16 +77,17 @@ public class TestGeoTiffWriter {
   private FeatureType type;
   private boolean greyscale;
 
-  public TestGeoTiffWriter(String filename, FeatureType type, String field, boolean greyscale) {
+
+
+  @ParameterizedTest(name = "{0}-{3}")
+  @MethodSource("getTestParameters")
+  public void testWriteCoverage(String filename, FeatureType type, String field, boolean greyscale)
+      throws IOException, InvalidRangeException {
     this.filename = filename;
     this.type = type;
     this.field = field;
     this.greyscale = greyscale;
-  }
-
-  @Test
-  public void testWriteCoverage() throws IOException, InvalidRangeException {
-    String gridOut = tempFolder.newFile().getAbsolutePath();
+    String gridOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     logger.debug("geotiff read grid {} ({}) from {} write {} greyscale {}", field, type, filename, gridOut, greyscale);
 
     Array dtArray;
@@ -137,62 +135,62 @@ public class TestGeoTiffWriter {
       logger.debug("{}", geotiff.showInfo());
 
       IFDEntry photoTag = geotiff.findTag(Tag.PhotometricInterpretation);
-      Assert.assertNotNull(photoTag);
-      Assert.assertEquals(1, photoTag.count);
-      Assert.assertEquals(1, photoTag.value[0]);
+      Assertions.assertNotNull(photoTag);
+      Assertions.assertEquals(1, photoTag.count);
+      Assertions.assertEquals(1, photoTag.value[0]);
 
       if (!greyscale) {
         IFDEntry sMinTag = geotiff.findTag(Tag.SMinSampleValue);
-        Assert.assertNotNull(sMinTag);
-        Assert.assertEquals(1, sMinTag.count);
+        Assertions.assertNotNull(sMinTag);
+        Assertions.assertEquals(1, sMinTag.count);
         // In the Writer, the min/max values are cast to floats before encoding
-        Assert.assertEquals(minmax.min, (float) sMinTag.valueD[0], 0.0);
+        Assertions.assertEquals(minmax.min, (float) sMinTag.valueD[0], 0.0);
 
         IFDEntry sMaxTag = geotiff.findTag(Tag.SMaxSampleValue);
-        Assert.assertNotNull(sMaxTag);
-        Assert.assertEquals(1, sMaxTag.count);
-        Assert.assertEquals(minmax.max, (float) sMaxTag.valueD[0], 0.0);
+        Assertions.assertNotNull(sMaxTag);
+        Assertions.assertEquals(1, sMaxTag.count);
+        Assertions.assertEquals(minmax.max, (float) sMaxTag.valueD[0], 0.0);
 
         IFDEntry noDataTag = geotiff.findTag(Tag.GDALNoData);
         // Technically, it would be ambiguous what was intended due to the
         // backwards compatibility shim, so FLOATS still get NoData tags.
-        Assert.assertNotNull(noDataTag);
-        Assert.assertEquals(String.valueOf(missingVal), noDataTag.valueS);
+        Assertions.assertNotNull(noDataTag);
+        Assertions.assertEquals(String.valueOf(missingVal), noDataTag.valueS);
 
         // Right now, this is the only case where the SampleFormat tag is written.
         // There is no reason why this has to be the case.
         IFDEntry sTypeTag = geotiff.findTag(Tag.SampleFormat);
-        Assert.assertNotNull(sTypeTag);
-        Assert.assertEquals(expectedSampleFormat, sTypeTag.value[0]);
+        Assertions.assertNotNull(sTypeTag);
+        Assertions.assertEquals(expectedSampleFormat, sTypeTag.value[0]);
       } else {
         IFDEntry sMinTag = geotiff.findTag(Tag.SMinSampleValue);
-        Assert.assertNull(sMinTag);
+        Assertions.assertNull(sMinTag);
 
         IFDEntry sMaxTag = geotiff.findTag(Tag.SMaxSampleValue);
-        Assert.assertNull(sMaxTag);
+        Assertions.assertNull(sMaxTag);
 
         IFDEntry noDataTag = geotiff.findTag(Tag.GDALNoData);
-        Assert.assertNull(noDataTag);
+        Assertions.assertNull(noDataTag);
       }
 
       IFDEntry sSizeTag = geotiff.findTag(Tag.BitsPerSample);
-      Assert.assertNotNull(sSizeTag);
-      Assert.assertEquals(expectedFieldType.size * 8, sSizeTag.value[0]);
+      Assertions.assertNotNull(sSizeTag);
+      Assertions.assertEquals(expectedFieldType.size * 8, sSizeTag.value[0]);
 
-      String gridOut2 = tempFolder.newFile().getAbsolutePath();
+      String gridOut2 = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
       logger.debug("geotiff2 read coverage {} write {} greyscale {}", filename, gridOut2, greyscale);
 
       GeoReferencedArray covArray;
       try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
         assert cc != null;
         CoverageCollection gcd = cc.findCoverageDataset(type);
-        Assert.assertNotNull(type.toString(), gcd);
+        Assertions.assertNotNull(gcd, type.toString());
 
         int pos = field.indexOf("/");
         String covName = (pos > 0) ? field.substring(pos + 1) : field;
 
         Coverage coverage = gcd.findCoverage(covName);
-        Assert.assertNotNull(covName, coverage);
+        Assertions.assertNotNull(coverage, covName);
         CoverageCoordAxis1D z = (CoverageCoordAxis1D) coverage.getCoordSys().getZAxis();
         SubsetParams params = new SubsetParams().set(SubsetParams.timePresent, true);
         if (z != null)

@@ -1,14 +1,13 @@
 /*
- * Copyright (c) 1998-2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.ncml;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.ArrayInt;
@@ -24,14 +23,14 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
 /** Test netcdf dataset in the JUnit framework. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNcMLStrides {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   NetcdfFile ncfile = null;
   String location = "file:" + TestDir.cdmUnitTestDir + "agg/strides/strides.ncml";
 
-  @Before
+  @BeforeEach
   public void set_up() {
     try {
       ncfile = NcMLReader.readNcML(location, null);
@@ -44,7 +43,7 @@ public class TestNcMLStrides {
     }
   }
 
-  @After
+  @AfterEach
   public void tearDown() throws IOException {
     ncfile.close();
   }

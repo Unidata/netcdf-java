@@ -1,11 +1,16 @@
+/*
+ * Copyright (c) 2023-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.ma2;
 
 import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -76,7 +81,7 @@ public class TestReadArrayStructure {
     }
   }
 
-  @Ignore("Fails because of ArrayStructure::extractMemberArray not handling vlens correctly")
+  @Disabled("Fails because of ArrayStructure::extractMemberArray not handling vlens correctly")
   @Test
   public void shouldExtractMemberArrayForVlenMember() throws IOException {
     final String filename = testDir + "test_vlen3.nc";
@@ -96,7 +101,7 @@ public class TestReadArrayStructure {
     }
   }
 
-  @Ignore("Fails because of ArrayStructure::extractMemberArray not handling vlens correctly")
+  @Disabled("Fails because of ArrayStructure::extractMemberArray not handling vlens correctly")
   @Test
   public void shouldExtractMemberArrayForVlenMember2() throws IOException {
     final String filename = testDir + "test_vlen4.nc";

@@ -1,41 +1,47 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.unidata.io;
 
 import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.Before;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.unidata.io.RandomAccessFile.CacheState;
+
+import java.io.File;
 
 public class TestRandomAccessFileCache {
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   private static RandomAccessFile testFile;
   private static final String TEST_FILE_PATH = "src/test/data/preserveLineEndings/testUTF8.txt";
 
-  @BeforeClass
+  @BeforeAll
   public static void enableCache() {
     RandomAccessFile.enableDefaultGlobalFileCache();
   }
 
-  @AfterClass
+  @AfterAll
   public static void shutdownCache() {
     RandomAccessFile.setGlobalFileCache(null);
   }
 
-  @Before
+  @BeforeEach
   public void setUpTestFile() throws IOException {
     testFile = RandomAccessFile.acquire(TEST_FILE_PATH);
   }
 
-  @After
+  @AfterEach
   public void cleanUpTestFile() throws IOException {
     testFile.close();
   }
@@ -85,7 +91,8 @@ public class TestRandomAccessFileCache {
 
   @Test
   public void shouldReturnNotInCacheForNewRaf() throws IOException {
-    final RandomAccessFile raf = new RandomAccessFile(tempFolder.newFile().getAbsolutePath(), "r", 0);
+    final RandomAccessFile raf =
+        new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "r", 0);
     assertThat(raf.getCacheState()).isEqualTo(CacheState.NOT_IN_CACHE);
   }
 }

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.ui.prefs;
 
 import java.awt.Dimension;
@@ -11,23 +16,21 @@ import java.beans.PropertyDescriptor;
 import java.io.IOException;
 import java.lang.reflect.Method;
 import javax.swing.JFrame;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.util.prefs.PreferencesExt;
 import ucar.util.prefs.XMLStore;
+
+import java.io.File;
 
 /**
  * Test {@link BeanTable}
  */
-@RunWith(JUnit4.class)
 public class TestBeanTable {
 
-  @ClassRule
-  public static TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   static {
     System.setProperty("java.util.prefs.PreferencesFactory", "ucar.util.prefs.PreferencesExtFactory");
@@ -36,10 +39,10 @@ public class TestBeanTable {
   private static XMLStore xstore;
   private static PreferencesExt store = null;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() {
     try {
-      xstore = XMLStore.createFromFile(tempFolder.newFile().getAbsolutePath(), null);
+      xstore = XMLStore.createFromFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), null);
     } catch (java.io.IOException e) {
     }
     store = xstore.getPreferences();

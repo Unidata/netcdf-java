@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 2021 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2021-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.filter;
 
 import com.google.common.primitives.Ints;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.io.RandomAccessFile;
 
 import java.io.IOException;
@@ -24,7 +24,7 @@ public class TestFilters {
 
   private static byte[] decoded_data;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException {
     decoded_data = readAsByteArray("raw_data");
   }

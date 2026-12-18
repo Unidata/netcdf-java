@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.dataset;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.ArrayDouble;
@@ -40,7 +39,7 @@ import java.util.List;
  *
  * @author caron
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestTransforms {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -340,18 +339,18 @@ public class TestTransforms {
   private void testCoverage(String endpoint, String covName) throws IOException {
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
 
       HorizCoordSys hcs = gds.getHorizCoordSys();
-      Assert.assertNotNull(endpoint, hcs);
-      Assert.assertTrue(endpoint, !hcs.isProjection());
-      Assert.assertNull(endpoint, hcs.getTransform());
+      Assertions.assertNotNull(hcs, endpoint);
+      Assertions.assertTrue(!hcs.isProjection(), endpoint);
+      Assertions.assertNull(hcs.getTransform(), endpoint);
 
       Coverage cover = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
     }
   }
 

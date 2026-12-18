@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2020 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -13,12 +13,11 @@ import java.net.URISyntaxException;
 import java.net.URL;
 import java.nio.file.Paths;
 import java.util.Formatter;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import software.amazon.awssdk.profiles.ProfileFileSystemSetting;
@@ -40,7 +39,7 @@ import ucar.nc2.util.IO;
 import ucar.unidata.util.test.category.NeedsExternalResource;
 import ucar.unidata.util.test.category.NeedsUcarNetwork;
 
-@Category(NeedsExternalResource.class)
+@NeedsExternalResource
 public class TestS3Read {
 
   private static final Logger logger = LoggerFactory.getLogger(TestS3Read.class);
@@ -78,7 +77,7 @@ public class TestS3Read {
   private static String credentialsFileGoodDefault = null;
   private static String credentialsFileBadDefault = null;
 
-  @BeforeClass
+  @BeforeAll
   public static void setup() throws URISyntaxException, IOException {
     URL credFileGoodDefaultResource =
         TestS3Read.class.getClassLoader().getResource(CUSTOM_AWS_SHARED_CREDENTIALS_FILE_GOOD_DEFAULT);
@@ -212,16 +211,17 @@ public class TestS3Read {
     }
   }
 
-  @Test(expected = software.amazon.awssdk.services.s3.model.S3Exception.class)
-  public void awsProfileSharedCredsBadDefault() throws IOException {
+  @Test
+  public void awsProfileSharedCredsBadDefault() {
     // point to a shared credentials file with a bad default region (i.e. GOES-16 does not exist in the Asia Pacific
     // (Mumbai) region
     System.setProperty(AWS_SHARED_CREDENTIALS_FILE_PROP, credentialsFileBadDefault);
-    try (NetcdfFile ncfile = NetcdfFiles.open(AWS_G16_S3_URI_FULL)) {
-      assertThat(ncfile).isNotNull();
-    } finally {
-      System.clearProperty(AWS_SHARED_CREDENTIALS_FILE_PROP);
-    }
+    org.junit.jupiter.api.Assertions.assertThrows(software.amazon.awssdk.services.s3.model.S3Exception.class, () -> {
+      try (NetcdfFile ncfile = NetcdfFiles.open(AWS_G16_S3_URI_FULL)) {
+        assertThat(ncfile).isNotNull();
+      }
+    });
+    System.clearProperty(AWS_SHARED_CREDENTIALS_FILE_PROP);
   }
 
   @Test
@@ -237,17 +237,18 @@ public class TestS3Read {
     }
   }
 
-  @Test(expected = software.amazon.awssdk.services.s3.model.S3Exception.class)
-  public void awsProfileSharedCredsGoodDefaultBadProfileName() throws IOException {
+  @Test
+  public void awsProfileSharedCredsGoodDefaultBadProfileName() {
     // point to a shared credentials file with a good default region but use a profile that uses a bad region (one
     // without goes16 data)
     System.setProperty(AWS_SHARED_CREDENTIALS_FILE_PROP, credentialsFileBadDefault);
     String cdmS3Uri = String.format("cdms3://%s@aws/noaa-goes16?", BAD_PROFILE_NAME) + COMMON_G16_KEY;
-    try (NetcdfFile ncfile = NetcdfFiles.open(cdmS3Uri)) {
-      assertThat(ncfile).isNotNull();
-    } finally {
-      System.clearProperty(AWS_SHARED_CREDENTIALS_FILE_PROP);
-    }
+    org.junit.jupiter.api.Assertions.assertThrows(software.amazon.awssdk.services.s3.model.S3Exception.class, () -> {
+      try (NetcdfFile ncfile = NetcdfFiles.open(cdmS3Uri)) {
+        assertThat(ncfile).isNotNull();
+      }
+    });
+    System.clearProperty(AWS_SHARED_CREDENTIALS_FILE_PROP);
   }
 
   @Test
@@ -326,7 +327,7 @@ public class TestS3Read {
    *
    * @throws IOException Error accessing object store
    */
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void osdcFullReadFile() throws IOException {
     try (NetcdfFile ncfile = NetcdfFiles.open(OSDC_G16_S3_URI)) {
@@ -334,7 +335,7 @@ public class TestS3Read {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void osdcFullReadDataset() throws IOException {
     try (NetcdfDataset ncd = NetcdfDatasets.openDataset(OSDC_G16_S3_URI)) {
@@ -342,7 +343,7 @@ public class TestS3Read {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void osdcPartialReadFile() throws IOException, InvalidRangeException {
     try (NetcdfFile ncfile = NetcdfFiles.open(OSDC_G16_S3_URI)) {
@@ -350,7 +351,7 @@ public class TestS3Read {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void osdcPartialReadDataset() throws IOException, InvalidRangeException {
     try (NetcdfDataset ncd = NetcdfDatasets.openDataset(OSDC_G16_S3_URI)) {
@@ -358,7 +359,7 @@ public class TestS3Read {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void osdcPartialReadAquireFile() throws IOException, InvalidRangeException {
     DatasetUrl durl = DatasetUrl.findDatasetUrl(OSDC_G16_S3_URI);
@@ -367,7 +368,7 @@ public class TestS3Read {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void osdcPartialReadAquireDataset() throws IOException, InvalidRangeException {
     DatasetUrl durl = DatasetUrl.findDatasetUrl(OSDC_G16_S3_URI);
@@ -376,7 +377,7 @@ public class TestS3Read {
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void compareStores() throws IOException {
     System.setProperty(S3TestsCommon.AWS_REGION_PROP_NAME, S3TestsCommon.AWS_G16_REGION);
@@ -385,15 +386,15 @@ public class TestS3Read {
         NetcdfFile aws = NetcdfFiles.open(AWS_G16_S3_URI_FULL)) {
       Formatter f = new Formatter();
       CompareNetcdf2 comparer = new CompareNetcdf2(f, false, false, true);
-      Assert.assertTrue("Compare AWS S3 Object to GCS Object.", comparer.compare(aws, gcs));
-      Assert.assertTrue("Compare AWS S3 Object to OSDC Object.", comparer.compare(aws, osdc));
-      Assert.assertTrue("Compare OSDC Object to GCS Object.", comparer.compare(osdc, gcs));
+      Assertions.assertTrue(comparer.compare(aws, gcs), "Compare AWS S3 Object to GCS Object.");
+      Assertions.assertTrue(comparer.compare(aws, osdc), "Compare AWS S3 Object to OSDC Object.");
+      Assertions.assertTrue(comparer.compare(osdc, gcs), "Compare OSDC Object to GCS Object.");
     } finally {
       System.clearProperty(S3TestsCommon.AWS_REGION_PROP_NAME);
     }
   }
 
-  @Ignore("Failing due to expired certificate on OSDC")
+  @Disabled("Failing due to expired certificate on OSDC")
   @Test
   public void compareAgainstLocal() throws IOException {
     System.setProperty(S3TestsCommon.AWS_REGION_PROP_NAME, S3TestsCommon.AWS_G16_REGION);
@@ -404,9 +405,9 @@ public class TestS3Read {
       Formatter f = new Formatter();
       CompareNetcdf2 comparer = new CompareNetcdf2(f, false, false, true);
       // Indirectly verify some of the S3RandomAccessFile reading logic
-      Assert.assertTrue("Compare local file read to AWS S3 Object store read.", comparer.compare(local, aws));
-      Assert.assertTrue("Compare local file read to GCS Object store read.", comparer.compare(local, gcs));
-      Assert.assertTrue("Compare local file read to OSDC Object store read.", comparer.compare(local, osdc));
+      Assertions.assertTrue(comparer.compare(local, aws), "Compare local file read to AWS S3 Object store read.");
+      Assertions.assertTrue(comparer.compare(local, gcs), "Compare local file read to GCS Object store read.");
+      Assertions.assertTrue(comparer.compare(local, osdc), "Compare local file read to OSDC Object store read.");
     } finally {
       System.clearProperty(S3TestsCommon.AWS_REGION_PROP_NAME);
     }
@@ -422,7 +423,7 @@ public class TestS3Read {
    * @throws IOException Error accessing object store
    */
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void ncarFullReadFile() throws IOException {
     try (NetcdfFile ncfile = NetcdfFiles.open(NCAR_G16_S3_URI)) {
       testFullReadGoes16S3(ncfile);
@@ -430,7 +431,7 @@ public class TestS3Read {
   }
 
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void ncarFullReadDataset() throws IOException {
     try (NetcdfDataset ncd = NetcdfDatasets.openDataset(NCAR_G16_S3_URI)) {
       testFullReadGoes16S3(ncd);
@@ -438,7 +439,7 @@ public class TestS3Read {
   }
 
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void ncarPartialReadFile() throws IOException, InvalidRangeException {
     try (NetcdfFile ncfile = NetcdfFiles.open(NCAR_G16_S3_URI)) {
       testPartialReadGoes16S3(ncfile);
@@ -446,7 +447,7 @@ public class TestS3Read {
   }
 
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void ncarPartialReadDataset() throws IOException, InvalidRangeException {
     try (NetcdfDataset ncd = NetcdfDatasets.openDataset(NCAR_G16_S3_URI)) {
       testPartialReadGoes16S3(ncd);
@@ -454,7 +455,7 @@ public class TestS3Read {
   }
 
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void ncarPartialReadAquireFile() throws IOException, InvalidRangeException {
     DatasetUrl durl = DatasetUrl.findDatasetUrl(NCAR_G16_S3_URI);
     try (NetcdfFile ncf = NetcdfDatasets.acquireFile(durl, null)) {
@@ -463,7 +464,7 @@ public class TestS3Read {
   }
 
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void ncarPartialReadAquireDataset() throws IOException, InvalidRangeException {
     DatasetUrl durl = DatasetUrl.findDatasetUrl(NCAR_G16_S3_URI);
     try (NetcdfDataset ncd = NetcdfDatasets.acquireDataset(durl, null)) {
@@ -472,7 +473,7 @@ public class TestS3Read {
   }
 
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void testActiveScaleWithCredsS3() throws IOException {
     String host = "stratus.ucar.edu";
     String bucket = "unidata-netcdf-zarr-testing";
@@ -486,7 +487,7 @@ public class TestS3Read {
   }
 
   @Test
-  @Category(NeedsUcarNetwork.class)
+  @NeedsUcarNetwork
   public void testActiveScaleS3() throws IOException {
     // do not need credentials to run this one, just access to the internal ucar network.
     String host = "stratus.ucar.edu";
@@ -500,7 +501,7 @@ public class TestS3Read {
     }
   }
 
-  @AfterClass
+  @AfterAll
   public static void resetCdmS3Client() {
     // re-enable the CdmS3Cache
     CdmS3Client.enableCache(true);
@@ -531,7 +532,7 @@ public class TestS3Read {
   public <T extends NetcdfFile> void testG16RadVar(T nc) throws IOException {
     // find variable "Rad"
     Variable radiance = nc.findVariable("Rad");
-    Assert.assertNotNull(radiance);
+    Assertions.assertNotNull(radiance);
 
     // read full array
     Array array = radiance.read();
@@ -546,7 +547,7 @@ public class TestS3Read {
   public <T extends NetcdfFile> void testPartialReadGoes16S3(T nc) throws InvalidRangeException, IOException {
     // find variable "Rad"
     Variable radiance = nc.findVariable("Rad");
-    Assert.assertNotNull(radiance);
+    Assertions.assertNotNull(radiance);
 
     // read part of the array
     Section section = new Section("(100:200:2,10:20:1)");

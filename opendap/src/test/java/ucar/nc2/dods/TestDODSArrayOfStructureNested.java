@@ -1,12 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dods;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -38,14 +38,14 @@ public class TestDODSArrayOfStructureNested {
 
   private static DODSNetcdfFile dodsfile;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws Exception {
     DODSNetcdfFile.setPreload(false);
     dodsfile = TestDODSRead.open("test.53");
     DODSNetcdfFile.setPreload(true);
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws Exception {
     dodsfile.close();
   }

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.filesystem;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -11,32 +16,29 @@ import java.nio.file.Paths;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.experimental.runners.Enclosed;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
-@RunWith(Enclosed.class)
 public class TestMFileOS7 {
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
-  @RunWith(Parameterized.class)
-  public static class TestMFileOS7Parameterized {
+  @Nested
+  @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+  class TestMFileOS7Parameterized {
 
-    @Parameterized.Parameters(name = "{0}")
-    public static List<Integer> getTestParameters() {
+    public List<Integer> getTestParameters() {
       return Arrays.asList(0, 1, 60000, 100000);
     }
 
-    @Parameterized.Parameter()
-    public int expectedSize;
-
-    @Test
-    public void shouldWriteFileToStream() throws IOException {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldWriteFileToStream(int expectedSize) throws IOException {
       final File file = createTemporaryFile(expectedSize);
       final MFileOS7 mFile = new MFileOS7(file.toPath());
       final long length = mFile.getLength();
@@ -48,8 +50,9 @@ public class TestMFileOS7 {
       assertThat(outputStream.toByteArray()).isEqualTo(Files.readAllBytes(file.toPath()));
     }
 
-    @Test
-    public void shouldWritePartialFileToStream() throws IOException {
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("getTestParameters")
+    public void shouldWritePartialFileToStream(int expectedSize) throws IOException {
       final File file = createTemporaryFile(expectedSize);
       final MFileOS7 mFile = new MFileOS7(file.toPath());
       final long length = mFile.getLength();
@@ -76,7 +79,8 @@ public class TestMFileOS7 {
     }
   }
 
-  public static class TestMFileOS7NonParameterized {
+  @Nested
+  class TestMFileOS7NonParameterized {
     @Test
     public void shouldReturnTrueForExistingFile() throws IOException {
       final File file = createTemporaryFile(0);
@@ -109,7 +113,7 @@ public class TestMFileOS7 {
   }
 
   private static File createTemporaryFile(int size) throws IOException {
-    final File tempFile = tempFolder.newFile();
+    final File tempFile = File.createTempFile("temp", null, tempFolder);
 
     byte[] bytes = new byte[size];
     new Random().nextBytes(bytes);

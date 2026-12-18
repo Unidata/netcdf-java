@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 1998-2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.unidata.geoloc;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.geoloc.projection.*;
@@ -22,7 +22,7 @@ public class TestLatLonProjection {
 
   private LatLonProjection p;
 
-  @Before
+  @BeforeEach
   public void setUp() {
     p = new LatLonProjection();
   }
@@ -46,7 +46,7 @@ public class TestLatLonProjection {
       ProjectionRect ma2 = p.latLonToProjBB(llbb);
       LatLonRect p2 = p.projToLatLonBB(ma2);
 
-      Assert.assertTrue(llbb + " => " + ma2 + " => " + p2, llbb.nearlyEquals(p2));
+      Assertions.assertTrue(llbb.nearlyEquals(p2), llbb + " => " + ma2 + " => " + p2);
     }
   }
 
@@ -61,7 +61,7 @@ public class TestLatLonProjection {
       ProjectionRect ma2 = p.latLonToProjBB(llbb);
       LatLonRect p2 = p.projToLatLonBB(ma2);
 
-      Assert.assertTrue(llbb + " => " + ma2 + " => " + p2, llbb.nearlyEquals(p2));
+      Assertions.assertTrue(llbb.nearlyEquals(p2), llbb + " => " + ma2 + " => " + p2);
     }
   }
 
@@ -77,8 +77,8 @@ public class TestLatLonProjection {
   public LatLonRect testIntersection(LatLonRect bbox, LatLonRect bbox2) {
     LatLonRect result = bbox.intersect(bbox2);
     if (result != null)
-      Assert.assertEquals("bbox= " + bbox.toString2() + "\nbbox2= " + bbox2.toString2() + "\nintersect= "
-          + (result == null ? "null" : result.toString2()), bbox.intersect(bbox2), bbox2.intersect(bbox));
+      Assertions.assertEquals(bbox.intersect(bbox2), bbox2.intersect(bbox), "bbox= " + bbox.toString2() + "\nbbox2= "
+          + bbox2.toString2() + "\nintersect= " + (result == null ? "null" : result.toString2()));
     return result;
   }
 
@@ -117,50 +117,50 @@ public class TestLatLonProjection {
     // --------
     bbox = testExtend(new LatLonRect(LatLonPoint.create(-81.0, 30.0), LatLonPoint.create(-60.0, 120.0)),
         new LatLonRect(LatLonPoint.create(-81.0, -10.0), LatLonPoint.create(-60.0, 55.0)));
-    Assert.assertEquals(bbox.toString2(), 130.0, bbox.getWidth(), 0.01);
-    Assert.assertFalse(bbox.toString2(), bbox.crossDateline());
+    Assertions.assertEquals(130.0, bbox.getWidth(), 0.01, bbox.toString2());
+    Assertions.assertFalse(bbox.crossDateline(), bbox.toString2());
 
     // ---------
     // ----
     bbox = testExtend(new LatLonRect(LatLonPoint.create(-81.0, -200.0), LatLonPoint.create(-60.0, -100.0)),
         new LatLonRect(LatLonPoint.create(-81.0, 177.0), LatLonPoint.create(-60.0, 200.0)));
-    Assert.assertEquals(bbox.toString2(), 100.0, bbox.getWidth(), 0.01);
-    Assert.assertTrue(bbox.toString2(), bbox.crossDateline());
+    Assertions.assertEquals(100.0, bbox.getWidth(), 0.01, bbox.toString2());
+    Assertions.assertTrue(bbox.crossDateline(), bbox.toString2());
 
     // ---------
     // --------------
     bbox = testExtend(new LatLonRect(LatLonPoint.create(-81.0, -200.0), LatLonPoint.create(-60.0, -100.0)),
         new LatLonRect(LatLonPoint.create(-81.0, -150.0), LatLonPoint.create(-60.0, 200.0)));
-    Assert.assertEquals(bbox.toString2(), 360.0, bbox.getWidth(), 0.01);
-    Assert.assertFalse(bbox.toString2(), bbox.crossDateline());
+    Assertions.assertEquals(360.0, bbox.getWidth(), 0.01, bbox.toString2());
+    Assertions.assertFalse(bbox.crossDateline(), bbox.toString2());
 
     // -------
     // ---------
     bbox = testExtend(new LatLonRect(LatLonPoint.create(-81.0, -180.0), LatLonPoint.create(-60.0, 135.0)),
         new LatLonRect(LatLonPoint.create(-81.0, 135.0), LatLonPoint.create(-60.0, 180.0)));
-    Assert.assertEquals(bbox.toString2(), 360.0, bbox.getWidth(), 0.01);
-    Assert.assertFalse(bbox.toString2(), bbox.crossDateline());
+    Assertions.assertEquals(360.0, bbox.getWidth(), 0.01, bbox.toString2());
+    Assertions.assertFalse(bbox.crossDateline(), bbox.toString2());
 
     // ------
     // ------
     bbox = testExtend(new LatLonRect(LatLonPoint.create(-81.0, -180.0), LatLonPoint.create(-60.0, 0.0)),
         new LatLonRect(LatLonPoint.create(-81.0, 135.0), LatLonPoint.create(-60.0, 160.0)));
-    Assert.assertEquals(bbox.toString2(), 225.0, bbox.getWidth(), 0.01);
-    Assert.assertTrue(bbox.toString2(), bbox.crossDateline());
+    Assertions.assertEquals(225.0, bbox.getWidth(), 0.01, bbox.toString2());
+    Assertions.assertTrue(bbox.crossDateline(), bbox.toString2());
 
     // ---------
     // ------
     bbox = testExtend(new LatLonRect(LatLonPoint.create(-81.0, -180.0), LatLonPoint.create(-60.0, 0.0)),
         new LatLonRect(LatLonPoint.create(-81.0, 135.0), LatLonPoint.create(-60.0, 180.0)));
-    Assert.assertEquals(bbox.toString2(), 225.0, bbox.getWidth(), 0.01);
-    Assert.assertTrue(bbox.toString2(), bbox.crossDateline());
+    Assertions.assertEquals(225.0, bbox.getWidth(), 0.01, bbox.toString2());
+    Assertions.assertTrue(bbox.crossDateline(), bbox.toString2());
 
     // ---------
     // ------
     bbox = testExtend(new LatLonRect(LatLonPoint.create(-81.0, 135.0), LatLonPoint.create(-60.0, 180.0)),
         new LatLonRect(LatLonPoint.create(-81.0, -180.0), LatLonPoint.create(-60.0, 0.0)));
-    Assert.assertEquals(bbox.toString2(), 225.0, bbox.getWidth(), 0.01);
-    Assert.assertTrue(bbox.toString2(), bbox.crossDateline());
+    Assertions.assertEquals(225.0, bbox.getWidth(), 0.01, bbox.toString2());
+    Assertions.assertTrue(bbox.crossDateline(), bbox.toString2());
   }
 
 }

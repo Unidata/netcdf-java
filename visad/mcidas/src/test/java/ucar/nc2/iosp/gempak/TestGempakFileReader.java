@@ -1,25 +1,29 @@
+/*
+ * Copyright (c) 2023-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.iosp.gempak;
 
 import static com.google.common.truth.Truth.assertThat;
 
 import java.io.File;
 import java.io.IOException;
-import org.junit.Before;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.NetcdfFile;
 import ucar.unidata.io.RandomAccessFile;
 
 public class TestGempakFileReader {
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
   GempakStationFileIOSP gempakStationFileIOSP;
 
-  @Before
+  @BeforeEach
   public void createGempakIosp() throws IOException {
-    final File tempFile = tempFolder.newFile();
+    final File tempFile = File.createTempFile("temp", null, tempFolder);
     final RandomAccessFile randomAccessFile = new RandomAccessFile(tempFile.getAbsolutePath(), "r");
 
     gempakStationFileIOSP = new GempakSurfaceIOSP();

@@ -1,19 +1,20 @@
+/*
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.grib.grib2;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import java.io.IOException;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
-
 import ucar.nc2.grib.coord.TimeCoordIntvDateValue;
 import ucar.nc2.grib.grib2.table.Grib2Tables;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-@RunWith(JUnit4.class)
 public class TestPds8 {
-  @Before
+  @BeforeEach
   public void openTestFile() throws IOException {
     String testfile = "../grib/src/test/data/index/example_pds_8_quirks.grib2.gbx9";
 

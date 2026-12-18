@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2012-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.time;
 
-import static org.junit.Assert.assertEquals;
-import org.junit.Test;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.time.CalendarPeriod.Field;
@@ -66,7 +71,7 @@ public class TestCalendarDate {
   private void assertAddReturnsExpectedDate(String baseDate, double value, Field units, String expectedResult) {
     CalendarDate base = CalendarDateFormatter.isoStringToCalendarDate(Calendar.gregorian, baseDate);
     CalendarDate result = base.add(value, units);
-    assertEquals(units.toString(), expectedResult, CalendarDateFormatter.toDateTimeStringISO(result));
+    assertEquals(expectedResult, CalendarDateFormatter.toDateTimeStringISO(result), units.toString());
   }
 
 }

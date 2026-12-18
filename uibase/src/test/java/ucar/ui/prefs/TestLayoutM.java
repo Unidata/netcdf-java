@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.ui.prefs;
 
 import java.awt.Dimension;
@@ -8,7 +13,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ui.prefs.LayoutM.Constraint;
 
 public class TestLayoutM {

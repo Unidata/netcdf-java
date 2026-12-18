@@ -1,8 +1,13 @@
+/*
+ * Copyright (c) 2020-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package tests.writingiosp;
 
 import examples.writingiosp.OtherClassesIospTutorial;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.Dimension;
 import ucar.nc2.Group;
@@ -21,7 +26,7 @@ public class TestOtherClassesIospTutorial {
   private static Variable varShort;
   private static Variable varDouble;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpTest() throws IOException {
     raf = RandomAccessFile.acquire(testFilePath);
     Group.Builder rootGroup = Group.builder();

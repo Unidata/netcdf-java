@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.inventory;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -8,7 +13,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.ArrayList;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.util.test.TestDir;
 
 public class TestMControllers {

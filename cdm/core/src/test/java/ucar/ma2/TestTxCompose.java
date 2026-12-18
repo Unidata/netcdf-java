@@ -1,22 +1,20 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
 /** Test ma2 get/put methods in the JUnit framework. */
 
-public class TestTxCompose extends TestCase {
+public class TestTxCompose {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestTxCompose(String name) {
-    super(name);
-  }
 
   int m = 4, n = 3, p = 2;
   int[] sA = {m, n, p};
@@ -31,6 +29,7 @@ public class TestTxCompose extends TestCase {
   int m2 = 3;
   int mlen = (m2 - m1 + 1);
 
+  @BeforeEach
   public void setUp() {
     Index ima = A.getIndex();
 
@@ -48,13 +47,14 @@ public class TestTxCompose extends TestCase {
       Range[] ranges = {new Range(m1, m2), null, null};
       secA = (ArrayDouble) A.section(new Section(m1 + ":" + m2 + ",:,:").getRanges());
     } catch (InvalidRangeException e) {
-      fail("testMAsection failed == " + e);
+      Assertions.fail("testMAsection failed == " + e);
       return;
     }
 
   }
 
 
+  @Test
   public void testFlip() {
     ArrayDouble flipA = (ArrayDouble) A.flip(1);
     Index ima = flipA.getIndex();
@@ -73,6 +73,7 @@ public class TestTxCompose extends TestCase {
     System.out.println("testFlip");
   }
 
+  @Test
   public void testTranspose() {
     ArrayDouble trA = (ArrayDouble) A.transpose(0, 1);
     Index ima = trA.getIndex();
@@ -91,6 +92,7 @@ public class TestTxCompose extends TestCase {
     System.out.println("testTranspose");
   }
 
+  @Test
   public void testPermute() {
     ArrayDouble pA = (ArrayDouble) A.permute(new int[] {2, 0, 1});
     Index ima = pA.getIndex();
@@ -109,6 +111,7 @@ public class TestTxCompose extends TestCase {
     System.out.println("testPermute");
   }
 
+  @Test
   public void testCompose() {
     ArrayDouble trA = (ArrayDouble) A.transpose(0, 1);
     ArrayDouble composeA = (ArrayDouble) trA.flip(1);
@@ -128,6 +131,7 @@ public class TestTxCompose extends TestCase {
     System.out.println("testCompose transpose/flip");
   }
 
+  @Test
   public void testCompose2() {
     ArrayDouble flipA = (ArrayDouble) A.flip(1);
     ArrayDouble composeA = (ArrayDouble) flipA.transpose(0, 1);
@@ -147,6 +151,7 @@ public class TestTxCompose extends TestCase {
     System.out.println("testCompose flip/transpose");
   }
 
+  @Test
   public void testCompose3() {
     ArrayDouble secA2;
     int ival = 2;

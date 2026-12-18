@@ -1,9 +1,14 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.simpgeometry;
 
 import java.util.List;
 import java.util.Random;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.ft2.simpgeometry.CFPolygon;
 import ucar.nc2.ft2.simpgeometry.Point;
 import ucar.nc2.ft2.simpgeometry.Polygon;
@@ -24,12 +29,12 @@ public class TestCFPolygon {
   public void testPolygonSingle() {
     CFPolygon polygon = new CFPolygon();
     polygon.addPoint(0.2, 0.05);
-    Assert.assertEquals(0.2, polygon.getPoints().get(0).getX(), delt);
-    Assert.assertEquals(0.05, polygon.getPoints().get(0).getY(), delt);
-    Assert.assertEquals(null, polygon.getNext());
-    Assert.assertEquals(null, polygon.getPrev());
-    Assert.assertEquals(false, polygon.getInteriorRing());
-    Assert.assertEquals(1, polygon.getPoints().size());
+    Assertions.assertEquals(0.2, polygon.getPoints().get(0).getX(), delt);
+    Assertions.assertEquals(0.05, polygon.getPoints().get(0).getY(), delt);
+    Assertions.assertEquals(null, polygon.getNext());
+    Assertions.assertEquals(null, polygon.getPrev());
+    Assertions.assertEquals(false, polygon.getInteriorRing());
+    Assertions.assertEquals(1, polygon.getPoints().size());
   }
 
   @Test
@@ -56,8 +61,8 @@ public class TestCFPolygon {
     List<Point> pts = poly[0].getPoints();
 
     for (int i = 0; i < testsize; i++) {
-      Assert.assertEquals(refX[i], pts.get(i).getX(), delt);
-      Assert.assertEquals(refY[i], pts.get(i).getY(), delt);
+      Assertions.assertEquals(refX[i], pts.get(i).getX(), delt);
+      Assertions.assertEquals(refY[i], pts.get(i).getY(), delt);
     }
 
     /*
@@ -83,7 +88,7 @@ public class TestCFPolygon {
     Polygon cpoly = poly[0];
     int k = 0;
     while (cpoly != null) {
-      Assert.assertEquals(refPoly[k], cpoly);
+      Assertions.assertEquals(refPoly[k], cpoly);
       cpoly = cpoly.getNext();
       k++;
     }
@@ -91,7 +96,7 @@ public class TestCFPolygon {
     cpoly = poly[testsize - 1];
     k = testsize - 1;
     while (cpoly != null) {
-      Assert.assertEquals(refPoly[k], cpoly);
+      Assertions.assertEquals(refPoly[k], cpoly);
       cpoly = cpoly.getPrev();
       k--;
     }
@@ -125,7 +130,7 @@ public class TestCFPolygon {
     Polygon cpoly = poly[0];
     int k = 0;
     while (cpoly != null) {
-      Assert.assertEquals(refPoly[k], cpoly);
+      Assertions.assertEquals(refPoly[k], cpoly);
       cpoly = cpoly.getPrev();
       k++;
     }
@@ -133,7 +138,7 @@ public class TestCFPolygon {
     cpoly = poly[testsize - 1];
     k = testsize - 1;
     while (cpoly != null) {
-      Assert.assertEquals(refPoly[k], cpoly);
+      Assertions.assertEquals(refPoly[k], cpoly);
       cpoly = cpoly.getNext();
       k--;
     }
@@ -144,13 +149,13 @@ public class TestCFPolygon {
     // Test interior ring
     CFPolygon testOut = new CFPolygon();
     testOut.setInteriorRing(true);
-    Assert.assertEquals(testOut.getInteriorRing(), true);
+    Assertions.assertEquals(testOut.getInteriorRing(), true);
   }
 
   @Test
   public void testEmptyPolygon() {
     CFPolygon empty = new CFPolygon();
-    Assert.assertEquals(null, empty.getData());
-    Assert.assertEquals(0, empty.getPoints().size());
+    Assertions.assertEquals(null, empty.getData());
+    Assertions.assertEquals(0, empty.getPoints().size());
   }
 }

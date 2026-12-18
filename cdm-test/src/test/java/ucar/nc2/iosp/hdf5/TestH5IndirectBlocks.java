@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -10,15 +10,14 @@ import static ucar.unidata.util.test.TestDir.cdmUnitTestDir;
 
 import java.io.IOException;
 import java.util.List;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.Group;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.NetcdfFiles;
 import ucar.nc2.Variable;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5IndirectBlocks {
 
   private final String h5FileWithIndirectBlocks = cdmUnitTestDir + "formats/hdf5/bitplane_imaris/indirect_blocks.ims";

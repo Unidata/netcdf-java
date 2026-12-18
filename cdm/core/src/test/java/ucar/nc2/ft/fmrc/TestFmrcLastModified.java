@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -15,10 +15,9 @@ import java.nio.file.Paths;
 import java.nio.file.attribute.FileTime;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.dt.GridDataset;
 import ucar.nc2.time.CalendarDate;
 
@@ -33,16 +32,16 @@ public class TestFmrcLastModified {
   private static final long OLDER = 1_600_000_000_000L;
   private static final long NEWEST = 1_700_000_000_000L;
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private File dir;
 
-  @Before
+  @BeforeEach
   public void copyCollection() throws IOException {
     // make a copy of the collection files so that we can control the last modified date without touching
     // the actual test files
-    dir = tempFolder.newFolder();
+    dir = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile();
     Files.copy(SRC_DIR.resolve(NCML), dir.toPath().resolve(NCML));
     for (int i = 0; i < FILES.size(); i++) {
       Path copy = Files.copy(SRC_DIR.resolve(FILES.get(i)), dir.toPath().resolve(FILES.get(i)));

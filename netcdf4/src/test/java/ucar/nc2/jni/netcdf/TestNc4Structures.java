@@ -1,13 +1,14 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.jni.netcdf;
 
-import org.junit.*;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -29,25 +30,25 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 5/12/14
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNc4Structures {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   @Test
   public void writeStructure() throws IOException, InvalidRangeException {
     String datasetIn = TestDir.cdmUnitTestDir + "formats/netcdf4/compound/tst_compounds.nc4";
-    String datasetOut = tempFolder.newFile().getAbsolutePath();
+    String datasetOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     writeStructure(datasetIn, datasetOut);
   }
 
@@ -76,7 +77,7 @@ public class TestNc4Structures {
   }
 
   // Demonstrates GitHub issue #296.
-  @Ignore("Resolve issue before we enable this.")
+  @Disabled("Resolve issue before we enable this.")
   @Test
   public void writeStringMember() throws IOException, InvalidRangeException {
     File outFile = File.createTempFile("writeStringMember", ".nc4");
@@ -101,7 +102,7 @@ public class TestNc4Structures {
       // Read the file back in and make sure that what we wrote is what we're getting back.
       try (NetcdfFile ncFileIn = NetcdfFile.open(outFile.getAbsolutePath())) {
         Structure struct = (Structure) ncFileIn.getRootGroup().findVariableLocal("struct");
-        Assert.assertEquals("bar", struct.readScalarString());
+        Assertions.assertEquals("bar", struct.readScalarString());
       }
     } finally {
       outFile.delete();
@@ -112,7 +113,7 @@ public class TestNc4Structures {
   // I did my best to write test code here that SHOULD work when NetcdfFileWriter and Nc4Iosp are fixed, using
   // TestStructureArrayW as a reference. However, failure happens very early in the test, so it's hard to know if
   // the unreached code is 100% correct. It may need to be fixed slightly.
-  @Ignore("Resolve issue before we enable this.")
+  @Disabled("Resolve issue before we enable this.")
   @Test
   public void writeNestedStructure() throws IOException, InvalidRangeException {
     File outFile = File.createTempFile("writeNestedStructure", ".nc4");
@@ -147,7 +148,7 @@ public class TestNc4Structures {
         StructureData innerStructureData = outerStructureData.getScalarStructure("inner");
         int foo = innerStructureData.getScalarInt("foo");
 
-        Assert.assertEquals(42, foo);
+        Assertions.assertEquals(42, foo);
       }
     } finally {
       outFile.delete();
@@ -155,7 +156,7 @@ public class TestNc4Structures {
   }
 
   // Demonstrates GitHub issue #299.
-  @Ignore("Resolve issue before we enable this.")
+  @Disabled("Resolve issue before we enable this.")
   @Test
   public void writeUnlimitedLengthStructure() throws IOException, InvalidRangeException {
     File outFile = File.createTempFile("writeUnlimitedLengthStructure", ".nc4");
@@ -190,7 +191,7 @@ public class TestNc4Structures {
 
         int[] expecteds = new int[] {2, 3, 5, 7, 11};
         int[] actuals = (int[]) fooArray.copyToNDJavaArray();
-        Assert.assertArrayEquals(expecteds, actuals);
+        Assertions.assertArrayEquals(expecteds, actuals);
       }
     } finally {
       outFile.delete();

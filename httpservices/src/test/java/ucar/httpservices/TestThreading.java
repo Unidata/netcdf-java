@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2012. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -34,9 +34,8 @@ package ucar.httpservices;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.DapTestContainer;
@@ -47,7 +46,7 @@ import ucar.unidata.util.test.category.NotPullRequest;
 /**
  * Test interaction of multi-threading with httpservices.
  */
-@Category(NotPullRequest.class)
+@NotPullRequest
 public class TestThreading extends UnitTestCommon {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -195,7 +194,7 @@ public class TestThreading extends UnitTestCommon {
       try {
         try (HTTPMethod m = HTTPFactory.Head(session, this.url)) {
           int status = m.execute();
-          Assert.assertTrue("Bad return code: " + status, (status == 200 || status == 404));
+          Assertions.assertTrue((status == 200 || status == 404), "Bad return code: " + status);
         }
       } catch (Exception e) {
         logger.error("Error {}", new Failure("Index: " + index, e));

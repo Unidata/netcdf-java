@@ -1,10 +1,14 @@
+/*
+ * Copyright (c) 2014-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.featurecollection;
 
 import org.jdom2.JDOMException;
 import org.jdom2.input.SAXBuilder;
 import org.jdom2.output.XMLOutputter;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.filesystem.MFileOS7;
@@ -105,7 +109,7 @@ public class TestFeatureCollectionConfig {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testFeatureCollectionReader() throws IOException, JDOMException {
     File configFile = new File(TestDir.cdmUnitTestDir + "tds/config/fnmoc.xml");
     org.jdom2.Document doc;

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.internal.ncml;
@@ -7,9 +7,9 @@ package ucar.nc2.internal.ncml;
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -29,12 +29,12 @@ public class TestNcmlRenameVar {
   static NetcdfFile ncfile = null;
   static String filename = "file:./" + TestNcmlRead.topDir + "renameVar.xml";
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException {
     ncfile = NcmlReader.readNcml(filename, null, null).build();
   }
 
-  @AfterClass
+  @AfterAll
   public static void tearDown() throws IOException {
     ncfile.close();
   }

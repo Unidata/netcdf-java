@@ -1,10 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ncml;
 
-import junit.framework.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -110,15 +112,12 @@ import java.lang.invoke.MethodHandles;
  * }
  */
 
-public class TestAggUnion extends TestCase {
+public class TestAggUnion {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestAggUnion(String name) {
-    super(name);
-  }
 
   static NetcdfFile ncfile = null;
 
+  @BeforeEach
   public void setUp() throws IOException {
     if (ncfile != null)
       return;
@@ -126,12 +125,14 @@ public class TestAggUnion extends TestCase {
     ncfile = NcMLReader.readNcML(filename, null);
   }
 
+  @AfterEach
   public void tearDown() throws IOException {
     if (ncfile != null)
       ncfile.close();
     ncfile = null;
   }
 
+  @Test
   public void testDataset() {
     Variable v = ncfile.findVariable("ReletiveHumidity");
     assert v instanceof VariableDS;
@@ -156,6 +157,7 @@ public class TestAggUnion extends TestCase {
     assert v.getParentGroup() != org.getParentGroup();
   }
 
+  @Test
   public void testMetadata() {
     logger.debug("TestNested = \n{}", ncfile);
 
@@ -181,6 +183,7 @@ public class TestAggUnion extends TestCase {
     assert timeDim.isUnlimited();
   }
 
+  @Test
   public void testCoordvar() throws IOException {
     Variable lat = ncfile.findVariable("lat");
     assert null != lat;
@@ -215,6 +218,7 @@ public class TestAggUnion extends TestCase {
     Assert2.assertNearlyEquals(dataI.getDoubleNext(), 39.0);
   }
 
+  @Test
   public void testReadData() throws IOException {
     Variable v = ncfile.findVariable("ReletiveHumidity");
     assert null != v;
@@ -258,6 +262,7 @@ public class TestAggUnion extends TestCase {
     assert dataI.getIntNext() == 5;
   }
 
+  @Test
   public void testReadSlice() throws IOException, InvalidRangeException {
     Variable v = ncfile.findVariable("ReletiveHumidity");
     int[] origin = new int[3];
@@ -280,6 +285,7 @@ public class TestAggUnion extends TestCase {
     assert dataI.getIntNext() == 29;
   }
 
+  @Test
   public void testReadSlice2() throws IOException, InvalidRangeException {
     Variable v = ncfile.findVariable("ReletiveHumidity");
     int[] origin = new int[3];
@@ -301,6 +307,7 @@ public class TestAggUnion extends TestCase {
     assert dataI.getIntNext() == 23;
   }
 
+  @Test
   public void testReadDataAlias() throws IOException {
 
     Variable v = ncfile.findVariable("T");

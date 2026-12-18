@@ -1,16 +1,14 @@
 /*
- * Copyright 2012, UCAR/Unidata.
+ * Copyright 2012-2026, UCAR/Unidata.
  * See the LICENSE file for more information.
  */
 
 package dap4.test;
 
 import dap4.core.util.DapConstants;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.NetcdfDataset;
@@ -20,6 +18,9 @@ import java.util.ArrayList;
 import java.util.List;
 import ucar.unidata.util.test.DapTestContainer;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * This Test uses the JUNIT Version 4 parameterized test mechanism.
  * The set of arguments for each test is encapsulated in a class
@@ -27,7 +28,6 @@ import ucar.unidata.util.test.DapTestContainer;
  * tests by adding fields to the TestCase object.
  */
 
-@RunWith(Parameterized.class)
 public class TestConstraints extends DapTestCommon implements Dap4ManifestIF {
 
   //////////////////////////////////////////////////
@@ -86,7 +86,6 @@ public class TestConstraints extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Test Generator
 
-  @Parameterized.Parameters(name = "{index}: {0}")
   public static List<TestCaseCommon> defineTestCases() {
     assert (server != null);
     List<TestCaseCommon> testcases = new ArrayList<>();
@@ -113,21 +112,20 @@ public class TestConstraints extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Constructor(s)
 
-  public TestConstraints(TestCaseCommon tc) {
-    super();
-    this.tc = (TestCase) tc;
-  }
+
 
   //////////////////////////////////////////////////
   // Junit test method(s)
 
-  @Before
+  @BeforeEach
   public void setup() {
     super.setup();
   }
 
-  @Test
-  public void test() throws Exception {
+  @ParameterizedTest(name = "{index}: {0}")
+  @MethodSource("defineTestCases")
+  public void test(TestCaseCommon tcParam) throws Exception {
+    this.tc = (TestCase) tcParam;
     NetcdfDataset ncfile;
     try {
       ncfile = openDataset(tc.url);
@@ -149,7 +147,7 @@ public class TestConstraints extends DapTestCommon implements Dap4ManifestIF {
       try {
         baselinecontent = readfile(tc.baseline);
       } catch (NoSuchFileException nsf) {
-        Assert.fail(tc.name + ": ***Fail: test comparison file not found: " + tc.baseline);
+        Assertions.fail(tc.name + ": ***Fail: test comparison file not found: " + tc.baseline);
       }
     }
     if (props.prop_visual) {
@@ -159,7 +157,7 @@ public class TestConstraints extends DapTestCommon implements Dap4ManifestIF {
     }
     if (!props.prop_baseline && props.prop_diff) { // compare with baseline
       System.err.println("Comparison: vs " + tc.baseline);
-      Assert.assertTrue("*** FAIL", same(getTitle(), baselinecontent, testresult));
+      Assertions.assertTrue(same(getTitle(), baselinecontent, testresult), "*** FAIL");
       System.out.println(tc.name + ": Passed");
     }
   }

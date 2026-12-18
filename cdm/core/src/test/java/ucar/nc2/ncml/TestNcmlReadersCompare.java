@@ -5,7 +5,7 @@
 
 package ucar.nc2.ncml;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 import java.io.File;
 import java.io.FileFilter;
 import java.io.IOException;
@@ -13,9 +13,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Formatter;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -28,12 +26,13 @@ import ucar.nc2.util.CompareNetcdf2;
 import ucar.nc2.util.CompareNetcdf2.ObjFilter;
 import ucar.unidata.util.test.TestDir;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /** Compare NcmlReader and NcmlReaderNew */
-@RunWith(Parameterized.class)
 public class TestNcmlReadersCompare {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() {
     Collection<Object[]> filenames = new ArrayList<>();
     try {
@@ -46,12 +45,12 @@ public class TestNcmlReadersCompare {
 
   private String ncmlLocation;
 
-  public TestNcmlReadersCompare(String filename) {
-    this.ncmlLocation = "file:" + filename;
-  }
 
-  @Test
-  public void compareReaders() {
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareReaders(String filename) {
+    this.ncmlLocation = "file:" + filename;
     logger.info("TestNcmlReaders on {}%n", ncmlLocation);
     System.out.printf("Compare %s%n", ncmlLocation);
     try (NetcdfDataset org = NcMLReader.readNcML(ncmlLocation, null)) {

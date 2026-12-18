@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2014. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -32,13 +32,10 @@
 
 package ucar.nc2.grib.grib1.tables;
 
-import org.junit.*;
+import org.junit.jupiter.api.*;
 import java.io.File;
 import java.io.IOException;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 
-@RunWith(JUnit4.class)
 public class TestGribTables {
 
   @Test

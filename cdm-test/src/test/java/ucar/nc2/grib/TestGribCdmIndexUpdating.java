@@ -5,11 +5,9 @@
 
 package ucar.nc2.grib;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -30,18 +28,18 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test GribCdmIndex scanning
  *
  * @author caron
  * @since 10/15/2014
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCdmIndexUpdating {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -73,11 +71,12 @@ public class TestGribCdmIndexUpdating {
     return result;
   }
 
-  @Parameterized.AfterParam
-  public static void after(String dataDir, String newModel, FeatureCollectionConfig config, String varName, int orgLen,
-      int remLen) {
+  @AfterEach
+  public void after() {
     // cleanup index files created during test for a given parameter input
-    cleanUpIndexFiles(GribCdmIndex.getTopIndexFileFromConfig(config).getPath());
+    if (config != null) {
+      cleanUpIndexFiles(GribCdmIndex.getTopIndexFileFromConfig(config).getPath());
+    }
   }
 
   ///////////////////////////////////////
@@ -89,30 +88,50 @@ public class TestGribCdmIndexUpdating {
   String varName;
   int orgLen, remLen;
 
-  public TestGribCdmIndexUpdating(String dataDir, String newModel, FeatureCollectionConfig config, String varName,
+  
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testRemoveFileFromCollectionAlways(String dataDir, String newModel, FeatureCollectionConfig config, String varName,
       int orgLen, int remLen) throws IOException {
     this.dataDir = dataDir;
-    this.newModel = newModel;
-    this.config = config;
-    this.varName = varName;
-    this.orgLen = orgLen;
-    this.remLen = remLen;
-    GribCdmIndex.updateGribCollection(config, CollectionUpdateType.always, logger);
-    this.indexFile = GribCdmIndex.getTopIndexFileFromConfig(config).getPath();
-  }
-
-  @Test
-  public void testRemoveFileFromCollectionAlways() throws IOException {
+      this.newModel = newModel;
+      this.config = config;
+      this.varName = varName;
+      this.orgLen = orgLen;
+      this.remLen = remLen;
+      GribCdmIndex.updateGribCollection(config, CollectionUpdateType.always, logger);
+      this.indexFile = GribCdmIndex.getTopIndexFileFromConfig(config).getPath();
     testRemoveFileFromCollection(CollectionUpdateType.always, orgLen, remLen);
   }
 
-  @Test
-  public void testRemoveFileFromCollectionTest() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testRemoveFileFromCollectionTest(String dataDir, String newModel, FeatureCollectionConfig config, String varName,
+      int orgLen, int remLen) throws IOException {
+    this.dataDir = dataDir;
+      this.newModel = newModel;
+      this.config = config;
+      this.varName = varName;
+      this.orgLen = orgLen;
+      this.remLen = remLen;
+      GribCdmIndex.updateGribCollection(config, CollectionUpdateType.always, logger);
+      this.indexFile = GribCdmIndex.getTopIndexFileFromConfig(config).getPath();
     testRemoveFileFromCollection(CollectionUpdateType.test, orgLen, remLen);
   }
 
-  @Test
-  public void testRemoveFileFromCollectionTestOnly() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testRemoveFileFromCollectionTestOnly(String dataDir, String newModel, FeatureCollectionConfig config, String varName,
+      int orgLen, int remLen) throws IOException {
+    this.dataDir = dataDir;
+      this.newModel = newModel;
+      this.config = config;
+      this.varName = varName;
+      this.orgLen = orgLen;
+      this.remLen = remLen;
+      GribCdmIndex.updateGribCollection(config, CollectionUpdateType.always, logger);
+      this.indexFile = GribCdmIndex.getTopIndexFileFromConfig(config).getPath();
     testRemoveFileFromCollection(CollectionUpdateType.testIndexOnly, orgLen, orgLen);
   }
 
@@ -152,9 +171,9 @@ public class TestGribCdmIndexUpdating {
         Group g = ncfile.findGroup("TwoD");
         assert g != null;
         Variable v = g.findVariableLocal(varName);
-        Assert.assertNotNull(varName, v);
+        Assertions.assertNotNull(v, varName);
         Dimension dim0 = v.getDimension(0);
-        Assert.assertEquals(v.getFullName(), remLen, dim0.getLength());
+        Assertions.assertEquals(remLen, dim0.getLength(), v.getFullName());
       }
 
       // new file arrives

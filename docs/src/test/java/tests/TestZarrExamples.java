@@ -1,8 +1,13 @@
+/*
+ * Copyright (c) 2021-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package tests;
 
 import examples.ZarrExamples;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.io.FileNotFoundException;
 
@@ -10,7 +15,7 @@ public class TestZarrExamples {
 
   @Test
   public void testReadZarrExample() {
-    Assert.assertThrows(FileNotFoundException.class, () -> {
+    Assertions.assertThrows(FileNotFoundException.class, () -> {
       ZarrExamples.readZarrStores();
     });
   }

@@ -1,12 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package thredds.client.catalog;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.client.catalog.builder.CatalogBuilder;
@@ -22,7 +22,7 @@ public class TestClientCatalogInherit {
   private static final String urlString = "file:" + TestDir.cdmLocalTestDataDir + "thredds/catalog/TestInherit.1.0.xml";
   private Catalog cat;
 
-  @Before
+  @BeforeEach
   public void openCatalog() {
     CatalogBuilder builder = new CatalogBuilder();
     cat = builder.buildFromLocation(urlString, null);
@@ -51,7 +51,7 @@ public class TestClientCatalogInherit {
     assert val.equals("Where have you gone?") : val;
 
     Dataset nest12 = cat.findDatasetByID("nest12");
-    Assert.assertTrue(nest12.hasProperty(new Property("GoodThing", "override")));
+    Assertions.assertTrue(nest12.hasProperty(new Property("GoodThing", "override")));
   }
 
   @Test

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -7,9 +7,8 @@ package ucar.nc2.util.xml;
 
 import java.nio.charset.StandardCharsets;
 import java.text.Normalizer;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.*;
@@ -21,6 +20,8 @@ import java.lang.invoke.MethodHandles;
 import java.nio.charset.Charset;
 import ucar.nc2.write.NetcdfFormatWriter;
 
+import java.io.File;
+
 /** Test using non ascii identifiers with Netcdf3 */
 public class TestUnicode {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -31,8 +32,8 @@ public class TestUnicode {
   static final byte[] MAGIC_HEADER = new byte[] {(byte) 0xad, (byte) 0xec, (byte) 0xce, (byte) 0xda};
   static final byte[] MAGIC_DATA = new byte[] {(byte) 0xab, (byte) 0xec, (byte) 0xce, (byte) 0xba};
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testMagic() throws IOException {
@@ -111,7 +112,7 @@ public class TestUnicode {
     helloGreek = Normalizer.normalize(helloGreek, Normalizer.Form.NFC);
     System.out.println("normalized= " + showString(helloGreek));
 
-    String filename = tempFolder.newFile().getPath();
+    String filename = File.createTempFile("temp", null, tempFolder).getPath();
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     writerb.addDimension(new Dimension(helloGreek, 20));
     writerb.addVariable(helloGreek, DataType.CHAR, helloGreek).addAttribute(new Attribute("units", helloGreek));

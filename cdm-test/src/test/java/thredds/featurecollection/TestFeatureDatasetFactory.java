@@ -1,14 +1,11 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package thredds.featurecollection;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -27,18 +24,18 @@ import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test open FeatureDatasets through FeatureDatasetFactoryManager
  *
  * @author caron
  * @since 9/26/2015.
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestFeatureDatasetFactory {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -54,17 +51,17 @@ public class TestFeatureDatasetFactory {
   String ds;
   FeatureType what;
 
-  public TestFeatureDatasetFactory(String ds, FeatureType what) {
-    this.ds = ds;
-    this.what = what;
-  }
+  
 
-  @Test
-  public void testOpen() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testOpen(String ds, FeatureType what) throws IOException, InvalidRangeException {
+    this.ds = ds;
+      this.what = what;
     System.out.printf("FeatureDatasetFactoryManager.open %s%n", ds);
     Formatter errlog = new Formatter();
     try (FeatureDataset fd = FeatureDatasetFactoryManager.open(what, ds, null, errlog)) {
-      Assert.assertNotNull(errlog.toString() + " " + ds, fd);
+      Assertions.assertNotNull(fd, errlog.toString() + " " + ds);
       if (fd.getFeatureType().isCoverageFeatureType())
         testCoverage(ds);
     }
@@ -76,7 +73,7 @@ public class TestFeatureDatasetFactory {
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
       CoverageCollection gds = cc.findCoverageDataset(what);
-      Assert.assertEquals(what, gds.getCoverageType());
+      Assertions.assertEquals(what, gds.getCoverageType());
     }
   }
 

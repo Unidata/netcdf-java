@@ -4,9 +4,8 @@ package ucar.nc2.ft.coverage;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -28,7 +27,7 @@ import ucar.unidata.util.test.TestDir;
 /**
  * Created by John on 9/11/2015.
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageHorizStride {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -39,11 +38,11 @@ public class TestCoverageHorizStride {
     System.out.printf("Test Dataset %s%n", endpoint);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       CoverageCoordSys csys = cover.getCoordSys();
       int[] csysShape = csys.getShape();
       System.out.printf("csys shape = %s%n", Arrays.toString(csysShape));
@@ -63,7 +62,7 @@ public class TestCoverageHorizStride {
       csysShape[n - 1] = (csysShape[n - 1] + 1) / 2;
       csysShape[n - 2] = (csysShape[n - 2] + 1) / 2;
 
-      Assert.assertArrayEquals(csysShape, subsetShape);
+      Assertions.assertArrayEquals(csysShape, subsetShape);
     }
   }
 
@@ -75,19 +74,19 @@ public class TestCoverageHorizStride {
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(FeatureType.CURVILINEAR, gds.getCoverageType());
 
       HorizCoordSys hcs = gds.getHorizCoordSys();
-      Assert.assertNotNull(endpoint, hcs);
-      Assert.assertTrue(endpoint, !hcs.isProjection());
-      Assert.assertNull(endpoint, hcs.getTransform());
+      Assertions.assertNotNull(hcs, endpoint);
+      Assertions.assertTrue(!hcs.isProjection(), endpoint);
+      Assertions.assertNull(hcs.getTransform(), endpoint);
 
       String covName = "Mixed_layer_depth_surface";
       Coverage coverage = gds.findCoverage(covName);
-      Assert.assertNotNull(covName, coverage);
+      Assertions.assertNotNull(coverage, covName);
       CoverageCoordSys csys = coverage.getCoordSys();
       int[] csysShape = csys.getShape();
       System.out.printf("csys shape = %s%n", Arrays.toString(csysShape));
@@ -107,7 +106,7 @@ public class TestCoverageHorizStride {
       csysShape[n - 1] = (csysShape[n - 1] + 1) / 2;
       csysShape[n - 2] = (csysShape[n - 2] + 1) / 2;
 
-      Assert.assertArrayEquals(csysShape, subsetShape);
+      Assertions.assertArrayEquals(csysShape, subsetShape);
 
       ///////////////////////////
       GeoReferencedArray geo = coverage.readData(params);
@@ -115,7 +114,7 @@ public class TestCoverageHorizStride {
 
       Array data = geo.getData();
       System.out.printf("data shape=%s%n", Arrays.toString(data.getShape()));
-      Assert.assertArrayEquals(csysShape, data.getShape());
+      Assertions.assertArrayEquals(csysShape, data.getShape());
     }
   }
 }

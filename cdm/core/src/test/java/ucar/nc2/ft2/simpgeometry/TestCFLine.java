@@ -1,9 +1,14 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.simpgeometry;
 
 import java.util.List;
 import java.util.Random;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.ft2.simpgeometry.CFLine;
 import ucar.nc2.ft2.simpgeometry.Line;
 import ucar.nc2.ft2.simpgeometry.Point;
@@ -24,11 +29,11 @@ public class TestCFLine {
   public void testLineSingle() {
     CFLine line = new CFLine();
     line.addPoint(0.25, 0.1);
-    Assert.assertEquals(0.25, line.getPoints().get(0).getX(), delt);
-    Assert.assertEquals(0.1, line.getPoints().get(0).getY(), delt);
-    Assert.assertEquals(null, line.getNext());
-    Assert.assertEquals(null, line.getPrev());
-    Assert.assertEquals(1, line.getPoints().size());
+    Assertions.assertEquals(0.25, line.getPoints().get(0).getX(), delt);
+    Assertions.assertEquals(0.1, line.getPoints().get(0).getY(), delt);
+    Assertions.assertEquals(null, line.getNext());
+    Assertions.assertEquals(null, line.getPrev());
+    Assertions.assertEquals(1, line.getPoints().size());
   }
 
   @Test
@@ -55,8 +60,8 @@ public class TestCFLine {
     List<Point> pts = line[0].getPoints();
 
     for (int i = 0; i < testsize; i++) {
-      Assert.assertEquals(refX[i], pts.get(i).getX(), delt);
-      Assert.assertEquals(refY[i], pts.get(i).getY(), delt);
+      Assertions.assertEquals(refX[i], pts.get(i).getX(), delt);
+      Assertions.assertEquals(refY[i], pts.get(i).getY(), delt);
     }
 
     /*
@@ -82,7 +87,7 @@ public class TestCFLine {
     Line cline = line[0];
     int k = 0;
     while (cline != null) {
-      Assert.assertEquals(refLine[k], cline);
+      Assertions.assertEquals(refLine[k], cline);
       cline = cline.getNext();
       k++;
     }
@@ -90,7 +95,7 @@ public class TestCFLine {
     cline = line[testsize - 1];
     k = testsize - 1;
     while (cline != null) {
-      Assert.assertEquals(refLine[k], cline);
+      Assertions.assertEquals(refLine[k], cline);
       cline = cline.getPrev();
       k--;
     }
@@ -125,7 +130,7 @@ public class TestCFLine {
     Line cline = line[0];
     int k = 0;
     while (cline != null) {
-      Assert.assertEquals(refLine[k], cline);
+      Assertions.assertEquals(refLine[k], cline);
       cline = cline.getPrev();
       k++;
     }
@@ -133,7 +138,7 @@ public class TestCFLine {
     cline = line[testsize - 1];
     k = testsize - 1;
     while (cline != null) {
-      Assert.assertEquals(refLine[k], cline);
+      Assertions.assertEquals(refLine[k], cline);
       cline = cline.getNext();
       k--;
     }
@@ -142,8 +147,8 @@ public class TestCFLine {
   @Test
   public void testEmptyLine() {
     CFLine empty = new CFLine();
-    Assert.assertEquals(null, empty.getData());
-    Assert.assertEquals(0, empty.getPoints().size());
+    Assertions.assertEquals(null, empty.getData());
+    Assertions.assertEquals(0, empty.getPoints().size());
   }
 
 }

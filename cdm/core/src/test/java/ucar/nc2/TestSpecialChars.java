@@ -1,12 +1,11 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.jdom2.Element;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,18 +20,20 @@ import java.io.OutputStream;
 import java.lang.invoke.MethodHandles;
 import ucar.nc2.write.NetcdfFormatWriter;
 
+import java.io.File;
+
 /** Test writing and reading some special characters. */
 public class TestSpecialChars {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   String trouble = "here is a &, <, >, \', \", \n, \r, \t, to handle";
 
   @Test
   public void testWriteAndRead() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename);
     writerb.addAttribute(new Attribute("omy", trouble));
@@ -51,7 +52,7 @@ public class TestSpecialChars {
       writer.writeStringDataToChar(v, data);
     }
 
-    String ncmlFilePath = tempFolder.newFile().getAbsolutePath();
+    String ncmlFilePath = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     try (NetcdfFile ncfile = NetcdfFiles.open(filename, null)) {
       String val = ncfile.getRootGroup().findAttributeString("omy", null);
       assert val != null;

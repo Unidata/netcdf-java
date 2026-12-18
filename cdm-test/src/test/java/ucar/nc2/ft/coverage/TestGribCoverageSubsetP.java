@@ -1,13 +1,15 @@
+/*
+ * Copyright (c) 2015-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft.coverage;
 
 import java.util.Arrays;
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -26,6 +28,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Mostly checks GeoReferencedArray matches request.
  * Requires that the data exist, not just the gbx9.
@@ -33,22 +37,20 @@ import java.util.List;
  * @author John
  * @since 8/15/2015
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCoverageSubsetP {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribDataReader.validator = new GribCoverageValidator();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     GribDataReader.validator = null;
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -81,61 +83,77 @@ public class TestGribCoverageSubsetP {
   CalendarDate rt_val, time_val;
   Double time_offset, vert_level;
 
-  public TestGribCoverageSubsetP(String endpoint, String covName, String rt_val, String time_val, Double time_offset,
-      Double vert_level) {
-    this.endpoint = endpoint;
-    this.covName = covName;
-    this.rt_val = (rt_val == null) ? null : CalendarDate.parseISOformat(null, rt_val);
-    this.time_val = (time_val == null) ? null : CalendarDate.parseISOformat(null, time_val);
-    this.time_offset = time_offset;
-    this.vert_level = vert_level;
-  }
+  
 
-  @Test
-  public void testGridCoverageDatasetFmrc() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testGridCoverageDatasetFmrc(String endpoint, String covName, String rt_val, String time_val, Double time_offset,
+      Double vert_level) throws IOException, InvalidRangeException {
+    this.endpoint = endpoint;
+      this.covName = covName;
+      this.rt_val = (rt_val == null) ? null : CalendarDate.parseISOformat(null, rt_val);
+      this.time_val = (time_val == null) ? null : CalendarDate.parseISOformat(null, time_val);
+      this.time_offset = time_offset;
+      this.vert_level = vert_level;
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
       if (gcs == null)
         return;
       logger.debug("testGridCoverageDatasetFmrc {}", endpoint);
 
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
-      readOne(cover, rt_val, time_val, time_offset, vert_level);
+      readOne(cover, this.rt_val, this.time_val, time_offset, vert_level);
     }
   }
 
-  @Test
-  public void testGridCoverageDatasetBest() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testGridCoverageDatasetBest(String endpoint, String covName, String rt_val, String time_val, Double time_offset,
+      Double vert_level) throws IOException, InvalidRangeException {
+    this.endpoint = endpoint;
+      this.covName = covName;
+      this.rt_val = (rt_val == null) ? null : CalendarDate.parseISOformat(null, rt_val);
+      this.time_val = (time_val == null) ? null : CalendarDate.parseISOformat(null, time_val);
+      this.time_offset = time_offset;
+      this.vert_level = vert_level;
     logger.debug("testGridCoverageDatasetBest {}", endpoint);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
 
       // Cant subset on runtime for Best, so we set to null
-      readOne(cover, null, time_val, time_offset, vert_level);
+      readOne(cover, null, this.time_val, time_offset, vert_level);
     }
   }
 
-  @Test
-  public void testFmrcStride() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testFmrcStride(String endpoint, String covName, String rt_val, String time_val, Double time_offset,
+      Double vert_level) throws IOException, InvalidRangeException {
+    this.endpoint = endpoint;
+      this.covName = covName;
+      this.rt_val = (rt_val == null) ? null : CalendarDate.parseISOformat(null, rt_val);
+      this.time_val = (time_val == null) ? null : CalendarDate.parseISOformat(null, time_val);
+      this.time_offset = time_offset;
+      this.vert_level = vert_level;
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.FMRC);
       if (gcs == null)
         return; // not all datasets have an Fmrc
       logger.debug("testFmrcStride {}", endpoint);
 
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       CoverageCoordSys csys = cover.getCoordSys();
       int[] csysShape = csys.getShape();
       logger.debug("csys shape = {}", Arrays.toString(csysShape));
@@ -155,20 +173,28 @@ public class TestGribCoverageSubsetP {
       csysShape[n - 1] = (csysShape[n - 1] + 1) / 2;
       csysShape[n - 2] = (csysShape[n - 2] + 1) / 2;
 
-      Assert.assertArrayEquals(csysShape, subsetShape);
+      Assertions.assertArrayEquals(csysShape, subsetShape);
     }
   }
 
-  @Test
-  public void testBestStride() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testBestStride(String endpoint, String covName, String rt_val, String time_val, Double time_offset,
+      Double vert_level) throws IOException, InvalidRangeException {
+    this.endpoint = endpoint;
+      this.covName = covName;
+      this.rt_val = (rt_val == null) ? null : CalendarDate.parseISOformat(null, rt_val);
+      this.time_val = (time_val == null) ? null : CalendarDate.parseISOformat(null, time_val);
+      this.time_offset = time_offset;
+      this.vert_level = vert_level;
     logger.debug("testBestStride {}", endpoint);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       Coverage cover = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, cover);
+      Assertions.assertNotNull(cover, covName);
       CoverageCoordSys csys = cover.getCoordSys();
       int[] csysShape = csys.getShape();
       logger.debug("csys shape = {}", Arrays.toString(csysShape));
@@ -188,7 +214,7 @@ public class TestGribCoverageSubsetP {
       csysShape[n - 1] = (csysShape[n - 1] + 1) / 2;
       csysShape[n - 2] = (csysShape[n - 2] + 1) / 2;
 
-      Assert.assertArrayEquals(csysShape, subsetShape);
+      Assertions.assertArrayEquals(csysShape, subsetShape);
     }
   }
 
@@ -215,10 +241,10 @@ public class TestGribCoverageSubsetP {
     if (rt_val != null) {
       CoverageCoordAxis1D runAxis = (CoverageCoordAxis1D) geoCs.getAxis(AxisType.RunTime);
       if (runAxis != null) {
-        Assert.assertEquals(1, runAxis.getNcoords());
+        Assertions.assertEquals(1, runAxis.getNcoords());
         double val = runAxis.getCoordMidpoint(0);
         CalendarDate runDate = runAxis.makeDate(val);
-        Assert.assertEquals(rt_val, runDate);
+        Assertions.assertEquals(rt_val, runDate);
       }
     }
 
@@ -227,32 +253,32 @@ public class TestGribCoverageSubsetP {
       if (timeAxis != null) {
         TimeOffsetAxis timeOffsetAxis = (TimeOffsetAxis) timeAxis;
         CoverageCoordAxis1D runAxis = (CoverageCoordAxis1D) geoCs.getAxis(AxisType.RunTime);
-        Assert.assertNotNull(AxisType.RunTime.toString(), runAxis);
-        Assert.assertEquals(1, runAxis.getNcoords());
+        Assertions.assertNotNull(runAxis, AxisType.RunTime.toString());
+        Assertions.assertEquals(1, runAxis.getNcoords());
         double val = runAxis.getCoordMidpoint(0);
         CalendarDate runDate = runAxis.makeDate(val);
         if (rt_val != null)
-          Assert.assertEquals(rt_val, runDate);
-        Assert.assertEquals(1, timeOffsetAxis.getNcoords());
+          Assertions.assertEquals(rt_val, runDate);
+        Assertions.assertEquals(1, timeOffsetAxis.getNcoords());
 
         if (time_val != null) {
           if (timeOffsetAxis.isInterval()) {
             CalendarDate edge1 = timeOffsetAxis.makeDate(timeOffsetAxis.getCoordEdge1(0));
             CalendarDate edge2 = timeOffsetAxis.makeDate(timeOffsetAxis.getCoordEdge2(0));
 
-            Assert.assertTrue(edge1 + ">" + time_val, !edge1.isAfter(time_val));
-            Assert.assertTrue(edge2 + "<" + time_val, !edge2.isBefore(time_val));
+            Assertions.assertTrue(!edge1.isAfter(time_val), edge1 + ">" + time_val);
+            Assertions.assertTrue(!edge2.isBefore(time_val), edge2 + "<" + time_val);
 
           } else {
             double val2 = timeOffsetAxis.getCoordMidpoint(0);
             CalendarDate forecastDate = timeOffsetAxis.makeDate(runDate, val2);
-            Assert.assertEquals(time_val, forecastDate);
+            Assertions.assertEquals(time_val, forecastDate);
           }
 
         } else {
           if (timeOffsetAxis.isInterval()) {
-            Assert.assertTrue(timeOffsetAxis.getCoordEdge1(0) <= time_offset);
-            Assert.assertTrue(timeOffsetAxis.getCoordEdge2(0) >= time_offset);
+            Assertions.assertTrue(timeOffsetAxis.getCoordEdge1(0) <= time_offset);
+            Assertions.assertTrue(timeOffsetAxis.getCoordEdge2(0) >= time_offset);
 
           } else {
             double val2 = timeOffsetAxis.getCoordMidpoint(0);
@@ -263,8 +289,8 @@ public class TestGribCoverageSubsetP {
 
       if (vert_level != null) {
         CoverageCoordAxis zAxis = geoCs.getZAxis();
-        Assert.assertNotNull(AxisType.Pressure.toString(), zAxis);
-        Assert.assertEquals(1, zAxis.getNcoords());
+        Assertions.assertNotNull(zAxis, AxisType.Pressure.toString());
+        Assertions.assertEquals(1, zAxis.getNcoords());
         double val = ((CoverageCoordAxis1D) zAxis).getCoordMidpoint(0);
         Assert2.assertNearlyEquals(vert_level.doubleValue(), val);
       }

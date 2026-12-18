@@ -1,13 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -19,15 +16,15 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+@NeedsCdmUnitTest
 public class TestH5subset {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   static private String dirName = TestH5.testDir;
   static private int nt = 3;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -78,14 +75,14 @@ public class TestH5subset {
   String varName;
   int ntrials;
 
-  public TestH5subset(String filename, String varName, int ntrials) {
-    this.filename = filename;
-    this.varName = varName;
-    this.ntrials = ntrials;
-  }
+  
 
-  @Test
-  public void test() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void test(String filename, String varName, int ntrials) throws IOException, InvalidRangeException {
+    this.filename = filename;
+      this.varName = varName;
+      this.ntrials = ntrials;
     TestSubsettingUtils.subsetVariables(filename, varName, ntrials);
   }
 

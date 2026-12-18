@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.write;
 
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.DataType;
@@ -20,8 +19,8 @@ import java.lang.invoke.MethodHandles;
 public class TestWriteString {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private static final String variableName = "dataVar";
   private static final String units = "units";
@@ -78,7 +77,7 @@ public class TestWriteString {
   @Test
   public void testWrite() throws IOException {
     TestWriteString test = new TestWriteString();
-    File tempFile = tempFolder.newFile();
+    File tempFile = File.createTempFile("temp", null, tempFolder);
     test.createTimeLatLonDataCube(tempFile.getPath(), new double[] {1, 2}, new double[] {10, 20, 30, 40});
   }
 }

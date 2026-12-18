@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2022 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -7,11 +7,9 @@ package ucar.nc2.ncml;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -29,13 +27,14 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 
+import java.io.File;
 /**
  * Updating aggregation
  *
  * @author caron
  * @since Jul 24, 2009
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestOffAggUpdating {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -45,14 +44,14 @@ public class TestOffAggUpdating {
   private static final int expectedSizeOfTime = 12;
   private static final int expectedSizeOfTimeWithExtraFile = 18;
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private String getNcml() {
     return "<?xml version='1.0' encoding='UTF-8'?>\n"
         + "<netcdf xmlns='http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2'>\n"
         + "       <aggregation dimName='time' type='joinExisting' recheckEvery='1 msec'>\n"
-        + "         <scan location='" + tempFolder.getRoot().toString() + "' suffix='*.nc' />\n"
+        + "         <scan location='" + tempFolder.toString() + "' suffix='*.nc' />\n"
         + "         <variable name='depth'>\n" + "           <attribute name='coordinates' value='lon lat'/>\n"
         + "         </variable>\n" + "         <variable name='wvh'>\n"
         + "           <attribute name='coordinates' value='lon lat'/>\n" + "         </variable>\n"
@@ -60,10 +59,10 @@ public class TestOffAggUpdating {
         + "</netcdf>";
   }
 
-  @Before
+  @BeforeEach
   public void setup() throws IOException {
-    Files.copy(Paths.get(dir, "ds1.nc"), Paths.get(tempFolder.getRoot().toString(), "ds1.nc"));
-    Files.copy(Paths.get(dir, "ds2.nc"), Paths.get(tempFolder.getRoot().toString(), "ds2.nc"));
+    Files.copy(Paths.get(dir, "ds1.nc"), Paths.get(tempFolder.toString(), "ds1.nc"));
+    Files.copy(Paths.get(dir, "ds2.nc"), Paths.get(tempFolder.toString(), "ds2.nc"));
   }
 
   @Test
@@ -139,7 +138,7 @@ public class TestOffAggUpdating {
   }
 
   private void addExtraFile() throws IOException {
-    Files.copy(extraFile, Paths.get(tempFolder.getRoot().toString(), "extra.nc"));
+    Files.copy(extraFile, Paths.get(tempFolder.toString(), "extra.nc"));
   }
 }
 

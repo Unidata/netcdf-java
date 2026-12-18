@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2021-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -7,10 +7,9 @@ package ucar.nc2.iosp.zarr;
 
 import com.google.common.collect.ImmutableList;
 import java.nio.file.*;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.Array;
 import ucar.ma2.ArrayLong;
 import ucar.ma2.DataType;
@@ -26,13 +25,15 @@ import java.util.*;
 
 import static com.google.common.truth.Truth.assertThat;
 
+import java.io.File;
+
 /**
  * Test class for Zarr IOSP
  */
 public class TestZarrIosp {
 
-  @ClassRule
-  public static TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   // file names
   private static final String ZARR_FILENAME = "zarr_test_data.zarr/";
@@ -73,7 +74,7 @@ public class TestZarrIosp {
 
   private static List<String> stores;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpTests() throws IOException {
     stores = new ArrayList<>();
     stores.add(DIRECTORY_STORE_URI);
@@ -81,7 +82,7 @@ public class TestZarrIosp {
     stores.add(OBJECT_STORE_ZARR_URI);
 
     TEMP_NON_ZARR_DATA =
-        Files.copy(Paths.get(NON_ZARR_DATA), Paths.get(tempFolder.getRoot().toString(), NON_ZARR_FILENAME)).toString();
+        Files.copy(Paths.get(NON_ZARR_DATA), Paths.get(tempFolder.toString(), NON_ZARR_FILENAME)).toString();
   }
 
   @Test

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.internal.ncml;
@@ -7,7 +7,7 @@ package ucar.nc2.internal.ncml;
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -79,40 +79,44 @@ public class TestAggExisting {
     ncfile.close();
   }
 
-  @Test(expected = IOException.class)
-  public void testNcmlDatasetNoProtocolInNcmlAbsPath() throws IOException, InvalidRangeException {
+  @Test
+  public void testNcmlDatasetNoProtocolInNcmlAbsPath() {
     // if using an absolute path in the NcML file location attr of the element netcdf, then
     // you must prepend file:
     // this should fail with an IOException
     String filename = "file:./" + TestNcmlRead.topDir + "exclude/aggExisting6.xml";
 
-    NetcdfFile ncfile = NetcdfDatasets.openDataset(filename, true, null);
-    logger.debug(" TestNcmlAggExisting.open {}", filename);
+    org.junit.jupiter.api.Assertions.assertThrows(IOException.class, () -> {
+      NetcdfFile ncfile = NetcdfDatasets.openDataset(filename, true, null);
+      logger.debug(" TestNcmlAggExisting.open {}", filename);
 
-    testDimensions(ncfile);
-    testCoordVar(ncfile);
-    testAggCoordVar(ncfile);
-    testReadData(ncfile);
-    testReadSlice(ncfile);
-    ncfile.close();
+      testDimensions(ncfile);
+      testCoordVar(ncfile);
+      testAggCoordVar(ncfile);
+      testReadData(ncfile);
+      testReadSlice(ncfile);
+      ncfile.close();
+    });
   }
 
-  @Test(expected = IOException.class)
-  public void testNcmlDatasetNoProtocolInFilenameOrNcmlAbsPath() throws IOException, InvalidRangeException {
+  @Test
+  public void testNcmlDatasetNoProtocolInFilenameOrNcmlAbsPath() {
     // if using an absolute path in the NcML file location attr of the element netcdf, then
     // you must prepend file:
     // this should fail with an IOException
     String filename = "./" + TestNcmlRead.topDir + "exclude/aggExisting6.xml";
 
-    NetcdfFile ncfile = NetcdfDatasets.openDataset(filename, true, null);
-    logger.debug(" TestNcmlAggExisting.open {}", filename);
+    org.junit.jupiter.api.Assertions.assertThrows(IOException.class, () -> {
+      NetcdfFile ncfile = NetcdfDatasets.openDataset(filename, true, null);
+      logger.debug(" TestNcmlAggExisting.open {}", filename);
 
-    testDimensions(ncfile);
-    testCoordVar(ncfile);
-    testAggCoordVar(ncfile);
-    testReadData(ncfile);
-    testReadSlice(ncfile);
-    ncfile.close();
+      testDimensions(ncfile);
+      testCoordVar(ncfile);
+      testAggCoordVar(ncfile);
+      testReadData(ncfile);
+      testReadSlice(ncfile);
+      ncfile.close();
+    });
   }
 
   @Test
@@ -211,11 +215,12 @@ public class TestAggExisting {
     }
   }
 
-  @Test(expected = UnsupportedOperationException.class)
-  public void testNcmlAggInequivalentCals() throws IOException {
+  @Test
+  public void testNcmlAggInequivalentCals() {
     // Tests that an aggregation with inequivalent calendars across the individual datasets will fail
     String filename = "file:./" + TestNcmlRead.topDir + "agg_with_calendar/aggExistingInequivalentCals.xml";
-    NcmlReader.readNcml(filename, null, null);
+    org.junit.jupiter.api.Assertions.assertThrows(UnsupportedOperationException.class,
+        () -> NcmlReader.readNcml(filename, null, null));
   }
 
   @Test

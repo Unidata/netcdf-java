@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -11,11 +11,9 @@
 
 package ucar.nc2.util.net;
 
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.httpservices.HTTPException;
@@ -27,12 +25,14 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Test accessing a number of urls
  * with at least one being non-existent
  */
 
-@RunWith(Parameterized.class)
 public class TestHang {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -54,7 +54,6 @@ public class TestHang {
     return false;
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     for (int i = 0; i < NCONN; i++) {
@@ -63,7 +62,7 @@ public class TestHang {
     return result;
   }
 
-  @BeforeClass
+  @BeforeAll
   public static void setupCorrect() throws HTTPException {
     HTTPSession sess = HTTPFactory.newSession(server);
     session = sess;
@@ -73,12 +72,12 @@ public class TestHang {
 
   Integer datasetno;
 
-  public TestHang(Integer i) {
-    this.datasetno = i;
-  }
 
-  @Test
-  public void testSession() throws Exception {
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testSession(Integer i) throws Exception {
+    this.datasetno = i;
     String fullUrl = String.format(url, this.datasetno);
     try (HTTPMethod m = HTTPFactory.Get(session, fullUrl)) {
       logger.debug("Connecting to {}", fullUrl);
@@ -91,9 +90,9 @@ public class TestHang {
       }
       logger.debug("    return from {} status= {}", fullUrl, status);
       if (isxfail(this.datasetno))
-        Assert.assertTrue("Expected 404: return status: " + status, status == 404);
+        Assertions.assertTrue(status == 404, "Expected 404: return status: " + status);
       else
-        Assert.assertTrue("Expected 200: return status: " + status, status == 200);
+        Assertions.assertTrue(status == 200, "Expected 200: return status: " + status);
     }
   }
 }

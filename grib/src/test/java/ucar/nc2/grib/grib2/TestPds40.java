@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -9,10 +9,8 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 import java.util.List;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 /**
  * Test data from github issue https://github.com/Unidata/netcdf-java/pull/1568
@@ -21,12 +19,11 @@ import org.junit.runners.JUnit4;
  * PDS (Secton 4) output from ecCodes grib_dump at the end of the file, uses as a basis for
  * testing PDS (Secton 4) parsing
  */
-@RunWith(JUnit4.class)
 public class TestPds40 {
 
   private Grib2Pds pds;
 
-  @Before
+  @BeforeEach
   public void openTestFile() throws IOException {
     String testfile = "../grib/src/test/data/index/kenda-ch1-202606181100-0-poacsnc-ctrl.grib2.gbx9";
 

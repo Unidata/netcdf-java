@@ -1,5 +1,5 @@
 /*
- * Copyright 2015 University Corporation for Atmospheric Research/Unidata
+ * Copyright 2015-2026 University Corporation for Atmospheric Research/Unidata
  *
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
@@ -33,7 +33,7 @@
 
 package ucar.nc2.iosp.hdf4;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.io.RandomAccessFile;

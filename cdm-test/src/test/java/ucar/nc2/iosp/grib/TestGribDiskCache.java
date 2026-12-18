@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2012. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -33,11 +33,9 @@
 package ucar.nc2.iosp.grib;
 
 import org.apache.commons.io.FileUtils;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -50,26 +48,27 @@ import ucar.unidata.util.test.TestDir;
 import java.io.File;
 import java.lang.invoke.MethodHandles;
 
+import java.nio.file.Files;
 /**
  * Test GRIB disk caching
  *
  * @author caron
  * @since 2/16/12
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribDiskCache {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testDiskCache() throws Exception {
-    String cacheDirName = tempFolder.newFolder().getAbsolutePath() + "/";
+    String cacheDirName = Files.createTempDirectory(tempFolder.toPath(), "temp").toFile().getAbsolutePath() + "/";
     cacheDirName = StringUtil2.replace(cacheDirName, '\\', "/"); // no nasty backslash
 
     DiskCache2 cache = new DiskCache2(cacheDirName, false, 0, 0);
     cache.setAlwaysUseCache(true);
-    Assert.assertEquals(cacheDirName, cache.getRootDirectory());
+    Assertions.assertEquals(cacheDirName, cache.getRootDirectory());
     assert new File(cache.getRootDirectory()).exists();
     GribIndexCache.setDiskCache2(cache);
 

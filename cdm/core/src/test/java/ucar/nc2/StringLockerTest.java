@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -17,7 +22,7 @@ public class StringLockerTest {
     });
     t.start();
     t.join(500);
-    Assert.assertFalse(t.isAlive());
+    Assertions.assertFalse(t.isAlive());
   }
 
 
@@ -32,6 +37,6 @@ public class StringLockerTest {
     });
     t.start();
     t.join(500);
-    Assert.assertFalse(t.isAlive());
+    Assertions.assertFalse(t.isAlive());
   }
 }

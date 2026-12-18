@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2011. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -32,8 +32,8 @@
 
 package opendap.test;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dods.DODSNetcdfFile;
@@ -91,7 +91,7 @@ public class TestMisc extends UnitTestCommon {
       System.out.println("url: " + testcase.url);
       boolean pass = process1(testcase);
       if (!pass) {
-        Assert.assertTrue("Testing " + testcase.title, pass);
+        Assertions.assertTrue(pass, "Testing " + testcase.title);
       }
     }
   }

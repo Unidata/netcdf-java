@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -9,7 +9,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.Variable;
 import ucar.unidata.util.test.TestDir;

@@ -1,11 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.experimental.categories.Category;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -21,11 +20,11 @@ import java.lang.invoke.MethodHandles;
  *
  * @author caron
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5filter {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testFilterNoneApplied() throws IOException {
     // H5header.setDebugFlags( new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
 
@@ -48,7 +47,7 @@ public class TestH5filter {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void test2() throws IOException {
     // H5header.setDebugFlags( new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
 
@@ -64,7 +63,7 @@ public class TestH5filter {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testDeflate() throws IOException {
     // H5header.setDebugFlags( new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     try (NetcdfFile ncfile = TestH5.openH5("msg/MSG1_8bit_HRV.H5")) {
@@ -79,7 +78,7 @@ public class TestH5filter {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testMissing() throws IOException {
     // H5header.setDebugFlags( new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     try (NetcdfFile ncfile = TestH5.openH5("HIRDLS/HIRDLS2-AFGL_b027_na.he5")) {

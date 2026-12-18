@@ -1,14 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.ft.point;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.NetcdfFile;
@@ -25,6 +23,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Synthetic (Ncml) datasets for testing point feature variants.
  * not dependent on cdmUnitTest, so can be run with travis.
@@ -32,7 +32,6 @@ import java.util.List;
  * @author caron
  * @since 6/27/2014
  */
-@RunWith(Parameterized.class)
 public class TestCFPointDatasets {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   public static String CFpointObs_topdir = TestDir.cdmLocalFromTestDataDir + "point/";
@@ -140,7 +139,6 @@ public class TestCFPointDatasets {
     return result;
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -159,16 +157,16 @@ public class TestCFPointDatasets {
   private int countExpected;
   private boolean show = false;
 
-  public TestCFPointDatasets(String location, FeatureType ftype, int countExpected) {
-    this.location = location;
-    this.ftype = ftype;
-    this.countExpected = countExpected;
-  }
+  
 
-  @Test
-  public void checkPointDataset() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void checkPointDataset(String location, FeatureType ftype, int countExpected) throws IOException {
+    this.location = location;
+      this.ftype = ftype;
+      this.countExpected = countExpected;
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, ftype, show);
-    Assert.assertEquals("npoints", countExpected, checker.check());
+    Assertions.assertEquals(countExpected, checker.check(), "npoints");
   }
 
   // Convert all NCML files in CFpointObs_topdir to NetCDF-3 files.

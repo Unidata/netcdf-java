@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2014. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -32,10 +32,9 @@
 
 package ucar.nc2.grib;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -64,11 +63,11 @@ import java.util.List;
  * @author John
  * @since 10/13/2014
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCollectionMissing {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribIosp.debugIndexOnlyCount = 0;
     GribCollectionImmutable.countGC = 0;
@@ -80,7 +79,7 @@ public class TestGribCollectionMissing {
     GribCdmIndex.gribCollectionCache.resetTracking();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
     Formatter out = new Formatter(System.out);

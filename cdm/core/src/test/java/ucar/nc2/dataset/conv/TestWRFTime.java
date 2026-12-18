@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2015-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.dataset.conv;
 
 import java.io.IOException;
@@ -5,8 +10,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -48,13 +53,13 @@ public class TestWRFTime {
     NetcdfDataset ncd = NetcdfDataset.acquireDataset(durl, enhanceMode, null);
 
     List<CoordinateSystem> cs = ncd.getCoordinateSystems();
-    Assert.assertEquals(1, cs.size());
+    Assertions.assertEquals(1, cs.size());
     CoordinateSystem dsCs = cs.get(0);
-    Assert.assertEquals(2, dsCs.getCoordinateAxes().size());
+    Assertions.assertEquals(2, dsCs.getCoordinateAxes().size());
 
     VariableDS var = (VariableDS) ncd.findVariable("T2");
     List<CoordinateSystem> varCs = var.getCoordinateSystems();
-    Assert.assertEquals(1, varCs.size());
-    Assert.assertEquals(dsCs, varCs.get(0));
+    Assertions.assertEquals(1, varCs.size());
+    Assertions.assertEquals(dsCs, varCs.get(0));
   }
 }

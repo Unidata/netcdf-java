@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2024-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft.point;
 
 import static org.mockito.Mockito.mock;
@@ -8,8 +13,8 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.constants.FeatureType;
 import ucar.nc2.ft.DsgFeatureCollection;
 import ucar.nc2.ft.FeatureDatasetPoint;
@@ -32,7 +37,7 @@ public class TestFlattenedDatasetPointCollection {
 
   PointFeature pf1, pf2, pf3, pf4, pf5, pf6, pf7, pf8, pf9;
 
-  @Before
+  @BeforeEach
   public void setup() {
     // create point features
     CalendarDateUnit dateUnit = CalendarDateUnit.of(null, "days since 1970-01-01 00:00:00");

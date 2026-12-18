@@ -1,13 +1,11 @@
 /*
- * Copyright (c) 2016-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2016-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.grib;
 
-import org.junit.*;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.grib.collection.Grib;
@@ -20,6 +18,8 @@ import java.util.ArrayList;
 import java.util.List;
 import ucar.unidata.util.test.category.Slow;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test reading grib coordinates match gbx, replace TestGrib1CoordsMatch
  *
@@ -27,19 +27,19 @@ import ucar.unidata.util.test.category.Slow;
  * @author caron
  * @since 7/7/2016.
  */
-@RunWith(Parameterized.class)
-@Category({NeedsCdmUnitTest.class, Slow.class})
+@NeedsCdmUnitTest
+@Slow
 public class TestCoordinatesMatchGbxP {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static final boolean showFileCounters = true;
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     countersAll = GribCoordsMatchGbx.getCounters();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
     System.out.printf("countersAll = %s%n", countersAll);
@@ -47,7 +47,6 @@ public class TestCoordinatesMatchGbxP {
 
   static ucar.nc2.util.Counters countersAll;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     // GRIB1
@@ -88,12 +87,12 @@ public class TestCoordinatesMatchGbxP {
 
   String endpoint;
 
-  public TestCoordinatesMatchGbxP(String endpoint) {
-    this.endpoint = endpoint;
-  }
+  
 
-  @Test
-  public void doOneFile() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doOneFile(String endpoint) throws IOException {
+    this.endpoint = endpoint;
     System.out.printf("%s%n", endpoint);
     ucar.nc2.util.Counters fileCounters = GribCoordsMatchGbx.getCounters();
     GribCoordsMatchGbx helper = new GribCoordsMatchGbx(endpoint, fileCounters);
@@ -103,7 +102,7 @@ public class TestCoordinatesMatchGbxP {
       System.out.printf("fileCounters= %s%n", fileCounters);
     countersAll.addTo(fileCounters);
 
-    Assert.assertEquals(0, fail);
+    Assertions.assertEquals(0, fail);
   }
 
 

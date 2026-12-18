@@ -1,23 +1,20 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
 /** Test ma2 contructors from java arrays . */
 
-public class TestJavaArray extends TestCase {
+public class TestJavaArray {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  public TestJavaArray(String name) {
-    super(name);
-  }
-
+  @Test
   public void test1Dim() {
     Array aa;
     try {
@@ -55,6 +52,7 @@ public class TestJavaArray extends TestCase {
     assert (newArray[2] == 3.0);
   }
 
+  @Test
   public void testNDim() {
     double[][][] tData =
         {{{1, 2, 3, 4}, {2, 4, 6, 8}, {3, 6, 9, 12}}, {{2.5, 5, 7.5, 10}, {5, 10, 15, 20}, {7.5, 15, 22.5, 30}}};
@@ -89,6 +87,7 @@ public class TestJavaArray extends TestCase {
         }
   }
 
+  @Test
   public void testTypes() {
     typeSpecifics(new double[][][] {{{1, 2, 3, 4}, {2, 4, 6, 8}, {3, 6, 9, 12}},
         {{2.5, 5, 7.5, 10}, {5, 10, 15, 20}, {7.5, 15, 22.5, 30}}});

@@ -1,15 +1,16 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.unidata.util.test;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Formatter;
 import org.jdom2.Element;
-import org.junit.Assert;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.dataset.DatasetUrl;
 import ucar.nc2.dataset.NetcdfDatasets;
@@ -18,14 +19,13 @@ import ucar.nc2.write.NcmlWriter;
 
 /** Read dataset, write NcML, compare results. */
 public class CompareNcml {
-  private final TemporaryFolder tempFolder;
+  private final Path tempDir;
   private final boolean showFiles;
   private final boolean compareData;
   private final DatasetUrl durl;
 
-  public CompareNcml(TemporaryFolder tempFolder, DatasetUrl durl, boolean compareData, boolean showFiles)
-      throws IOException {
-    this.tempFolder = tempFolder;
+  public CompareNcml(Path tempDir, DatasetUrl durl, boolean compareData, boolean showFiles) throws IOException {
+    this.tempDir = tempDir;
     this.durl = durl;
     this.compareData = compareData;
     this.showFiles = showFiles;
@@ -54,7 +54,7 @@ public class CompareNcml {
       org = NetcdfDatasets.acquireFile(null, null, durl, -1, null, iospMessage);
 
     // create a file and write it out
-    String ncmlOut = tempFolder.newFile().getAbsolutePath();
+    String ncmlOut = Files.createTempFile(tempDir, "ncml", ".ncml").toAbsolutePath().toString();
     if (showFiles)
       System.out.println(" output filename= " + ncmlOut);
 
@@ -94,7 +94,7 @@ public class CompareNcml {
         System.out.printf("--Compare %s is OK (useRecords=%s explicit=%s openDataset=%s compareData=%s)%n",
             durl.getTrueurl(), useRecords, explicit, openDataset, compareData);
       }
-      Assert.assertTrue(durl.getTrueurl(), ok);
+      Assertions.assertTrue(ok, durl.getTrueurl());
     } finally {
       org.close();
       copy.close();

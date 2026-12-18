@@ -1,48 +1,47 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.unidata.geoloc;
 
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 import java.util.*;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test ncml value element in the JUnit framework. */
-@RunWith(Parameterized.class)
 public class TestProjRect {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private double x1, x2, y1, y2;
   private ProjectionRect projectionRect;
 
-  @Parameterized.Parameters(name = "[{0}, {1}, {2}, {3}]")
   public static Collection projectionRectsInits() {
     Object[][] data = new Object[][] {{-1, -1, 1, 1}, {1, 1, -1, -1}, {-1, 1, 1, -1}, {1, -1, -1, 1}};
     return Arrays.asList(data);
   }
 
-  public TestProjRect(double x1, double y1, double x2, double y2) {
-    this.x1 = x1;
-    this.x2 = x2;
-    this.y1 = y1;
-    this.y2 = y2;
-  }
 
-  @Before
+
   public void setUp() {
     this.projectionRect = new ProjectionRect(x1, y1, x2, y2);
   }
 
-  @Test
-  public void testGetX() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetX(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the x value for the upper left corner
     double getX = projectionRect.getX();
     double getMinX = projectionRect.getMinX();
@@ -52,8 +51,14 @@ public class TestProjRect {
     assertNotEquals(getX, getMaxX);
   }
 
-  @Test
-  public void testGetY() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetY(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double getY = projectionRect.getY();
     double getMinY = projectionRect.getMinY();
@@ -63,8 +68,14 @@ public class TestProjRect {
     assertEquals(getY, getMinY, 0);
   }
 
-  @Test
-  public void testGetWidth1() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetWidth1(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minX = projectionRect.getMinX();
     double maxX = projectionRect.getMaxX();
@@ -73,8 +84,14 @@ public class TestProjRect {
     assertEquals(testWidth, width, 0);
   }
 
-  @Test
-  public void testGetHeight1() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetHeight1(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minY = projectionRect.getMinY();
     double maxY = projectionRect.getMaxY();
@@ -83,8 +100,14 @@ public class TestProjRect {
     assertEquals(testHeight, height, 0);
   }
 
-  @Test
-  public void testGetWidth2() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetWidth2(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minX = projectionRect.getX();
     double maxX = projectionRect.getMaxX();
@@ -94,8 +117,14 @@ public class TestProjRect {
 
   }
 
-  @Test
-  public void testGetHeight2() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetHeight2(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minY = projectionRect.getY();
     double maxY = projectionRect.getMaxY();
@@ -104,8 +133,14 @@ public class TestProjRect {
     assertEquals(testHeight, height, 0);
   }
 
-  @Test
-  public void testGetLowerLeftPoint() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetLowerLeftPoint(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     ProjectionPoint getllp = projectionRect.getLowerLeftPoint();
     double llx = projectionRect.getMinX();
     double lly = projectionRect.getMinY();
@@ -118,8 +153,14 @@ public class TestProjRect {
     assertNotEquals(ury, getllp.getY());
   }
 
-  @Test
-  public void testGetUpperRightPoint() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testGetUpperRightPoint(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     ProjectionPoint geturp = projectionRect.getUpperRightPoint();
 
     double llx = projectionRect.getMinX();
@@ -133,32 +174,50 @@ public class TestProjRect {
     assertNotEquals(lly, geturp.getY());
   }
 
-  @Test
-  public void testSetX() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testSetX(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double x = projectionRect.getX();
-    double x2 = x * x + 1d;
-    projectionRect.setX(x2);
+    double newX2 = x * x + 1d;
+    projectionRect.setX(newX2);
 
-    assertEquals(x2, projectionRect.getX(), 0);
-    assertEquals(x2, projectionRect.getMinX(), 0);
-    assertNotEquals(x, x2);
+    assertEquals(newX2, projectionRect.getX(), 0);
+    assertEquals(newX2, projectionRect.getMinX(), 0);
+    assertNotEquals(x, newX2);
   }
 
-  @Test
-  public void testSetY() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testSetY(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double y = projectionRect.getY();
-    double y2 = y * y + 1d;
-    projectionRect.setY(y2);
+    double newY2 = y * y + 1d;
+    projectionRect.setY(newY2);
 
-    assertEquals(y2, projectionRect.getY(), 0);
-    assertEquals(y2, projectionRect.getMinY(), 0);
-    assertNotEquals(y, y2);
+    assertEquals(newY2, projectionRect.getY(), 0);
+    assertEquals(newY2, projectionRect.getMinY(), 0);
+    assertNotEquals(y, newY2);
   }
 
-  @Test
-  public void testSetWidth() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testSetWidth(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double width = projectionRect.getWidth();
     double width2 = width + 10d;
@@ -168,8 +227,14 @@ public class TestProjRect {
     assertNotEquals(width, width2);
   }
 
-  @Test
-  public void testSetHeight() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testSetHeight(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double height = projectionRect.getHeight();
     double height2 = height + 10d;
@@ -179,8 +244,14 @@ public class TestProjRect {
     assertNotEquals(height, height2);
   }
 
-  @Test
-  public void testContainsPoint() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testContainsPoint(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // contains the center point? -> YES
     assert (projectionRect.contains(ProjectionPoint.create(projectionRect.getCenterX(), projectionRect.getCenterY())));
     // contains a point outside the rectangle? -> NO
@@ -205,8 +276,14 @@ public class TestProjRect {
     return new ProjectionRect(ProjectionPoint.create(testMinX, testMinY), scaleFactor * width, scaleFactor * height);
   }
 
-  @Test
-  public void testContainsRect() {
+  @ParameterizedTest(name = "[{0}, {1}, {2}, {3}]")
+  @MethodSource("projectionRectsInits")
+  public void testContainsRect(double x1, double y1, double x2, double y2) {
+    this.x1 = x1;
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // contains a bigger rect? -> NO
     assert (!projectionRect.contains(scaleShiftRect(2.0, 0, 0)));
     // contains a smaller rect? -> YES

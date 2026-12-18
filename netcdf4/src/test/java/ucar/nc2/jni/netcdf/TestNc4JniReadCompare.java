@@ -1,17 +1,14 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.jni.netcdf;
 
-import org.junit.Assert;
-import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.*;
@@ -27,27 +24,28 @@ import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Compare reading through jni with native java reading
  *
  * @author caron
  * @since 10/22/13
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestNc4JniReadCompare {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     FileFilter ff = TestDir.FileFilterSkipSuffix("cdl ncml");
     List<Object[]> result = new ArrayList<Object[]>(500);
@@ -63,17 +61,17 @@ public class TestNc4JniReadCompare {
 
   /////////////////////////////////////////////////////////////
 
-  public TestNc4JniReadCompare(String filename) {
-    this.filename = filename;
-  }
 
-  private final String filename;
+
+  private String filename;
 
   int fail = 0;
   int success = 0;
 
-  @Test
-  public void compareDatasets() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareDatasets(String filename) throws IOException {
+    this.filename = filename;
     try (NetcdfFile ncfile = NetcdfFile.open(filename); NetcdfFile jni = openJni(filename)) {
       jni.setLocation(filename + " (jni)");
       System.err.println("Test input: " + ncfile.getLocation());
@@ -91,7 +89,7 @@ public class TestNc4JniReadCompare {
         System.out.printf("--Compare %s is OK%n", filename);
         success++;
       }
-      Assert.assertTrue(filename, ok);
+      Assertions.assertTrue(ok, filename);
     }
   }
 

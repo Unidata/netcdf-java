@@ -1,22 +1,19 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
 /** Test ma2 get/put methods in the JUnit framework. */
 
-public class TestGetPut extends TestCase {
+public class TestGetPut {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestGetPut(String name) {
-    super(name);
-  }
 
   int m = 4, n = 3, p = 2;
   int[] sA = {m, n, p};
@@ -27,6 +24,7 @@ public class TestGetPut extends TestCase {
   int i, j, k;
   Index ima = A.getIndex();
 
+  @BeforeEach
   public void setUp() {
 
     // write
@@ -42,6 +40,7 @@ public class TestGetPut extends TestCase {
   }
 
 
+  @Test
   public void testGetPut() {
     System.out.println("test Set/Get:  seti()");
 
@@ -58,6 +57,7 @@ public class TestGetPut extends TestCase {
     }
   }
 
+  @Test
   public void testDim() {
     System.out.println("test Set/Get: setDim() ");
 
@@ -76,6 +76,7 @@ public class TestGetPut extends TestCase {
   }
 
 
+  @Test
   public void testIndexSet3() {
     System.out.println("test Set/Get: set(i,j,k) ");
 
@@ -91,6 +92,7 @@ public class TestGetPut extends TestCase {
   }
 
 
+  @Test
   public void testIter() {
     System.out.println("test Set/Get: IndexIterator ");
 

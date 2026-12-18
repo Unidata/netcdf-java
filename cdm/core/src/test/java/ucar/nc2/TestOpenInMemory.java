@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -7,7 +7,7 @@
 
 package ucar.nc2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -19,12 +19,8 @@ import ucar.unidata.util.test.TestDir;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
-public class TestOpenInMemory extends TestCase {
+public class TestOpenInMemory {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestOpenInMemory(String name) {
-    super(name);
-  }
 
   private NetcdfFile openInMemory(String filename) throws IOException {
     String pathname = TestDir.cdmLocalTestDataDir + filename;
@@ -36,6 +32,7 @@ public class TestOpenInMemory extends TestCase {
     return ncfile;
   }
 
+  @Test
   public void testRead() throws IOException {
 
     NetcdfFile ncfile = openInMemory("testWrite.nc");

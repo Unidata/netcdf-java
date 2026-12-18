@@ -1,15 +1,14 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dt.grid;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -35,7 +34,7 @@ public class TestGridSubset {
   private static final double TOLERANCE = 1.0e-4;
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testRegular() throws Exception {
     try (GridDataset dataset = GridDataset.open(TestDir.cdmUnitTestDir + "conventions/nuwg/03061219_ruc.nc")) {
 
@@ -70,7 +69,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGrib() throws Exception {
     try (GridDataset dataset = GridDataset.open(TestDir.cdmUnitTestDir + "formats/grib1/AVN.wmo")) {
 
@@ -91,7 +90,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testWRF() throws Exception {
     try (GridDataset dataset = GridDataset.open(TestDir.cdmUnitTestDir + "conventions/wrf/wrfout_v2_Lambert.nc")) {
 
@@ -130,7 +129,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testMSG() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "transforms/Eumetsat.VerticalPerspective.grb";
     try (GridDataset dataset = GridDataset.open(filename)) {
@@ -167,7 +166,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void test2D() throws Exception {
     try (GridDataset dataset = GridDataset.open(TestDir.cdmUnitTestDir + "conventions/cf/mississippi.nc")) {
 
@@ -225,7 +224,7 @@ public class TestGridSubset {
 
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testLatLonSubset() throws Exception {
     try (GridDataset dataset =
         GridDataset.open(TestDir.cdmUnitTestDir + "conventions/problem/SUPER-NATIONAL_latlon_IR_20070222_1600.nc")) {
@@ -265,7 +264,7 @@ public class TestGridSubset {
 
   // longitude subsetting (CoordAxis1D regular)
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testLatLonSubset2() throws Exception {
     try (GridDataset dataset =
         GridDataset.open(TestDir.cdmUnitTestDir + "tds/ncep/GFS_Global_onedeg_20100913_0000.grib2")) {
@@ -300,7 +299,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testVerticalAxis() throws Exception {
     String uri = TestDir.cdmUnitTestDir + "ncml/nc/cg/CG2006158_120000h_usfc.nc";
     String varName = "CGusfc";
@@ -332,7 +331,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testBBSubsetVP() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "transforms/Eumetsat.VerticalPerspective.grb";
     try (GridDataset dataset = GridDataset.open(filename)) {
@@ -362,7 +361,7 @@ public class TestGridSubset {
 
   // x,y in meters
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testBBSubsetUnits() throws Exception {
     try (GridDataset dataset = GridDataset.open(TestDir.cdmUnitTestDir + "ncml/testBBSubsetUnits.ncml")) {
       logger.debug("file = {}", dataset.getLocation());
@@ -397,7 +396,7 @@ public class TestGridSubset {
   }
 
   @Test
-  @Ignore("Does this file exist in a shared location?")
+  @Disabled("Does this file exist in a shared location?")
   public void testBBSubsetVP2() throws Exception {
     String filename =
         "C:/Documents and Settings/caron/My Documents/downloads/MSG2-SEVI-MSGCLAI-0000-0000-20070522114500.000000000Z-582760.grb";
@@ -512,7 +511,7 @@ public class TestGridSubset {
 
   // has runtime(time), time(time)
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testTPgribCollection() throws Exception {
     try (GridDataset dataset = GridDataset.open(TestDir.cdmUnitTestDir + "gribCollections/tp/GFSonedega.ncx4")) {
       GeoGrid grid = dataset.findGridByName("Pressure_surface");
@@ -538,7 +537,7 @@ public class TestGridSubset {
       assert time != null;
       assert runtime.getSize() == time.getSize();
       assert runtime.getSize() == 1;
-      Assert.assertEquals(runtime.getDimension(0), time.getDimension(0));
+      Assertions.assertEquals(runtime.getDimension(0), time.getDimension(0));
 
       // read a random point
       Array data = grid.readDataSlice(1, 0, 10, 20);
@@ -547,7 +546,7 @@ public class TestGridSubset {
       logger.debug(Ncdump.printArray(data, "org", null));
       logger.debug(Ncdump.printArray(data2, "subset", null));
 
-      Assert.assertTrue(CompareNetcdf2.compareData("slice", data, data2));
+      Assertions.assertTrue(CompareNetcdf2.compareData("slice", data, data2));
 
     }
   }

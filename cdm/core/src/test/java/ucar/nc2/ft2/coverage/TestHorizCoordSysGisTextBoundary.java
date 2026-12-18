@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2024-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.coverage;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -5,7 +10,7 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestHorizCoordSysGisTextBoundary {
 

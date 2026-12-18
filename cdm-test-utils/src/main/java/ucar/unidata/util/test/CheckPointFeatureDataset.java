@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.unidata.util.test;
@@ -14,7 +14,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.DataType;
@@ -112,17 +112,17 @@ public class CheckPointFeatureDataset {
     CalendarDate d1 = fdataset.getCalendarDateStart();
     CalendarDate d2 = fdataset.getCalendarDateEnd();
     if ((d1 != null) && (d2 != null)) {
-      Assert.assertTrue("calendar date min <= max", d1.isBefore(d2) || d1.equals(d2));
+      Assertions.assertTrue(d1.isBefore(d2) || d1.equals(d2), "calendar date min <= max");
     }
 
     List<VariableSimpleIF> dataVars = fdataset.getDataVariables();
-    Assert.assertNotNull("fdataset.getDataVariables()", dataVars);
+    Assertions.assertNotNull(dataVars, "fdataset.getDataVariables()");
     for (VariableSimpleIF v : dataVars) {
-      Assert.assertNotNull(v.getShortName(), fdataset.getDataVariable(v.getShortName()));
+      Assertions.assertNotNull(fdataset.getDataVariable(v.getShortName()), v.getShortName());
     }
 
     // FeatureDatasetPoint
-    Assert.assertTrue("fdataset instanceof FeatureDatasetPoint", fdataset instanceof FeatureDatasetPoint);
+    Assertions.assertTrue(fdataset instanceof FeatureDatasetPoint, "fdataset instanceof FeatureDatasetPoint");
     FeatureDatasetPoint fdpoint = (FeatureDatasetPoint) fdataset;
 
     for (DsgFeatureCollection fc : fdpoint.getPointFeatureCollectionList()) {
@@ -131,7 +131,7 @@ public class CheckPointFeatureDataset {
       if (fc instanceof PointFeatureCollection) {
         PointFeatureCollection pfc = (PointFeatureCollection) fc;
         count = checkPointFeatureCollection(pfc, show);
-        Assert.assertEquals("PointFeatureCollection getData count = size", count, pfc.size());
+        Assertions.assertEquals(count, pfc.size(), "PointFeatureCollection getData count = size");
 
       } else if (fc instanceof StationTimeSeriesFeatureCollection) {
         count = checkStationFeatureCollection((StationTimeSeriesFeatureCollection) fc);
@@ -162,17 +162,17 @@ public class CheckPointFeatureDataset {
 
   static void checkDsgFeatureCollection(DsgFeatureCollection dsg) throws IOException {
     String what = dsg.getClass().getName();
-    Assert.assertNotNull(what + " name", dsg.getName());
-    Assert.assertNotNull(what + " featureTYpe", dsg.getCollectionFeatureType());
-    Assert.assertNotNull(what + " timeUnit", dsg.getTimeUnit());
+    Assertions.assertNotNull(dsg.getName(), what + " name");
+    Assertions.assertNotNull(dsg.getCollectionFeatureType(), what + " featureTYpe");
+    Assertions.assertNotNull(dsg.getTimeUnit(), what + " timeUnit");
     // Assert.assertNotNull(what + " altUnits", dsg.getAltUnits());
     // Assert.assertNotNull(what + " extraVars", dsg.getExtraVariables());
   }
 
   static void checkInfo(DsgFeatureCollection dsg) throws IOException {
-    Assert.assertNotNull(dsg.getBoundingBox());
-    Assert.assertNotNull(dsg.getCalendarDateRange());
-    Assert.assertNotNull(dsg.size() > 0);
+    Assertions.assertNotNull(dsg.getBoundingBox());
+    Assertions.assertNotNull(dsg.getCalendarDateRange());
+    Assertions.assertNotNull(dsg.size() > 0);
   }
 
   static int checkPointFeatureCollection(PointFeatureCollection pfc, boolean show) throws IOException {
@@ -198,10 +198,10 @@ public class CheckPointFeatureDataset {
     Set<String> profileNames = new HashSet<>();
     for (ProfileFeature profile : profileFeatureCollection) {
       checkDsgFeatureCollection(profile);
-      Assert.assertNotNull("ProfileFeature time", profile.getTime());
-      Assert.assertNotNull("ProfileFeature latlon", profile.getLatLon());
-      Assert.assertNotNull("ProfileFeature featureData", profile.getFeatureData());
-      Assert.assertTrue(!profileNames.contains(profile.getName()));
+      Assertions.assertNotNull(profile.getTime(), "ProfileFeature time");
+      Assertions.assertNotNull(profile.getLatLon(), "ProfileFeature latlon");
+      Assertions.assertNotNull(profile.getFeatureData(), "ProfileFeature featureData");
+      Assertions.assertTrue(!profileNames.contains(profile.getName()));
       profileNames.add(profile.getName());
 
       // assert pf.getTime() != null;
@@ -221,12 +221,12 @@ public class CheckPointFeatureDataset {
 
     // try a subset
     LatLonRect bb = sfc.getBoundingBox();
-    Assert.assertNotNull(bb);
+    Assertions.assertNotNull(bb);
     LatLonRect bb2 = new LatLonRect(bb.getLowerLeftPoint(), bb.getHeight() / 2, bb.getWidth() / 2);
     System.out.println(" BB Subset= " + bb2.toString2());
     StationTimeSeriesFeatureCollection sfcSub = sfc.subset(bb2);
     int countSub = countLocations(sfcSub);
-    Assert.assertTrue(countSub <= countStns);
+    Assertions.assertTrue(countSub <= countStns);
     System.out.println("  nobs= " + sfcSub.size());
 
     /*
@@ -305,8 +305,8 @@ public class CheckPointFeatureDataset {
     int count = 0;
     for (StationProfileFeature spf : stationProfileFeatureCollection) {
       checkDsgFeatureCollection(spf);
-      Assert.assertNotNull("StationProfileFeature latlon", spf.getLatLon());
-      Assert.assertNotNull("StationProfileFeature featureData", spf.getFeatureData());
+      Assertions.assertNotNull(spf.getLatLon(), "StationProfileFeature latlon");
+      Assertions.assertNotNull(spf.getFeatureData(), "StationProfileFeature featureData");
 
       // iterates through the profile but not the profile data
       List<CalendarDate> times = spf.getTimes();
@@ -321,10 +321,10 @@ public class CheckPointFeatureDataset {
       Set<String> profileNames = new HashSet<>();
       for (ProfileFeature profile : spf) {
         checkDsgFeatureCollection(profile);
-        Assert.assertNotNull("ProfileFeature time", profile.getTime());
-        Assert.assertNotNull("ProfileFeature latlon", profile.getLatLon());
-        Assert.assertNotNull("ProfileFeature featureData", profile.getFeatureData());
-        Assert.assertTrue(!profileNames.contains(profile.getName()));
+        Assertions.assertNotNull(profile.getTime(), "ProfileFeature time");
+        Assertions.assertNotNull(profile.getLatLon(), "ProfileFeature latlon");
+        Assertions.assertNotNull(profile.getFeatureData(), "ProfileFeature featureData");
+        Assertions.assertTrue(!profileNames.contains(profile.getName()));
         profileNames.add(profile.getName());
 
         if (show) {
@@ -347,15 +347,15 @@ public class CheckPointFeatureDataset {
     int count = 0;
     for (TrajectoryProfileFeature section : sectionFeatureCollection) {
       checkDsgFeatureCollection(section);
-      Assert.assertNotNull("SectionFeature featureData", section.getFeatureData());
+      Assertions.assertNotNull(section.getFeatureData(), "SectionFeature featureData");
 
       Set<String> profileNames = new HashSet<>();
       for (ProfileFeature profile : section) {
         checkDsgFeatureCollection(profile);
-        Assert.assertNotNull("ProfileFeature time", profile.getTime());
-        Assert.assertNotNull("ProfileFeature latlon", profile.getLatLon());
-        Assert.assertNotNull("ProfileFeature featureData", profile.getFeatureData());
-        Assert.assertTrue(!profileNames.contains(profile.getName()));
+        Assertions.assertNotNull(profile.getTime(), "ProfileFeature time");
+        Assertions.assertNotNull(profile.getLatLon(), "ProfileFeature latlon");
+        Assertions.assertNotNull(profile.getFeatureData(), "ProfileFeature featureData");
+        Assertions.assertTrue(!profileNames.contains(profile.getName()));
         profileNames.add(profile.getName());
 
         if (show) {
@@ -406,13 +406,13 @@ public class CheckPointFeatureDataset {
   // read and test the data
   static private void checkPointFeature(PointFeature pobs, CalendarDateUnit timeUnit) throws java.io.IOException {
 
-    Assert.assertNotNull("PointFeature location", pobs.getLocation());
-    Assert.assertNotNull("PointFeature time", pobs.getNominalTimeAsCalendarDate());
-    Assert.assertNotNull("PointFeature dataAll", pobs.getDataAll());
-    Assert.assertNotNull("PointFeature featureData", pobs.getFeatureData());
+    Assertions.assertNotNull(pobs.getLocation(), "PointFeature location");
+    Assertions.assertNotNull(pobs.getNominalTimeAsCalendarDate(), "PointFeature time");
+    Assertions.assertNotNull(pobs.getDataAll(), "PointFeature dataAll");
+    Assertions.assertNotNull(pobs.getFeatureData(), "PointFeature featureData");
 
-    Assert.assertEquals("PointFeature makeCalendarDate", timeUnit.makeCalendarDate(pobs.getObservationTime()),
-        pobs.getObservationTimeAsCalendarDate());
+    Assertions.assertEquals(timeUnit.makeCalendarDate(pobs.getObservationTime()),
+        pobs.getObservationTimeAsCalendarDate(), "PointFeature makeCalendarDate");
 
     assert timeUnit.makeCalendarDate(pobs.getObservationTime()).equals(pobs.getObservationTimeAsCalendarDate());
     checkData(pobs.getDataAll());

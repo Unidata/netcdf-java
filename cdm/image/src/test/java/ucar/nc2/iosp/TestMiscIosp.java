@@ -1,12 +1,11 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.iosp;
 
-import org.junit.*;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -22,19 +21,19 @@ import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 
 /** Misc tests on iosp, mostly just sanity (opens ok) */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestMiscIosp {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static int leaks;
 
-  @BeforeClass
+  @BeforeAll
   public static void startup() {
     RandomAccessFile.setDebugLeaks(true);
     RandomAccessFile.enableDefaultGlobalFileCache();
     leaks = RandomAccessFile.getOpenFiles().size();
   }
 
-  @AfterClass
+  @AfterAll
   public static void checkLeaks() {
     FileCache.shutdown();
     RandomAccessFile.setGlobalFileCache(null);

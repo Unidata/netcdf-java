@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 2026 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2026-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.internal.ncml.s3;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
@@ -14,11 +14,10 @@ import java.io.StringReader;
 import java.net.InetSocketAddress;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.ma2.InvalidRangeException;
@@ -27,13 +26,15 @@ import ucar.nc2.dataset.NetcdfDataset;
 import ucar.nc2.internal.ncml.NcmlReader;
 import ucar.nc2.write.NetcdfFormatWriter;
 
+import java.io.File;
+
 /** Reads HTTP datasets referenced by NcML documents with a cdms3 base location. */
 public class TestNcmlAbsoluteReferences {
   private static final String BASE = "cdms3://profile@localhost/bucket?site/wrapper.ncml#delimiter=/";
   private static final String NAMESPACE = "http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2";
 
-  @Rule
-  public final TemporaryFolder temporaryFolder = new TemporaryFolder();
+  @TempDir
+  public File temporaryFolder;
 
   private HttpServer server;
   private String datasetUrl;
@@ -44,9 +45,9 @@ public class TestNcmlAbsoluteReferences {
    * @throws IOException if the file or HTTP server cannot be created
    * @throws InvalidRangeException if the fixture values do not match the time dimension
    */
-  @Before
+  @BeforeEach
   public void setUp() throws IOException, InvalidRangeException {
-    Path fixture = temporaryFolder.newFile("data.nc").toPath();
+    Path fixture = Files.createFile(temporaryFolder.toPath().resolve("data.nc")).toFile().toPath();
     NetcdfFormatWriter.Builder builder = NetcdfFormatWriter.createNewNetcdf3(fixture.toString());
     builder.addDimension("time", 2);
     builder.addVariable("time", DataType.DOUBLE, "time");
@@ -61,7 +62,7 @@ public class TestNcmlAbsoluteReferences {
   }
 
   /** Stop the HTTP server, including when setup or a dataset read fails. */
-  @After
+  @AfterEach
   public void tearDown() {
     if (server != null) {
       server.stop(0);

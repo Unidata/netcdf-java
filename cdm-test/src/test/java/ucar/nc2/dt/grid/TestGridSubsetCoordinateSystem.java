@@ -1,15 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dt.grid;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Range;
@@ -29,18 +26,18 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test Grid CoordSystem and subsets are ok
  *
  * @author caron
  * @since 4/11/2015
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGridSubsetCoordinateSystem {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -67,16 +64,16 @@ public class TestGridSubsetCoordinateSystem {
     return result;
   }
 
-  final String filename, gridName;
+  String filename, gridName;
 
-  public TestGridSubsetCoordinateSystem(String filename, String gridName) {
-    this.filename = filename;
-    this.gridName = gridName;
-  }
+  
 
   // has runtime(time), time(time)
-  @Test
-  public void testGridDomain() throws Exception {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testGridDomain(String filename, String gridName) throws Exception {
+    this.filename = filename;
+      this.gridName = gridName;
     System.err.printf("%nOpen %s grid='%s'%n", filename, gridName);
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/indexOnly"));
     try (GridDataset dataset = GridDataset.open(filename)) {
@@ -107,15 +104,18 @@ public class TestGridSubsetCoordinateSystem {
     }
   }
 
-  @Test
-  public void testCoordinateSystemDomain() throws Exception {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testCoordinateSystemDomain(String filename, String gridName) throws Exception {
+    this.filename = filename;
+      this.gridName = gridName;
     System.err.printf("%nOpen %s grid='%s'%n", filename, gridName);
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/indexOnly"));
 
     try (NetcdfDataset ncd = NetcdfDatasets.openDataset(filename)) {
-      Assert.assertNotNull(filename, ncd);
+      Assertions.assertNotNull(ncd, filename);
       VariableDS vds = (VariableDS) ncd.findVariable(gridName);
-      Assert.assertNotNull(gridName, vds);
+      Assertions.assertNotNull(vds, gridName);
       for (CoordinateSystem cs : vds.getCoordinateSystems()) {
         System.err.printf("  CoordinateSystem= '%s'%n", cs);
         testDomain("CoordinateSystem ", vds.getDimensions(), cs.getCoordinateAxes());

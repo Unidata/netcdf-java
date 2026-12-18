@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2;
@@ -8,11 +8,8 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.constants.FeatureType;
@@ -20,12 +17,13 @@ import ucar.unidata.util.test.CheckPointFeatureDataset;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
+@NeedsCdmUnitTest
 public class TestPointDatasets {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     String datadir = TestDir.cdmUnitTestDir;
 
@@ -43,16 +41,16 @@ public class TestPointDatasets {
   int countExpected;
   boolean show = false;
 
-  public TestPointDatasets(String location, FeatureType ftype, int countExpected) {
+
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void checkPointFeatureDataset(String location, FeatureType ftype, int countExpected) throws IOException {
     this.location = location;
     this.ftype = ftype;
     this.countExpected = countExpected;
-  }
-
-  @Test
-  public void checkPointFeatureDataset() throws IOException {
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, ftype, show);
-    Assert.assertEquals("npoints", countExpected, checker.check());
+    Assertions.assertEquals(countExpected, checker.check(), "npoints");
   }
 }
 

@@ -1,11 +1,13 @@
+/*
+ * Copyright (c) 2023-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft.point.remote;
 
 import java.util.Formatter;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.constants.FeatureType;
 import ucar.nc2.ft.FeatureDatasetFactoryManager;
 import ucar.nc2.ft.FeatureDatasetPoint;
@@ -20,16 +22,17 @@ import java.util.List;
 
 import static com.google.common.truth.Truth.assertThat;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestPointStream {
 
   public static final String cfDocDsgExamplesDir = TestDir.cdmLocalTestDataDir + "cfDocDsgExamples/";
   public static final String pointDir = TestDir.cdmLocalTestDataDir + "point/";
 
-  @Rule
-  public TemporaryFolder temporaryFolder = new TemporaryFolder();
+  @TempDir
+  public File temporaryFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -43,13 +46,13 @@ public class TestPointStream {
 
   String location;
 
-  public TestPointStream(String location) {
-    this.location = location;
-  }
 
-  @Test
-  public void roundTrip() throws IOException {
-    File outFile = temporaryFolder.newFile();
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void roundTrip(String location) throws IOException {
+    this.location = location;
+    File outFile = File.createTempFile("temp", null, temporaryFolder);
     Formatter errlog = new Formatter();
     try (FeatureDatasetPoint fdPoint =
         (FeatureDatasetPoint) FeatureDatasetFactoryManager.open(FeatureType.ANY_POINT, location, null, errlog)) {

@@ -1,13 +1,13 @@
 /*
- * Copyright (c) 1998-2017 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE.txt for license information.
  */
 package ucar.nc2.ncml;
 
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
@@ -27,7 +27,7 @@ import static java.lang.Math.toIntExact;
 
 /** Test FMRC NcML aggregations using a directory scan and explicitly listed datasets. */
 // Ignoring AggFmrc until we decide what were doing with them
-// @Ignore
+// @Disabled
 public class TestAggFmrc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -48,7 +48,7 @@ public class TestAggFmrc {
   /**
    * Read aggregation of unsigned variable for test
    */
-  @Before
+  @BeforeEach
   public void prepAggDataset() {
     String filenameScan = "file:./" + TestNcmlRead.topDir + "fmrc/" + FILENAME_SCAN;
     String filenameExplicit = "file:./" + TestNcmlRead.topDir + "fmrc/" + FILENAME_EXPLICIT;
@@ -58,13 +58,13 @@ public class TestAggFmrc {
     try {
 
       fmrcScan = Fmrc.open(filenameScan, null);
-      Assert.assertNotNull(fmrcScan);
+      Assertions.assertNotNull(fmrcScan);
       GridDataset bestScan = fmrcScan.getDatasetBest();
       Variable bestScanVar = bestScan.findGridByName(AGG_VAR_NAME).getVariable();
       valuesBestScanVar = bestScanVar.read();
 
       fmrcExplicit = Fmrc.open(filenameExplicit, null);
-      Assert.assertNotNull(fmrcExplicit);
+      Assertions.assertNotNull(fmrcExplicit);
       GridDataset bestExplicit = fmrcExplicit.getDatasetBest();
       Variable bestExplicitVar = bestExplicit.findGridByName(AGG_VAR_NAME).getVariable();
       valuesBestExplicitVar = bestExplicitVar.read();
@@ -97,22 +97,22 @@ public class TestAggFmrc {
   @Test
   public void testAggVarShape() {
     for (Variable var : new Variable[] {varScan, varExplicit}) {
-      Assert.assertEquals(3, var.getShape(0));
-      Assert.assertEquals(21, var.getShape(1));
-      Assert.assertEquals(6, var.getShape(2));
-      Assert.assertEquals(39, var.getShape(3));
-      Assert.assertEquals(45, var.getShape(4));
+      Assertions.assertEquals(3, var.getShape(0));
+      Assertions.assertEquals(21, var.getShape(1));
+      Assertions.assertEquals(6, var.getShape(2));
+      Assertions.assertEquals(39, var.getShape(3));
+      Assertions.assertEquals(45, var.getShape(4));
     }
   }
 
   @Test
   public void testAggVarShapes() {
-    Assert.assertArrayEquals(varScan.getShape(), varExplicit.getShape());
+    Assertions.assertArrayEquals(varScan.getShape(), varExplicit.getShape());
   }
 
   @Test
   public void testAggVarRank() {
-    Assert.assertEquals(varScan.getRank(), varExplicit.getRank());
+    Assertions.assertEquals(varScan.getRank(), varExplicit.getRank());
   }
 
   @Test
@@ -130,7 +130,7 @@ public class TestAggFmrc {
       idx.set(loc);
       float a = valuesScan.getFloat(idx);
       float b = valuesExplicit.getFloat(idx);
-      Assert.assertEquals(a, b, 0);
+      Assertions.assertEquals(a, b, 0);
     }
   }
 
@@ -158,24 +158,24 @@ public class TestAggFmrc {
     float a = valuesScan.getFloat(idxAgg);
     float b = valuesExplicit.getFloat(idxAgg);
     float orig = valuesA.getFloat(0);
-    Assert.assertEquals(a, orig, 0);
-    Assert.assertEquals(b, orig, 0);
+    Assertions.assertEquals(a, orig, 0);
+    Assertions.assertEquals(b, orig, 0);
 
     // test last value in valC and agg vales
     idxAgg.set(endAgg);
     a = valuesScan.getFloat(idxAgg);
     b = valuesExplicit.getFloat(idxAgg);
     orig = valuesC.getFloat(toIntExact(valuesC.getSize()) - 1);
-    Assert.assertEquals(a, orig, 0);
-    Assert.assertEquals(b, orig, 0);
+    Assertions.assertEquals(a, orig, 0);
+    Assertions.assertEquals(b, orig, 0);
 
     // test first value in valB against agg vals
     idxAgg.set(startFileBInAgg);
     a = valuesScan.getFloat(idxAgg);
     b = valuesExplicit.getFloat(idxAgg);
     orig = valuesB.getFloat(0);
-    Assert.assertEquals(a, orig, 0);
-    Assert.assertEquals(b, orig, 0);
+    Assertions.assertEquals(a, orig, 0);
+    Assertions.assertEquals(b, orig, 0);
   }
 
   @Test
@@ -184,11 +184,11 @@ public class TestAggFmrc {
     List<CalendarDate> scanRunTimes = fmrcScan.getRunDates();
     List<CalendarDate> explicitRunTimes = fmrcExplicit.getRunDates();
 
-    Assert.assertEquals(scanRunTimes.size(), 3);
-    Assert.assertEquals(explicitRunTimes.size(), scanRunTimes.size());
+    Assertions.assertEquals(scanRunTimes.size(), 3);
+    Assertions.assertEquals(explicitRunTimes.size(), scanRunTimes.size());
 
     for (int i = 0; i < scanRunTimes.size(); i++) {
-      Assert.assertTrue(explicitRunTimes.get(i).equals(scanRunTimes.get(i)));
+      Assertions.assertTrue(explicitRunTimes.get(i).equals(scanRunTimes.get(i)));
     }
 
   }
@@ -199,18 +199,18 @@ public class TestAggFmrc {
     List<CalendarDate> scanForecastTimes = fmrcScan.getForecastDates();
     List<CalendarDate> explicitForecastTimes = fmrcExplicit.getForecastDates();
 
-    Assert.assertEquals(scanForecastTimes.size(), scanForecastTimes.size());
-    Assert.assertEquals(explicitForecastTimes.size(), 24);
+    Assertions.assertEquals(scanForecastTimes.size(), scanForecastTimes.size());
+    Assertions.assertEquals(explicitForecastTimes.size(), 24);
 
     for (int i = 0; i < scanForecastTimes.size(); i++) {
-      Assert.assertTrue(scanForecastTimes.get(i).equals(explicitForecastTimes.get(i)));
+      Assertions.assertTrue(scanForecastTimes.get(i).equals(explicitForecastTimes.get(i)));
     }
 
   }
 
   @Test
   public void FmrcForecastOffsets() {
-    Assert.assertArrayEquals(fmrcExplicit.getForecastOffsets(), fmrcScan.getForecastOffsets(), 0);
+    Assertions.assertArrayEquals(fmrcExplicit.getForecastOffsets(), fmrcScan.getForecastOffsets(), 0);
   }
 
   @Test
@@ -235,31 +235,31 @@ public class TestAggFmrc {
     float a = valuesBestScanVar.getFloat(idxAgg);
     float b = valuesBestExplicitVar.getFloat(idxAgg);
     float orig = valuesA.getFloat(0);
-    Assert.assertEquals(a, orig, 0);
-    Assert.assertEquals(b, orig, 0);
+    Assertions.assertEquals(a, orig, 0);
+    Assertions.assertEquals(b, orig, 0);
 
     // test last value in valC and agg vales
     idxAgg.set(endFmrc);
     a = valuesBestScanVar.getFloat(idxAgg);
     b = valuesBestExplicitVar.getFloat(idxAgg);
     orig = valuesC.getFloat(toIntExact(valuesC.getSize()) - 1);
-    Assert.assertEquals(a, orig, 0);
-    Assert.assertEquals(b, orig, 0);
+    Assertions.assertEquals(a, orig, 0);
+    Assertions.assertEquals(b, orig, 0);
 
     // test first value in valB against agg vals
     idxAgg.set(startFileBInFmrc);
     a = valuesBestScanVar.getFloat(idxAgg);
     b = valuesBestExplicitVar.getFloat(idxAgg);
     orig = valuesB.getFloat(0);
-    Assert.assertEquals(a, orig, 0);
-    Assert.assertEquals(b, orig, 0);
+    Assertions.assertEquals(a, orig, 0);
+    Assertions.assertEquals(b, orig, 0);
 
   }
 
   /**
    * close out datasets when tests are finished
    */
-  @After
+  @AfterEach
   public void closeAggDataset() {
     try {
       ncfileScan.close();

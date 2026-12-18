@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.units;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -30,9 +30,10 @@ public class TestDateFromString {
   public void testGetDateUsingSimpleDateFormat() {
     String dateFormatString = "yyyyMMdd_HHmm";
     Date date = DateFromString.getDateUsingSimpleDateFormat(fileName, dateFormatString);
-    Assert.assertEquals("Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <"
-        + dateAsISOString + "[" + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <"
-        + dateFormatString + ">", date.getTime(), dateAsLong);
+    Assertions.assertEquals(date.getTime(), dateAsLong,
+        "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
+            + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <" + dateFormatString
+            + ">");
   }
 
   @Test
@@ -41,9 +42,10 @@ public class TestDateFromString {
 
     Date date = DateFromString.getDateUsingCompleteDateFormat(fileName, dateFormatString);
     System.out.printf("date = %s%n", date);
-    Assert.assertEquals("Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <"
-        + dateAsISOString + "[" + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <"
-        + dateFormatString + ">", date.getTime(), dateAsLong);
+    Assertions.assertEquals(date.getTime(), dateAsLong,
+        "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
+            + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <" + dateFormatString
+            + ">");
   }
 
   @Test
@@ -51,9 +53,10 @@ public class TestDateFromString {
     String matchPattern = ".*([0-9]{4})([0-9]{2})([0-9]{2})_([0-9]{2})([0-9]{2}).*grib";
     String substitutionPattern = "$1-$2-$3T$4:$5";
     Date date = DateFromString.getDateUsingRegExp(fileName, matchPattern, substitutionPattern);
-    Assert.assertEquals("Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <"
-        + dateAsISOString + "[" + dateAsLong + "]>." + "\nUsing fileName <" + fileName + ">, matchPattern <"
-        + matchPattern + ">, and substitutionPattern <" + substitutionPattern + ">", date.getTime(), dateAsLong);
+    Assertions.assertEquals(date.getTime(), dateAsLong,
+        "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
+            + dateAsLong + "]>." + "\nUsing fileName <" + fileName + ">, matchPattern <" + matchPattern
+            + ">, and substitutionPattern <" + substitutionPattern + ">");
   }
 
   @Test
@@ -64,11 +67,10 @@ public class TestDateFromString {
 
     Date date =
         DateFromString.getDateUsingRegExpAndDateFormat(fileName, matchPattern, substitutionPattern, dateFormatString);
-    Assert.assertEquals(
+    Assertions.assertEquals(date.getTime(), dateAsLong,
         "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
             + dateAsLong + "]>." + "\nUsing fileName <" + fileName + ">, matchPattern <" + matchPattern
-            + ">, substitutionPattern <" + substitutionPattern + ">, and dateFormatString <" + dateFormatString + ">",
-        date.getTime(), dateAsLong);
+            + ">, substitutionPattern <" + substitutionPattern + ">, and dateFormatString <" + dateFormatString + ">");
   }
 
 

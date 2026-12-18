@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.dods;
 
 import java.io.IOException;
@@ -5,8 +10,7 @@ import opendap.dap.DAP2Exception;
 import opendap.dap.DAS;
 import opendap.dap.DConnect2;
 import opendap.dap.DDS;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.util.test.category.NotPullRequest;
 
 public class TestDodsV {
@@ -32,7 +36,7 @@ public class TestDodsV {
   }
 
   @Test
-  @Category(NotPullRequest.class)
+  @NotPullRequest
   public void testStuff() throws IOException, DAP2Exception {
     // doit("http://localhost:8080/thredds/dodsC/ncdodsTest/conventions/zebra/SPOL_3Volumes.nc");
     doit("https://iridl.ldeo.columbia.edu/SOURCES/.CAYAN/dods");

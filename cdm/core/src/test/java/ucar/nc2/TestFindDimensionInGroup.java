@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2015-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -51,13 +56,13 @@ public class TestFindDimensionInGroup {
      */
     ncFile.finish();
 
-    Assert.assertSame(dim, ncFile.findDimension("dim"));
-    Assert.assertSame(dim, ncFile.findDimension("/dim"));
-    Assert.assertSame(subDim, ncFile.findDimension("subGroup/subDim"));
-    Assert.assertSame(subDim, ncFile.findDimension("/subGroup/subDim"));
-    Assert.assertSame(subSubDim, ncFile.findDimension("subGroup/subSubGroup/subSubDim"));
+    Assertions.assertSame(dim, ncFile.findDimension("dim"));
+    Assertions.assertSame(dim, ncFile.findDimension("/dim"));
+    Assertions.assertSame(subDim, ncFile.findDimension("subGroup/subDim"));
+    Assertions.assertSame(subDim, ncFile.findDimension("/subGroup/subDim"));
+    Assertions.assertSame(subSubDim, ncFile.findDimension("subGroup/subSubGroup/subSubDim"));
 
-    Assert.assertNull(ncFile.findDimension("subGroup/nonExistentDim"));
-    Assert.assertNull(ncFile.findDimension("/subGroup/subDim/"));
+    Assertions.assertNull(ncFile.findDimension("subGroup/nonExistentDim"));
+    Assertions.assertNull(ncFile.findDimension("/subGroup/subDim/"));
   }
 }

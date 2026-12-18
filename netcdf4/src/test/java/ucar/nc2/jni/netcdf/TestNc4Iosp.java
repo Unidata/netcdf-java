@@ -1,17 +1,22 @@
+/*
+ * Copyright (c) 2023-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.jni.netcdf;
 
-import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.Attribute;
 import java.io.IOException;
 import ucar.nc2.ffi.netcdf.NetcdfClibrary;
 
 public class TestNc4Iosp {
 
-  @Before
+  @BeforeEach
   public void checkLibrary() {
-    Assume.assumeTrue("Netcdf-4 C library not present", NetcdfClibrary.isLibraryPresent());
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "Netcdf-4 C library not present");
   }
 
   @Test

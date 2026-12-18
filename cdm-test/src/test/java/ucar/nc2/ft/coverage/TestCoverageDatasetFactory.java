@@ -1,11 +1,16 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft.coverage;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.dataset.NetcdfDatasets;
 import ucar.nc2.ft2.coverage.CoverageDatasetFactory;
 import ucar.nc2.ft2.coverage.FeatureDatasetCoverage;
@@ -13,19 +18,19 @@ import ucar.unidata.io.RandomAccessFile;
 
 public class TestCoverageDatasetFactory {
 
-  @BeforeClass
+  @BeforeAll
   public static void setupCaches() {
     RandomAccessFile.enableDefaultGlobalFileCache();
     NetcdfDatasets.initNetcdfFileCache(1, 10, 15, 200);
   }
 
-  @AfterClass
+  @AfterAll
   public static void shutdownCaches() {
     NetcdfDatasets.shutdown();
     RandomAccessFile.setGlobalFileCache(null);
   }
 
-  @After
+  @AfterEach
   public void cleanupAfterEach() {
     NetcdfDatasets.getNetcdfFileCache().clearCache(true);
     RandomAccessFile.getGlobalFileCache().clearCache(true);

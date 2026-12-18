@@ -1,12 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2;
 
 import com.google.common.io.Files;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.TestDir;
@@ -32,7 +32,7 @@ public class TestNcDump {
       File expectedOutputFile = new File(TestDir.cdmLocalTestDataDir, "testUnsignedFillValue.dump");
       String expectedOutput = Files.toString(expectedOutputFile, StandardCharsets.UTF_8);
 
-      Assert.assertEquals(toUnixEOLs(expectedOutput), toUnixEOLs(sw.toString()));
+      Assertions.assertEquals(toUnixEOLs(expectedOutput), toUnixEOLs(sw.toString()));
     }
   }
 
@@ -45,7 +45,7 @@ public class TestNcDump {
       File expectedOutputFile = new File(TestDir.cdmLocalTestDataDir, "testNestedGroups.dump");
       String expectedOutput = Files.toString(expectedOutputFile, StandardCharsets.UTF_8);
 
-      Assert.assertEquals(toUnixEOLs(expectedOutput), toUnixEOLs(sw.toString()));
+      Assertions.assertEquals(toUnixEOLs(expectedOutput), toUnixEOLs(sw.toString()));
     }
   }
 

@@ -1,10 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dt.grid;
 
-import junit.framework.*;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -16,9 +16,10 @@ import java.lang.invoke.MethodHandles;
 
 /** Test in JUnit framework. */
 
-public class TestReadPermute extends TestCase {
+public class TestReadPermute {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
+  @Test
   public void testReadPermute() {
     try {
 

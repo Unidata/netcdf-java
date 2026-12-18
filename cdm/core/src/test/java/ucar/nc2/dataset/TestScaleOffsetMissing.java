@@ -11,9 +11,8 @@ import static java.lang.Float.NaN;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 public class TestScaleOffsetMissing {
 
@@ -33,8 +32,8 @@ public class TestScaleOffsetMissing {
   private static final float expectedValidMinMismatchPacked = 1.5f;
   private static final float expectedValidMaxMismatchPacked = 4;
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testScaleOffsetValidMaxMin() throws URISyntaxException, IOException {

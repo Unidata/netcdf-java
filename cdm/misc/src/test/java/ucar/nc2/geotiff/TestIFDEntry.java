@@ -1,14 +1,12 @@
 /*
- * Copyright (c) 1998-2024 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.geotiff;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -17,19 +15,20 @@ import java.nio.ByteOrder;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * IFDEntry read/write
  *
  * @author Ben Root
  * @since 5/6/2024
  */
-@RunWith(Parameterized.class)
 public class TestIFDEntry {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-  private final IFDEntry ifd;
-  private final int testValue;
+  private IFDEntry ifd;
+  private int testValue;
 
-  @Parameterized.Parameters(name = "{0}_{1}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     // Unsigned
@@ -71,24 +70,24 @@ public class TestIFDEntry {
     return result;
   }
 
-  public TestIFDEntry(IFDEntry ifd, int testValue) {
+
+
+  @ParameterizedTest(name = "{0}_{1}")
+  @MethodSource("getTestParameters")
+  public void testRoundtrip(IFDEntry ifd, int testValue) {
     this.ifd = ifd;
     this.testValue = testValue;
-  }
-
-  @Test
-  public void testRoundtrip() {
     // 16 bytes should be more than enough
     ByteBuffer buffer = ByteBuffer.allocate(16);
     ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;
     buffer.order(byteOrder);
 
     int writeSize = GeoTiff.writeIntValue(buffer, ifd, testValue);
-    Assert.assertEquals(ifd.type.size, writeSize);
+    Assertions.assertEquals(ifd.type.size, writeSize);
     buffer.position(0);
 
     int readValue = GeoTiff.readIntValue(buffer, ifd);
 
-    Assert.assertEquals(testValue, readValue);
+    Assertions.assertEquals(testValue, readValue);
   }
 }

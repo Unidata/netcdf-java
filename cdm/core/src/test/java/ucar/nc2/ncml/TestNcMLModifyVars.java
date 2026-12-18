@@ -1,10 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ncml;
 
-import junit.framework.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -14,15 +16,12 @@ import java.lang.invoke.MethodHandles;
 
 /** Test netcdf dataset in the JUnit framework. */
 
-public class TestNcMLModifyVars extends TestCase {
+public class TestNcMLModifyVars {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestNcMLModifyVars(String name) {
-    super(name);
-  }
 
   NetcdfFile ncfile = null;
 
+  @BeforeEach
   public void setUp() {
     String filename = "file:" + TestNcmlRead.topDir + "modifyVars.xml";
 
@@ -36,10 +35,12 @@ public class TestNcMLModifyVars extends TestCase {
     }
   }
 
+  @AfterEach
   protected void tearDown() throws IOException {
     ncfile.close();
   }
 
+  @Test
   public void testReplaceAtt() {
     // System.out.println("\nncfile = "+ncfile);
     Attribute att = ncfile.findGlobalAttribute("title");
@@ -52,6 +53,7 @@ public class TestNcMLModifyVars extends TestCase {
     assert att.getNumericValue(3) == null;
   }
 
+  @Test
   public void testStructure() {
     Dimension latDim = ncfile.findDimension("lat");
     assert null != latDim;
@@ -66,6 +68,7 @@ public class TestNcMLModifyVars extends TestCase {
     assert timeDim.isUnlimited();
   }
 
+  @Test
   public void testReadNewVar() {
 
     Variable lat = ncfile.findVariable("deltaLat");
@@ -97,6 +100,7 @@ public class TestNcMLModifyVars extends TestCase {
 
   }
 
+  @Test
   public void testReadCoordvar() {
 
     Variable lat = ncfile.findVariable("lat");
@@ -136,6 +140,7 @@ public class TestNcMLModifyVars extends TestCase {
 
   }
 
+  @Test
   public void testReadData() {
 
     Variable v = ncfile.findVariable("rh");
@@ -194,6 +199,7 @@ public class TestNcMLModifyVars extends TestCase {
     }
   }
 
+  @Test
   public void testReadSlice() {
 
     Variable v = ncfile.findVariable("ReletiveHumidity");
@@ -225,6 +231,7 @@ public class TestNcMLModifyVars extends TestCase {
     }
   }
 
+  @Test
   public void testReadSlice2() {
 
     Variable v = ncfile.findVariable("ReletiveHumidity");
@@ -257,6 +264,7 @@ public class TestNcMLModifyVars extends TestCase {
     }
   }
 
+  @Test
   public void testReadDataAlias() {
 
     Variable v = ncfile.findVariable("T");

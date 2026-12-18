@@ -4,10 +4,9 @@ package ucar.nc2.ft.coverage;
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -33,25 +32,25 @@ public class TestCoverageHorizSubset {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testMSG() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "transforms/Eumetsat.VerticalPerspective.grb";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "VAR_3-0-8";
       Coverage coverage = gcs.findCoverageByAttribute(Grib.VARIABLE_ID_ATTNAME, gribId); // "Pixel_scene_type");
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
 
-      Assert.assertEquals("coordSys", 3, cs.getShape().length);
+      Assertions.assertEquals(3, cs.getShape().length, "coordSys");
 
       // bbox = ll: 16.79S 20.5W+ ur: 14.1N 20.09E
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(-16.79, -20.5), LatLonPoint.create(14.1, 20.9));
@@ -71,30 +70,30 @@ public class TestCoverageHorizSubset {
       GeoReferencedArray geo = coverage.readData(params);
 
       int[] expectedShape = new int[] {1, 363, 479};
-      Assert.assertArrayEquals(expectedShape, geo.getData().getShape());
+      Assertions.assertArrayEquals(expectedShape, geo.getData().getShape());
     }
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testLatLonSubset() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "conventions/problem/SUPER-NATIONAL_latlon_IR_20070222_1600.nc";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "micron11";
       Coverage coverage = gcs.findCoverage(gribId);
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
 
-      Assert.assertEquals("rank", 2, cs.getShape().length);
+      Assertions.assertEquals(2, cs.getShape().length, "rank");
 
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(40.0, -100.0), 10.0, 20.0);
       checkLatLonSubset(gcs, coverage, bbox, new int[] {141, 281});
@@ -106,24 +105,24 @@ public class TestCoverageHorizSubset {
 
   // longitude subsetting (CoordAxis1D regular)
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testLongitudeSubset() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "tds/ncep/GFS_Global_onedeg_20100913_0000.grib2";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "VAR_0-3-0_L1";
       Coverage coverage = gcs.findCoverageByAttribute(Grib.VARIABLE_ID_ATTNAME, gribId); // "Pressure_Surface");
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
-      Assert.assertEquals("rank", 3, cs.getShape().length);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
+      Assertions.assertEquals(3, cs.getShape().length, "rank");
 
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(40.0, -100.0), 10.0, 20.0);
       checkLatLonSubset(gcs, coverage, bbox, new int[] {1, 11, 21});
@@ -131,26 +130,26 @@ public class TestCoverageHorizSubset {
   }
 
   @Test
-  @Ignore("The NAM is no longer available. Update to new dataset.")
-  @Category(NeedsExternalResource.class)
+  @Disabled("The NAM is no longer available. Update to new dataset.")
+  @NeedsExternalResource
   public void testCdmRemoteSubset() throws Exception {
     String filename =
         "cdmremote:https://thredds-test.unidata.ucar.edu/thredds/cdmremote/grib/NCEP/NAM/CONUS_40km/conduit/best";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "Pressure_hybrid";
       Coverage coverage = gcs.findCoverage(gribId);
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
-      Assert.assertEquals("rank", 4, cs.getShape().length);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
+      Assertions.assertEquals(4, cs.getShape().length, "rank");
 
       LatLonRect llbb_subset = new LatLonRect(LatLonPoint.create(-15, -140), LatLonPoint.create(55, 30));
 
@@ -161,26 +160,26 @@ public class TestCoverageHorizSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testCrossLongitudeSeam() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "tds/ncep/GFS_Global_0p5deg_20100913_0000.grib2";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "VAR_2-0-0_L1";
       Coverage coverage = gcs.findCoverageByAttribute(Grib.VARIABLE_ID_ATTNAME, gribId); // Land_cover_0__sea_1__land_surface
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       System.out.printf(" org coverage shape=%s%n", Arrays.toString(cs.getShape()));
 
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
-      Assert.assertEquals("rank", 3, cs.getShape().length);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
+      Assertions.assertEquals(3, cs.getShape().length, "rank");
 
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(40.0, -100.0), 10.0, 120.0);
       checkLatLonSubset(gcs, coverage, bbox, new int[] {1, 21, 241});
@@ -188,7 +187,7 @@ public class TestCoverageHorizSubset {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testLongitudeSubsetWithHorizontalStride() throws IOException, InvalidRangeException {
     String filename = TestDir.cdmUnitTestDir + "tds/ncep/GFS_Global_onedeg_20100913_0000.grib2";
     String gribId = "VAR_0-3-0_L1";
@@ -351,12 +350,12 @@ public class TestCoverageHorizSubset {
     SubsetParams params = new SubsetParams().setLatLonBoundingBox(bbox).setTimePresent();
     GeoReferencedArray geo = coverage.readData(params);
     CoverageCoordSys gcs2 = geo.getCoordSysForData();
-    Assert.assertNotNull("CoordSysForData", gcs2);
+    Assertions.assertNotNull(gcs2, "CoordSysForData");
     System.out.printf(" data cs shape=%s%n", Arrays.toString(gcs2.getShape()));
     System.out.printf(" data shape=%s%n", Arrays.toString(geo.getData().getShape()));
 
-    Assert.assertArrayEquals("CoordSys=Data shape", gcs2.getShape(), geo.getData().getShape());
-    Assert.assertArrayEquals("expected data shape", expectedShape, geo.getData().getShape());
+    Assertions.assertArrayEquals(gcs2.getShape(), geo.getData().getShape(), "CoordSys=Data shape");
+    Assertions.assertArrayEquals(expectedShape, geo.getData().getShape(), "expected data shape");
   }
 
 }

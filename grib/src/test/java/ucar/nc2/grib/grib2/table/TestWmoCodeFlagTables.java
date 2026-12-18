@@ -1,15 +1,17 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.grib.grib2.table;
 
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.grib.GribTables;
 import ucar.nc2.grib.grib2.table.WmoCodeFlagTables.TableType;
 import ucar.nc2.grib.grib2.table.WmoCodeFlagTables.WmoTable;
 
-@RunWith(JUnit4.class)
 public class TestWmoCodeFlagTables {
 
   @Test

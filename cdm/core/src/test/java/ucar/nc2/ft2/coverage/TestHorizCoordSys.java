@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.coverage;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -8,8 +13,8 @@ import java.lang.invoke.MethodHandles;
 import java.net.URISyntaxException;
 import java.util.List;
 import java.util.Locale;
-import org.junit.After;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.DataType;
@@ -27,7 +32,7 @@ public class TestHorizCoordSys {
   private static final Locale DEFAULT_LOCALE = Locale.getDefault();
   private static final double TOLERANCE = 1.0e-8;
 
-  @After
+  @AfterEach
   public void resetLocale() {
     Locale.setDefault(DEFAULT_LOCALE);
   }

@@ -1,10 +1,14 @@
+/*
+ * Copyright (c) 2014-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.grib;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -33,7 +37,7 @@ public class TestGribIndexCreationOther {
   private static CollectionUpdateType updateMode = CollectionUpdateType.always;
   private static final boolean show = false;
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribIosp.debugIndexOnlyCount = 0;
     GribCollectionImmutable.countGC = 0;
@@ -45,7 +49,7 @@ public class TestGribIndexCreationOther {
     GribCdmIndex.gribCollectionCache.resetTracking();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
     Formatter out = new Formatter(System.out);
@@ -76,7 +80,7 @@ public class TestGribIndexCreationOther {
 
   /////////////////////////////////////////////////////////
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testFireWx() throws IOException {
     FeatureCollectionConfig config =
@@ -88,7 +92,7 @@ public class TestGribIndexCreationOther {
     System.out.printf("changed = %s%n", changed);
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testRadarNWS() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -103,7 +107,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl(""));
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testWwwCoastalAlaska() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -123,7 +127,7 @@ public class TestGribIndexCreationOther {
   // dateFormatMark="#regn80#...yyyyMMddHH"
   // timePartition="year" />
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testTimePartitionWithSubdirs() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -137,7 +141,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void make626inv() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds626.0.invariants", "test/ds626.0inv",
@@ -149,7 +153,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void makeCfsr() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -162,7 +166,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void makeCfsr2() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -175,7 +179,7 @@ public class TestGribIndexCreationOther {
   }
 
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void makeDs0832() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -187,7 +191,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testGsdHrrSurface() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -201,7 +205,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testRtma() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -214,7 +218,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testJma() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -227,7 +231,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testRDAds628p1_fcst_surf125_var() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds628p1_fcst_surf125_var",
@@ -239,7 +243,7 @@ public class TestGribIndexCreationOther {
     System.out.printf("changed = %s%n", changed);
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testRDAds131() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("testRDAds131", "rdavm/testRDAds131",
@@ -250,7 +254,7 @@ public class TestGribIndexCreationOther {
     System.out.printf("changed = %s%n", changed);
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testCarlosMoraga() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("CarlosMoragaEcmwf", "CarlosMoragaEcmwf",
@@ -260,7 +264,7 @@ public class TestGribIndexCreationOther {
     System.out.printf("changed = %s%n", changed);
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testNcdcNarr() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -277,7 +281,7 @@ public class TestGribIndexCreationOther {
 
   // String name, String path, FeatureCollectionType fcType, String spec, String collectionName, String dateFormatMark,
   // String olderThan, String timePartition, Element innerNcml
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testNam20() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -292,7 +296,7 @@ public class TestGribIndexCreationOther {
 
   // String name, String path, FeatureCollectionType fcType, String spec, String collectionName, String dateFormatMark,
   // String olderThan, String timePartition, Element innerNcml
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testNdfdNoaaport() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -307,7 +311,7 @@ public class TestGribIndexCreationOther {
 
   // String name, String path, FeatureCollectionType fcType, String spec, String collectionName, String dateFormatMark,
   // String olderThan, String timePartition, Element innerNcml
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testNcdcGfsanl3() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -319,7 +323,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Ignore("B: not visible on spock")
+  @Disabled("B: not visible on spock")
   @Test
   public void testNcdcGfsanl4() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -333,7 +337,7 @@ public class TestGribIndexCreationOther {
 
   /// rdavm
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds084p3() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -345,7 +349,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds084p4() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -357,7 +361,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds093p2() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds093.2", "test/ds093.2", FeatureCollectionType.GRIB2,
@@ -368,7 +372,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds093p2tar() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds093.2tar", "test/ds093.2/tar",
@@ -379,7 +383,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds094p1() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -393,7 +397,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds094p1p2013() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -407,7 +411,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds094p2t_dlw() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -422,7 +426,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds094p2t() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -438,7 +442,7 @@ public class TestGribIndexCreationOther {
   }
 
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds094p2dt() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -453,7 +457,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds277p6() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -465,7 +469,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds626p0() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -479,7 +483,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds628p0() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds628.0_ll125", "test/ds628.0_ll125",
@@ -489,7 +493,7 @@ public class TestGribIndexCreationOther {
     System.out.printf("changed = %s%n", changed);
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds628p0fcst_surf() throws IOException {
     FeatureCollectionConfig config =
@@ -500,7 +504,7 @@ public class TestGribIndexCreationOther {
     System.out.printf("changed = %s%n", changed);
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds628p2() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
@@ -512,7 +516,7 @@ public class TestGribIndexCreationOther {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
-  @Category(NeedsRdaData.class)
+  @NeedsRdaData
   @Test
   public void testRdvamds628p5() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));

@@ -1,17 +1,21 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.inventory;
 
 import static com.google.common.truth.Truth.assertThat;
 import java.io.IOException;
 import java.util.Formatter;
 import java.util.Optional;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import thredds.inventory.TimedCollection.Dataset;
 import ucar.nc2.time.CalendarDate;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestTimedCollection {
 
   private static void doit(String spec, int count, String name, String start, String end) throws IOException {

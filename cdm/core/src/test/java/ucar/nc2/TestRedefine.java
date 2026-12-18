@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2;
 
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.ArrayDouble;
@@ -17,15 +16,17 @@ import ucar.nc2.constants.CDM;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
+import java.io.File;
+
 public class TestRedefine {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testRedefine() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     try (NetcdfFileWriter ncWriter = NetcdfFileWriter.createNew(NetcdfFileWriter.Version.netcdf3, filename)) {
       ncWriter.addGlobalAttribute("Conventions", "globulate");
@@ -136,7 +137,7 @@ public class TestRedefine {
 
   @Test
   public void testRewriteHeader3() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     try (NetcdfFileWriter file = NetcdfFileWriter.createNew(NetcdfFileWriter.Version.netcdf3, filename)) {
       file.addGlobalAttribute("att8", "1234567890");
@@ -156,7 +157,7 @@ public class TestRedefine {
 
   @Test
   public void testRedefineClose() throws IOException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     // Create a new file
     try (NetcdfFileWriter file = NetcdfFileWriter.createNew(NetcdfFileWriter.Version.netcdf3, filename)) {
@@ -174,8 +175,8 @@ public class TestRedefine {
 
     // Check that attribute is present
     try (NetcdfFileWriter file = NetcdfFileWriter.openExisting(filename)) {
-      Assert.assertNotNull(file.findGlobalAttribute("att"));
-      Assert.assertNotNull(file.findGlobalAttribute("att2"));
+      Assertions.assertNotNull(file.findGlobalAttribute("att"));
+      Assertions.assertNotNull(file.findGlobalAttribute("att2"));
     }
   }
 }

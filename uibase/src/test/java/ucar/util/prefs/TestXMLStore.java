@@ -1,16 +1,13 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.util.prefs;
 
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.Assert2;
@@ -19,12 +16,13 @@ import java.lang.invoke.MethodHandles;
 import java.util.prefs.BackingStoreException;
 import java.util.prefs.Preferences;
 
-@RunWith(JUnit4.class)
+import java.io.File;
+
 public class TestXMLStore {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   static {
     System.setProperty("java.util.prefs.PreferencesFactory", "ucar.util.prefs.PreferencesExtFactory");
@@ -32,9 +30,9 @@ public class TestXMLStore {
 
   private String storeFile;
 
-  @Before
+  @BeforeEach
   public void setup() throws IOException {
-    storeFile = tempFolder.newFile().getAbsolutePath();
+    storeFile = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     XMLStore store = XMLStore.createFromFile(storeFile, null);
     PreferencesExt prefs = store.getPreferences();
     prefs.putDouble("testD", 3.14157);

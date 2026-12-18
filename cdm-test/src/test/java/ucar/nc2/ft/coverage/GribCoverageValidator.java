@@ -1,6 +1,11 @@
+/*
+ * Copyright (c) 2015-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft.coverage;
 
-import org.junit.Assert;
+import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.ft2.coverage.SubsetParams;
@@ -44,7 +49,7 @@ public class GribCoverageValidator implements GribDataValidator {
     // runtime
     CalendarDate wantRuntime = coords.getRunTime();
     CalendarDate refdate = gr.getReferenceDate();
-    Assert.assertEquals("runtime", refdate, wantRuntime);
+    Assertions.assertEquals(refdate, wantRuntime, "runtime");
 
     // time offset
     Double timeOffset = coords.getTimeOffset();
@@ -57,8 +62,8 @@ public class GribCoverageValidator implements GribDataValidator {
     Grib1ParamTime ptime = gr.getParamTime(cust);
     if (ptime.isInterval()) {
       int tinv[] = ptime.getInterval();
-      Assert.assertTrue("time coord lower", tinv[0] <= timeOffset); // lower <= time
-      Assert.assertTrue("time coord lower", tinv[1] >= timeOffset); // upper >= time
+      Assertions.assertTrue(tinv[0] <= timeOffset, "time coord lower"); // lower <= time
+      Assertions.assertTrue(tinv[1] >= timeOffset, "time coord lower"); // upper >= time
     } else {
       Assert2.assertNearlyEquals(timeOffset, ptime.getForecastTime());
     }
@@ -72,8 +77,8 @@ public class GribCoverageValidator implements GribDataValidator {
         float lev2 = plevel.getValue2();
         double lower = Math.min(lev1, lev2);
         double upper = Math.max(lev1, lev2);
-        Assert.assertTrue("vert coord lower", lower <= wantVert); // lower <= vert
-        Assert.assertTrue("vert coord upper", upper >= wantVert); // upper >= vert
+        Assertions.assertTrue(lower <= wantVert, "vert coord lower"); // lower <= vert
+        Assertions.assertTrue(upper >= wantVert, "vert coord upper"); // upper >= vert
 
       } else {
         Assert2.assertNearlyEquals(lev1, wantVert);
@@ -96,7 +101,7 @@ public class GribCoverageValidator implements GribDataValidator {
     // runtime
     CalendarDate wantRuntime = coords.getRunTime();
     CalendarDate refdate = gr.getReferenceDate();
-    Assert.assertEquals("runtime", wantRuntime, refdate);
+    Assertions.assertEquals(wantRuntime, refdate, "runtime");
 
     // time offset
     CalendarDate wantTimeOffset = (CalendarDate) coords.get(SubsetParams.timeOffsetDate);
@@ -104,21 +109,21 @@ public class GribCoverageValidator implements GribDataValidator {
       TimeCoordIntvDateValue tinv = cust.getForecastTimeInterval(gr);
       double[] wantTimeOffsetIntv = coords.getTimeOffsetIntv();
       if (wantTimeOffset != null) {
-        Assert.assertTrue("time coord lower", !tinv.getStart().isAfter(wantTimeOffset)); // lower <= time
-        Assert.assertTrue("time coord upper", !tinv.getEnd().isBefore(wantTimeOffset));// upper >= time
+        Assertions.assertTrue(!tinv.getStart().isAfter(wantTimeOffset), "time coord lower"); // lower <= time
+        Assertions.assertTrue(!tinv.getEnd().isBefore(wantTimeOffset), "time coord upper");// upper >= time
 
       } else if (wantTimeOffsetIntv != null) {
         int[] gribIntv = cust.getForecastTimeIntervalOffset(gr);
 
-        Assert.assertTrue("time coord lower", wantTimeOffsetIntv[0] == gribIntv[0]);
-        Assert.assertTrue("time coord upper", wantTimeOffsetIntv[1] == gribIntv[1]);
+        Assertions.assertTrue(wantTimeOffsetIntv[0] == gribIntv[0], "time coord lower");
+        Assertions.assertTrue(wantTimeOffsetIntv[1] == gribIntv[1], "time coord upper");
       }
 
     } else {
       CalendarDate fdate = cust.getForecastDate(gr);
       if (!fdate.equals(wantTimeOffset))
         logger.debug("forecast date");
-      Assert.assertEquals("time coord", wantTimeOffset, fdate);
+      Assertions.assertEquals(wantTimeOffset, fdate, "time coord");
     }
 
     // vert
@@ -127,12 +132,12 @@ public class GribCoverageValidator implements GribDataValidator {
     double level1val = pds.getLevelValue1();
 
     if (vertCoordIntv != null) {
-      Assert.assertTrue(Grib2Utils.isLayer(pds));
+      Assertions.assertTrue(Grib2Utils.isLayer(pds));
       double level2val = pds.getLevelValue2();
       // double lower = Math.min(level1val, level2val);
       // double upper = Math.max(level1val, level2val);
-      // Assert.assertTrue("vert coord lower", lower <= wantVert); // lower <= vert
-      // Assert.assertTrue("vert coord upper", upper >= wantVert); // upper >= vert
+      // Assertions.assertTrue(lower <= wantVert, "vert coord lower"); // lower <= vert
+      // Assertions.assertTrue(upper >= wantVert, "vert coord upper"); // upper >= vert
       Assert2.assertNearlyEquals(vertCoordIntv[0], level1val, 1e-6);
       Assert2.assertNearlyEquals(vertCoordIntv[1], level2val, 1e-6);
 

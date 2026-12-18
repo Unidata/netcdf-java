@@ -1,10 +1,10 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.stream;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.BufferedOutputStream;
 import java.io.FileOutputStream;
@@ -13,25 +13,24 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.InvalidRangeException;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.dataset.NetcdfDatasets;
 import ucar.nc2.util.CompareNetcdf2;
 import ucar.unidata.util.test.TestDir;
 
+import java.io.File;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test {@link NcStreamWriter} */
-@RunWith(Parameterized.class)
 public class TestNcStreamWriter {
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>(500);
     result.add(new Object[] {TestDir.cdmLocalTestDataDir + "testWrite.nc"});
@@ -40,15 +39,15 @@ public class TestNcStreamWriter {
     return result;
   }
 
-  private final String filename;
+  private String filename;
 
-  public TestNcStreamWriter(String filename) {
+
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void writeNcStream(String filename) throws IOException, InvalidRangeException {
     this.filename = filename;
-  }
-
-  @Test
-  public void writeNcStream() throws IOException, InvalidRangeException {
-    String outFile = tempFolder.newFile().getAbsolutePath();
+    String outFile = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     try (NetcdfFile ncfile = NetcdfDatasets.openFile(filename, null)) {
       NcStreamWriter writer = new NcStreamWriter(ncfile, null);
       try (OutputStream fos = new BufferedOutputStream(new FileOutputStream(outFile), 50 * 1000)) {

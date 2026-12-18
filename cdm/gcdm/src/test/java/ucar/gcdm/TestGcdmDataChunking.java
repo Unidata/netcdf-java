@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2023 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.gcdm;
@@ -10,11 +10,9 @@ import static ucar.gcdm.TestUtils.gcdmPrefix;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.Ignore;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.gcdm.client.GcdmNetcdfFile;
@@ -34,14 +32,16 @@ import ucar.nc2.write.NetcdfFormatWriter;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import java.io.File;
+
 public class TestGcdmDataChunking {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testChunkProblem() throws Exception {
     String localFilename = TestDir.cdmUnitTestDir + "formats/netcdf4/multiDimscale.nc4";
     compareFiles(localFilename);
@@ -71,7 +71,7 @@ public class TestGcdmDataChunking {
     }
   }
 
-  @Ignore("Can lead to an out of memory exception because structure member data is not chunked")
+  @Disabled("Can lead to an out of memory exception because structure member data is not chunked")
   @Test
   public void testDataChunkingForStructures() throws IOException, InvalidRangeException {
     String structureName = "structureName";
@@ -100,7 +100,7 @@ public class TestGcdmDataChunking {
 
   private String writeNetcdfFile(String variableName, DataType dataType, Array values)
       throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter.Builder writerBuilder = NetcdfFormatWriter.createNewNetcdf3(filename);
 
     writerBuilder.addDimension("dimension", (int) values.getSize());
@@ -114,7 +114,7 @@ public class TestGcdmDataChunking {
 
   private String writeNetcdfFileWithStructure(String structureName, String memberName, DataType dataType, Array values)
       throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     String structureDimensionName = "structureDimension";
     String memberDimensionName = "memberDimension";
     NetcdfFormatWriter.Builder writerBuilder =

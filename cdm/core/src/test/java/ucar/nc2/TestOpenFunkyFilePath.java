@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -9,16 +9,15 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.io.File;
 import java.io.IOException;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.nc2.util.IO;
 import ucar.unidata.util.test.TestDir;
 
 public class TestOpenFunkyFilePath {
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testFileWithHash() throws IOException {
@@ -28,7 +27,7 @@ public class TestOpenFunkyFilePath {
     ncf.close();
 
     // create file to trigger error from https://github.com/Unidata/netcdf-java/issues/1492
-    File copyWithHashName = File.createTempFile("jan#", ".nc", tempFolder.getRoot());
+    File copyWithHashName = File.createTempFile("jan#", ".nc", tempFolder);
     IO.copyFile(org, copyWithHashName);
 
     NetcdfFile ncf2 = NetcdfFiles.open(copyWithHashName.getAbsolutePath());

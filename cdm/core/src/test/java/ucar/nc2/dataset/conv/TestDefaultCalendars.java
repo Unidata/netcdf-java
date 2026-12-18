@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2015-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.dataset.conv;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -43,7 +48,7 @@ public class TestDefaultCalendars {
     testCond = found.equals(expected);
     failMessage =
         format("This dataset used the %s convention, but should have used the %s convention.", found, expected);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // get the Time Coordinate Axis and read the values
     CoordinateAxis tca = ncd.findCoordinateAxis(AxisType.Time);
@@ -56,7 +61,7 @@ public class TestDefaultCalendars {
     found = Integer.toString(times.getInt(0));
     testCond = found.equals(expected);
     failMessage = format("The first value in the times array should be %s. I got %s instead.", expected, found);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // look for the calendar attached to the time variable...if there isn't one,
     // then a default was not set and the assert will fail.
@@ -66,7 +71,7 @@ public class TestDefaultCalendars {
     testCond = found.equals(expected);
     failMessage =
         format("The calendar should equal %s, but got %s instead. Failed to set a default calendar.", expected, found);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // convert the time value to a CalendarDate
     CoordinateAxisTimeHelper coordAxisTimeHelper =
@@ -82,7 +87,7 @@ public class TestDefaultCalendars {
     found = date.toString();
     testCond = date.equals(correctDate);
     failMessage = format("The correct date is %s, but I got %s instead.", expected, found);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
   }
 
   @Test
@@ -101,7 +106,7 @@ public class TestDefaultCalendars {
     testCond = found.equals(expected);
     failMessage =
         format("This dataset used the %s convention, but should have used the %s convention.", found, expected);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // get the Time Coordinate Axis and read the values
     CoordinateAxis tca = ncd.findCoordinateAxis(AxisType.Time);
@@ -114,7 +119,7 @@ public class TestDefaultCalendars {
     expected = "17662920";
     testCond = found.equals(expected);
     failMessage = format("The first value in the times array should be %s. I got %s instead.", expected, found);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // look for the calendar attached to the time variable...if there isn't one,
     // then a default was not set and the assert will fail.
@@ -124,7 +129,7 @@ public class TestDefaultCalendars {
     testCond = found.equals(expected);
     failMessage =
         format("The calendar should equal %s, but got %s instead. Failed to add a default calendar.", expected, found);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
 
     // convert the time value to a CalendarDate
     CoordinateAxisTimeHelper coordAxisTimeHelper =
@@ -140,7 +145,7 @@ public class TestDefaultCalendars {
     expected = correctDate.toString();
     testCond = found.equals(expected);
     failMessage = format("The correct date is %s, but I got %s instead.", expected, found);
-    Assert.assertTrue(failMessage, testCond);
+    Assertions.assertTrue(testCond, failMessage);
   }
 }
 

@@ -1,14 +1,14 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.util.cache;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.DatasetUrl;
@@ -30,7 +30,7 @@ public class TestNetcdfFileCache {
   private static FileCache cache;
   private static FileFactory factory = new MyFileFactory();
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() {
     cache = new FileCache(5, 100, 60 * 60);
   }

@@ -1,9 +1,9 @@
-import kotlin.collections.set
-
 /*
- * Copyright (c) 2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
+
+import kotlin.collections.set
 
 plugins { id("ncj-java-base-conventions") }
 
@@ -35,10 +35,11 @@ dependencies {
   testImplementation(ncjLibs.jj2000)
   testImplementation(ncjLibs.re2j)
   testImplementation(ncjLibs.slf4j.api)
-  testCompileOnly(ncjLibs.junit4)
+  testImplementation(ncjLibs.junit5.jupiterApi)
+  testImplementation(ncjLibs.junit5.jupiterParams)
 
   testRuntimeOnly(ncjLibs.junit5.platformLauncher)
-  testRuntimeOnly(ncjLibs.junit5.vintageEngine)
+  testRuntimeOnly(ncjLibs.junit5.jupiterEngine)
   testRuntimeOnly(ncjLibs.logback.classic)
 }
 

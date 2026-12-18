@@ -1,11 +1,16 @@
 /*
+ * Copyright (c) 2017-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
+/*
  * (c) 1998-2017 University Corporation for Atmospheric Research/Unidata
  */
 package ucar.nc2.ncml;
 
-import org.junit.After;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import org.slf4j.Logger;
@@ -30,7 +35,7 @@ public class TestAggUnsignedByte {
   /**
    * Read aggregation of unsigned variable for test
    */
-  @Before
+  @BeforeEach
   public void prepAggDataset() {
     String filename = "file:./" + TestNcmlRead.topDir + AGG_FILENAME;
     try {
@@ -77,7 +82,7 @@ public class TestAggUnsignedByte {
   /**
    * close out agg dataset when tests are finished
    */
-  @After
+  @AfterEach
   public void closeAggDataset() {
     try {
       ncfile.close();

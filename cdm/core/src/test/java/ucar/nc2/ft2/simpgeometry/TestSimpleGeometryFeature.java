@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.simpgeometry;
 
 import static org.mockito.BDDMockito.given;
@@ -6,8 +11,8 @@ import static ucar.nc2.ft2.simpgeometry.GeometryType.LINE;
 import static ucar.nc2.ft2.simpgeometry.GeometryType.POINT;
 import static ucar.nc2.ft2.simpgeometry.GeometryType.POLYGON;
 import java.io.IOException;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.ma2.InvalidRangeException;
 import ucar.nc2.AttributeContainer;
@@ -25,13 +30,13 @@ public class TestSimpleGeometryFeature {
   private Object user;
   private GeometryType geometry;
 
-  @Test(expected = RuntimeException.class)
+  @Test
   public void testSetCoordSysNull() {
     SimpleGeometryFeature cov =
         new SimpleGeometryFeature(name, dt, att, coordSysName, units, description, user, geometry);
     SimpleGeometryCS cs = mock(SimpleGeometryCS.class);
     cov.setCoordSys(cs);
-    cov.setCoordSys(cov.getCoordSys());
+    Assertions.assertThrows(RuntimeException.class, () -> cov.setCoordSys(cov.getCoordSys()));
   }
 
   @Test
@@ -44,7 +49,7 @@ public class TestSimpleGeometryFeature {
     given(cs.getPoint(name, index)).willReturn(point);
     SimpleGeometryFeature cov = new SimpleGeometryFeature(name, dt, att, coordSysName, units, description, user, POINT);
     cov.setCoordSys(cs);
-    Assert.assertEquals(cov.readGeometry(index), cs.getPoint(name, index));
+    Assertions.assertEquals(cov.readGeometry(index), cs.getPoint(name, index));
   }
 
   @Test
@@ -57,7 +62,7 @@ public class TestSimpleGeometryFeature {
     given(cs.getLine(name, index)).willReturn(line);
     SimpleGeometryFeature cov = new SimpleGeometryFeature(name, dt, att, coordSysName, units, description, user, LINE);
     cov.setCoordSys(cs);
-    Assert.assertEquals(cov.readGeometry(index), cs.getLine(name, index));
+    Assertions.assertEquals(cov.readGeometry(index), cs.getLine(name, index));
 
   }
 
@@ -72,7 +77,7 @@ public class TestSimpleGeometryFeature {
     SimpleGeometryFeature cov =
         new SimpleGeometryFeature(name, dt, att, coordSysName, units, description, user, POLYGON);
     cov.setCoordSys(cs);
-    Assert.assertEquals(cov.readGeometry(index), cs.getPolygon(name, index));
+    Assertions.assertEquals(cov.readGeometry(index), cs.getPolygon(name, index));
 
   }
 }

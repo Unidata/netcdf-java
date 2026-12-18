@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -10,9 +10,9 @@ import static com.google.common.truth.Truth.assertThat;
 import com.sun.jna.Memory;
 import com.sun.jna.NativeLong;
 import com.sun.jna.ptr.NativeLongByReference;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 public class TestLibBlosc2 {
 
@@ -20,7 +20,7 @@ public class TestLibBlosc2 {
   private static int sourceSizeBytes;
   private static Memory sourceMemory;
 
-  @BeforeClass
+  @BeforeAll
   public static void init() {
     // generate data
     int numberOfValues = 100;
@@ -34,7 +34,7 @@ public class TestLibBlosc2 {
     LibBlosc2.init();
   }
 
-  @AfterClass
+  @AfterAll
   public static void destroy() {
     sourceMemory.close();
     LibBlosc2.destroy();

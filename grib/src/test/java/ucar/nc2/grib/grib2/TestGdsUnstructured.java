@@ -1,7 +1,11 @@
+/*
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.grib.grib2;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.nc2.AttributeContainer;
 import ucar.nc2.Group;
@@ -14,7 +18,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 import java.io.IOException;
 import java.util.UUID;
 
-import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class TestGdsUnstructured {
 
@@ -84,64 +88,64 @@ public class TestGdsUnstructured {
 
     // Parse the byte array into a Grib2Gds (should produce a Grib2Gds.GdsUnstructured instance)
     Grib2Gds gds = Grib2Gds.factory(101, gdsBytes);
-    assertNotNull("Parsed GDS should not be null", gds);
-    assertTrue("Factory should return Grib2Gds.GdsUnstructured instance", gds instanceof Grib2Gds.GdsUnstructured);
+    assertNotNull(gds, "Parsed GDS should not be null");
+    assertTrue(gds instanceof Grib2Gds.GdsUnstructured, "Factory should return Grib2Gds.GdsUnstructured instance");
     Grib2Gds.GdsUnstructured usGds = (Grib2Gds.GdsUnstructured) gds;
 
     // Verify the parsed fields
-    assertEquals("Template number", 101, usGds.template);
+    assertEquals(101, usGds.template, "Template number");
 
-    assertEquals("numberOfDataPoints", totalPoints, usGds.numberOfDataPoints);
-    assertEquals("earthShape", earthShape, usGds.earthShape);
+    assertEquals(totalPoints, usGds.numberOfDataPoints, "numberOfDataPoints");
+    assertEquals(earthShape, usGds.earthShape, "earthShape");
 
-    assertEquals("numberOfGridUsed", numberOfGridUsed, usGds.numberOfGridUsed);
-    assertEquals("numberOfGridInReference", numberOfGridInReference, usGds.numberOfGridInReference);
-    assertEquals("horizontalGridUUID", uuid, usGds.horizontalGridUUID);
-    assertEquals("isLatLon", false, usGds.isLatLon());
+    assertEquals(numberOfGridUsed, usGds.numberOfGridUsed, "numberOfGridUsed");
+    assertEquals(numberOfGridInReference, usGds.numberOfGridInReference, "numberOfGridInReference");
+    assertEquals(uuid, usGds.horizontalGridUUID, "horizontalGridUUID");
+    assertEquals(false, usGds.isLatLon(), "isLatLon");
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testIconGrib2FileRead() throws IOException {
     String iconFile =
         TestDir.cdmUnitTestDir + "/formats/grib2/ugrid/icon_global_icosahedral_single-level_2025031912_004_T_2M.grib2";
     // Open the GRIB2 file as a NetcdfDataset (netCDF-Java will handle the GRIB indexing and reading)
     try (NetcdfDataset ds = NetcdfDatasets.openDataset(iconFile)) {
       // Ensure the dataset opened
-      assertNotNull("NetcdfDataset should be opened", ds);
+      assertNotNull(ds, "NetcdfDataset should be opened");
 
       Group rootGroup = ds.getRootGroup();
-      assertNotNull("Root group should not be null", rootGroup);
+      assertNotNull(rootGroup, "Root group should not be null");
 
       int length = 2949120;
-      assertEquals("x dimension", length, rootGroup.findDimension("x").getLength());
-      assertEquals("y dimension", 1, rootGroup.findDimension("y").getLength());
-      assertEquals("time dimension", 1, rootGroup.findDimension("time").getLength());
-      assertEquals("height_above_ground dimension", 1, rootGroup.findDimension("height_above_ground").getLength());
+      assertEquals(length, rootGroup.findDimension("x").getLength(), "x dimension");
+      assertEquals(1, rootGroup.findDimension("y").getLength(), "y dimension");
+      assertEquals(1, rootGroup.findDimension("time").getLength(), "time dimension");
+      assertEquals(1, rootGroup.findDimension("height_above_ground").getLength(), "height_above_ground dimension");
 
       Variable projection = rootGroup.findVariableLocal("GdsUnstructured_Projection");
-      assertNotNull("projection should not be null", projection);
+      assertNotNull(projection, "projection should not be null");
       AttributeContainer projectionAttributes = projection.attributes();
-      assertEquals("earth_shape", 6d, projectionAttributes.findAttributeDouble("earth_shape", Double.NaN), 0);
-      assertEquals("number_of_grid_used", 26d,
-          projectionAttributes.findAttributeDouble("number_of_grid_used", Double.NaN), 0);
-      assertEquals("number_of_grid_in_reference", 162d,
-          projectionAttributes.findAttributeDouble("number_of_grid_in_reference", Double.NaN), 0);
-      assertEquals("uuid", "a27b8de6-18c4-11e4-820a-b5b098c6a5c0",
-          projectionAttributes.findAttributeString("uuid", null));
+      assertEquals(6d, projectionAttributes.findAttributeDouble("earth_shape", Double.NaN), 0, "earth_shape");
+      assertEquals(26d, projectionAttributes.findAttributeDouble("number_of_grid_used", Double.NaN), 0,
+          "number_of_grid_used");
+      assertEquals(162d, projectionAttributes.findAttributeDouble("number_of_grid_in_reference", Double.NaN), 0,
+          "number_of_grid_in_reference");
+      assertEquals("a27b8de6-18c4-11e4-820a-b5b098c6a5c0", projectionAttributes.findAttributeString("uuid", null),
+          "uuid");
 
       float[] heightAboveGround =
           (float[]) rootGroup.findVariableLocal("height_above_ground").read().copyToNDJavaArray();
-      assertEquals("heightAboveGround length", 1, heightAboveGround.length);
-      assertEquals("heightAboveGround", 2f, heightAboveGround[0], 0);
+      assertEquals(1, heightAboveGround.length, "heightAboveGround length");
+      assertEquals(2f, heightAboveGround[0], 0, "heightAboveGround");
 
       Variable ddata1 = rootGroup.findVariableLocal("Temperature_height_above_ground");
       Array imageDataA = ddata1.read();
       float[][][][] thag = (float[][][][]) imageDataA.copyToNDJavaArray();
-      assertEquals("data dimension 0", 1, thag.length);
-      assertEquals("data dimension 1", 1, thag[0].length);
-      assertEquals("data dimension 2", 1, thag[0][0].length);
-      assertEquals("data dimension 3", length, thag[0][0][0].length);
+      assertEquals(1, thag.length, "data dimension 0");
+      assertEquals(1, thag[0].length, "data dimension 1");
+      assertEquals(1, thag[0][0].length, "data dimension 2");
+      assertEquals(length, thag[0][0][0].length, "data dimension 3");
     }
   }
 

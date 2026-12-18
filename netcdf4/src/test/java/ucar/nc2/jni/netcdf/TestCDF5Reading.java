@@ -1,15 +1,14 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.jni.netcdf;
 
-import org.junit.Assert;
-import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -33,7 +32,7 @@ import java.lang.invoke.MethodHandles;
 /**
  * Test Reading of CDF-5 files using JNI netcdf-4 iosp
  */
-@Category(NeedsContentRoot.class)
+@NeedsContentRoot
 public class TestCDF5Reading extends UnitTestCommon {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static final ArrayFloat.D1 BASELINE;
@@ -45,12 +44,12 @@ public class TestCDF5Reading extends UnitTestCommon {
     BASELINE.set(2, Float.NEGATIVE_INFINITY);
   }
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   @Test
@@ -59,12 +58,12 @@ public class TestCDF5Reading extends UnitTestCommon {
     try (RandomAccessFile raf = RandomAccessFile.acquire(location)) {
       // Verify that this is a netcdf-5 file
       int format = NCheader.checkFileType(raf);
-      Assert.assertTrue("Fail: file format is not CDF-5", format == NCheader.NC_FORMAT_64BIT_DATA);
+      Assertions.assertTrue(format == NCheader.NC_FORMAT_64BIT_DATA, "Fail: file format is not CDF-5");
     }
     try (NetcdfFile jni = openJni(location)) {
       jni.setLocation(location + " (jni)");
       Array data = read(jni, "f4", "0:2");
-      Assert.assertTrue("***Fail: data mismatch", MAMath.nearlyEquals(data, BASELINE));
+      Assertions.assertTrue(MAMath.nearlyEquals(data, BASELINE), "***Fail: data mismatch");
       System.err.println("***Pass");
     }
   }

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2011. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -32,10 +32,9 @@
 
 package ucar.nc2.iosp.grib;
 
-import org.junit.Assert;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -56,7 +55,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 11/1/11
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribMisc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -141,7 +140,7 @@ public class TestGribMisc {
     }
   }
 
-  @Ignore("NCEP may be miscoding. Withdraw unit test until we have more info")
+  @Disabled("NCEP may be miscoding. Withdraw unit test until we have more info")
   @Test
   public void testScanMode() throws IOException, InvalidRangeException {
     // Robert.C.Lipschutz@noaa.gov
@@ -204,13 +203,13 @@ public class TestGribMisc {
       Variable var = nc.findVariable("2_metre_temperature_surface");
       Array data = var.read();
       int npts = 2560 * 5136;
-      Assert.assertEquals(npts, data.getSize());
+      Assertions.assertEquals(npts, data.getSize());
 
       float first = data.getFloat(0);
       float last = data.getFloat(npts - 1);
 
-      Assert.assertEquals(273.260162, first, 1e-6);
-      Assert.assertEquals(224.599670, last, 1e-6);
+      Assertions.assertEquals(273.260162, first, 1e-6);
+      Assertions.assertEquals(224.599670, last, 1e-6);
     }
 
     Grib1RecordScanner.setAllowBadDsLength(false);
@@ -229,13 +228,13 @@ public class TestGribMisc {
    * Variable var = nc.findVariable("2_metre_temperature_surface");
    * Array data = var.read();
    * int npts = 2560 * 5136;
-   * Assert.assertEquals(npts, data.getSize());
+   * Assertions.assertEquals(npts, data.getSize());
    * 
    * float first = data.getFloat(0);
    * float last = data.getFloat(npts-1);
    * 
-   * Assert.assertEquals(273.260162, first, 1e-6);
-   * Assert.assertEquals(224.599670, last, 1e-6);
+   * Assertions.assertEquals(273.260162, first, 1e-6);
+   * Assertions.assertEquals(224.599670, last, 1e-6);
    * }
    * 
    * //Grib1RecordScanner.setAllowBadDsLength(false);

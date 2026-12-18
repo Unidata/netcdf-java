@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package thredds.featurecollection;
@@ -8,13 +8,9 @@ import org.jdom2.Document;
 import org.jdom2.JDOMException;
 import org.jdom2.output.Format;
 import org.jdom2.output.XMLOutputter;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.constants.FeatureType;
@@ -35,21 +31,21 @@ import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test FeatureDatasetCapabilitiesXML
  *
  * @author caron
  * @since 9/23/2015
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestFeatureDatasetCapabilitiesXML {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -63,14 +59,14 @@ public class TestFeatureDatasetCapabilitiesXML {
   String path;
   boolean hasAlt;
 
-  public TestFeatureDatasetCapabilitiesXML(String location, String path, boolean hasAlt) {
-    this.location = location;
-    this.path = path;
-    this.hasAlt = hasAlt;
-  }
+  
 
-  @Test
-  public void doOne() throws IOException, JDOMException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doOne(String location, String path, boolean hasAlt) throws IOException, JDOMException {
+    this.location = location;
+      this.path = path;
+      this.hasAlt = hasAlt;
     FeatureDatasetCapabilitiesWriter capWriter;
 
     try (Formatter formatter = new Formatter()) {
@@ -84,7 +80,7 @@ public class TestFeatureDatasetCapabilitiesXML {
       capWriter = new FeatureDatasetCapabilitiesWriter(fdp, path);
     }
 
-    File f = tempFolder.newFile();
+    File f = File.createTempFile("temp", null, tempFolder);
     try (FileOutputStream fos = new FileOutputStream(f)) {
       capWriter.getCapabilities(fos);
     }
@@ -99,19 +95,19 @@ public class TestFeatureDatasetCapabilitiesXML {
     String altUnits = FeatureDatasetCapabilitiesWriter.getAltUnits(doc);
     if (hasAlt)
       logger.debug("altUnits={}", altUnits);
-    Assert.assertEquals(hasAlt, altUnits != null);
+    Assertions.assertEquals(hasAlt, altUnits != null);
 
     CalendarDateUnit cdu = FeatureDatasetCapabilitiesWriter.getTimeUnit(doc);
-    Assert.assertNotNull("cdu", cdu);
+    Assertions.assertNotNull(cdu, "cdu");
     logger.debug("CalendarDateUnit= {}", cdu);
     logger.debug("Calendar= {}", cdu.getCalendar());
 
     CalendarDateRange cd = FeatureDatasetCapabilitiesWriter.getTimeSpan(doc); // Looks for "TimeSpan" in doc.
-    Assert.assertNotNull("CalendarDateRange", cd);
+    Assertions.assertNotNull(cd, "CalendarDateRange");
     logger.debug("CalendarDateRange= {}", cd);
 
     LatLonRect bbox = FeatureDatasetCapabilitiesWriter.getSpatialExtent(doc); // Looks for "LatLonBox" in doc.
-    Assert.assertNotNull("bbox", bbox);
+    Assertions.assertNotNull(bbox, "bbox");
     logger.debug("LatLonRect= {}", bbox);
   }
 }

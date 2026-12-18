@@ -1,8 +1,13 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.unidata.util;
 
 import static ucar.unidata.util.Format.dfrac;
 import java.util.Formatter;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestFormat {
 

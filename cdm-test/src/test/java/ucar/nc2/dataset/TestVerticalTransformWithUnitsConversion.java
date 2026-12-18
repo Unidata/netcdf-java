@@ -1,14 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dataset;
 
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
-import org.junit.runners.Parameterized.Parameters;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.ArrayDouble;
@@ -25,8 +21,10 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 import java.util.Collection;
-import static org.junit.Assert.assertArrayEquals;
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * 
  * Sometimes all the vars required in the vertical transformation may not have coherent units.
@@ -38,8 +36,7 @@ import static org.junit.Assert.assertArrayEquals;
  * @author mhermida
  *
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestVerticalTransformWithUnitsConversion {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -48,17 +45,8 @@ public class TestVerticalTransformWithUnitsConversion {
   private LatLonPoint point;
   private String var;
 
-  public TestVerticalTransformWithUnitsConversion(String sameUnitsFile, String diffUnitsFile, LatLonPoint point,
-      String var) {
+  
 
-    this.sameUnitsFile = sameUnitsFile;
-    this.diffUnitsFile = diffUnitsFile;
-    this.point = point;
-    this.var = var;
-
-  }
-
-  @Parameters(name = "{0}")
   public static Collection<Object[]> data() {
     Object[][] data = new Object[][] {
         {TestDir.cdmUnitTestDir + "transforms/idv_sigma.ncml", "/share/testdata/cdmUnitTest/transforms/idv_sigma.nc",
@@ -75,8 +63,14 @@ public class TestVerticalTransformWithUnitsConversion {
   }
 
 
-  @Test
-  public void shouldGetSameVerticalProfile() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("data")
+  public void shouldGetSameVerticalProfile(String sameUnitsFile, String diffUnitsFile, LatLonPoint point,
+      String var) throws IOException, InvalidRangeException {
+    this.sameUnitsFile = sameUnitsFile;
+      this.diffUnitsFile = diffUnitsFile;
+      this.point = point;
+      this.var = var;
     System.out.printf("Open %s%n", sameUnitsFile);
     DatasetUrl durl = DatasetUrl.findDatasetUrl(sameUnitsFile);
     NetcdfDataset dsGood = NetcdfDataset.acquireDataset(durl, true, null);

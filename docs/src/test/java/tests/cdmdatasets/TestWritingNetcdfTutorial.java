@@ -1,10 +1,15 @@
+/*
+ * Copyright (c) 2020-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package tests.cdmdatasets;
 
 import static com.google.common.truth.Truth.assertThat;
 
 import examples.cdmdatasets.WritingNetcdfTutorial;
-import org.junit.*;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.Array;
 import ucar.ma2.ArrayDouble;
 import ucar.ma2.DataType;
@@ -20,19 +25,21 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import java.io.File;
+
 public class TestWritingNetcdfTutorial {
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   public static NetcdfFormatWriter.Builder builder;
   public static NetcdfFormatWriter writer;
   public static String existingFilePath;
   public static String testVarName;
 
-  @Before
+  @BeforeEach
   public void setUpTests() throws IOException {
-    existingFilePath = tempFolder.newFile().getAbsolutePath();
+    existingFilePath = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     builder = NetcdfFormatWriter.createNewNetcdf3(existingFilePath);
 
     // 2) Create two Dimensions, named lat and lon, of lengths 64 and 129 respectively, and add them to the root group
@@ -63,7 +70,7 @@ public class TestWritingNetcdfTutorial {
 
   @Test
   public void testCreateNCFileTutorial() throws IOException {
-    String newFilePath = tempFolder.newFile().getAbsolutePath();
+    String newFilePath = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     WritingNetcdfTutorial.logger.clearLog();
     NetcdfFormatWriter w = WritingNetcdfTutorial.createNCFile(newFilePath);
 
@@ -188,7 +195,7 @@ public class TestWritingNetcdfTutorial {
   public void testWriteRecordTutorial() throws IOException, InvalidRangeException {
     WritingNetcdfTutorial.logger.clearLog();
 
-    String newFilePath = tempFolder.newFile().getAbsolutePath();
+    String newFilePath = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter returnedWriter = WritingNetcdfTutorial.writeRecordOneAtATime(newFilePath);
     assertThat(returnedWriter).isNotNull();
     returnedWriter.close();
@@ -212,7 +219,7 @@ public class TestWritingNetcdfTutorial {
     String datasetIn = existingFilePath;
     NetcdfFile ncIn = NetcdfDatasets.openFile(datasetIn, null);
 
-    String datasetOut = tempFolder.newFile().getAbsolutePath();
+    String datasetOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFile ncOut = WritingNetcdfTutorial.writeWithCompression(ncIn, datasetOut,
         Nc4Chunking.Strategy.standard, 0, false);
 

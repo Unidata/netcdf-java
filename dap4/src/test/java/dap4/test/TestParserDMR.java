@@ -1,5 +1,5 @@
 /*
- * Copyright 2012, UCAR/Unidata.
+ * Copyright 2012-2026, UCAR/Unidata.
  * See the LICENSE file for more information.
  */
 
@@ -12,11 +12,9 @@ import dap4.core.dmr.parser.DOM4Parser;
 import dap4.core.dmr.parser.Dap4Parser;
 import dap4.core.dmr.parser.ParseUtil;
 import dap4.core.dmr.DMRPrinter;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.File;
@@ -29,6 +27,9 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * This Test uses the JUNIT Version 4 parameterized test mechanism.
  * The set of arguments for each test is encapsulated in a class
@@ -36,7 +37,6 @@ import java.util.regex.Pattern;
  * tests by adding fields to the TestCase object.
  */
 
-@RunWith(Parameterized.class)
 public class TestParserDMR extends DapTestCommon implements Dap4ManifestIF {
 
   //////////////////////////////////////////////////
@@ -86,7 +86,6 @@ public class TestParserDMR extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Test Generator
 
-  @Parameterized.Parameters(name = "{index}: {0}")
   public static List<TestCaseCommon> defineTestCases() {
     List<TestCaseCommon> testcases = new ArrayList<>();
     for (String[] tuple : dap4_manifest) {
@@ -116,23 +115,22 @@ public class TestParserDMR extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Constructor(s)
 
-  public TestParserDMR(TestCaseCommon tc) {
-    super();
-    this.tc = (TestCase) tc;
-  }
+
 
   //////////////////////////////////////////////////
   // Junit test method(s)
 
-  @Before
+  @BeforeEach
   public void setup() {
     // Set any properties
     // props.prop_visual = true;
     super.setup();
   }
 
-  @Test
-  public void test() throws Exception {
+  @ParameterizedTest(name = "{index}: {0}")
+  @MethodSource("defineTestCases")
+  public void test(TestCaseCommon tcParam) throws Exception {
+    this.tc = (TestCase) tcParam;
     String document;
     int i, c;
 
@@ -149,15 +147,15 @@ public class TestParserDMR extends DapTestCommon implements Dap4ManifestIF {
     if (PARSEDEBUG)
       parser.setDebugLevel(1);
     // Parse document
-    Assert.assertTrue("Parse failed", parser.parse(document));
+    Assertions.assertTrue(parser.parse(document), "Parse failed");
 
     // Check result
     ErrorResponse err = parser.getErrorResponse();
     if (err != null)
-      Assert.fail("Error response:\n" + err.buildXML());
+      Assertions.fail("Error response:\n" + err.buildXML());
 
     DapDataset dmr = parser.getDMR();
-    Assert.assertNotNull("No dataset created", dmr);
+    Assertions.assertNotNull(dmr, "No dataset created");
 
     // Dump the parsed DMR for comparison purposes
     StringWriter sw = new StringWriter();
@@ -179,7 +177,7 @@ public class TestParserDMR extends DapTestCommon implements Dap4ManifestIF {
       visual("Baseline", baselinecontent);
       visual("Output", testresult);
     }
-    Assert.assertTrue("Files are different", same(getTitle(), baselinecontent, testresult));
+    Assertions.assertTrue(same(getTitle(), baselinecontent, testresult), "Files are different");
     System.out.println(tc.name + ": Passed");
   }
 

@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2024-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.write;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.io.File;
 import java.io.IOException;
@@ -13,10 +18,9 @@ import java.util.function.Predicate;
 import org.jdom2.Element;
 import org.jdom2.Namespace;
 import org.jdom2.output.Format;
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.nc2.Attribute;
@@ -33,8 +37,8 @@ import ucar.nc2.ncml.NcMLReader;
 public class TestNcmlWriter {
   private static NetcdfFile ncFile;
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
   /*
    * Programmatically creates a NetcdfFile with the following (pseudo) CDL:
@@ -69,7 +73,7 @@ public class TestNcmlWriter {
    * stringVar = "Frodo Baggins", "Samwise Gamgee", "Meriadoc Brandybuck", "Peregrin Took"
    * recordsGroup/recordsStruct = UNREADABLE
    */
-  @BeforeClass
+  @BeforeAll
   public static void setup() {
     // NetcdfFile's 0-arg constructor is protected, so must use NetcdfFileSubclass
     ncFile = new NetcdfFileSubclass();
@@ -250,7 +254,7 @@ public class TestNcmlWriter {
 
 
     NcmlWriter ncmlWriterO = new NcmlWriter(null, null, compoundPred);
-    File outFile = tempFolder.newFile("TestNcmlWriter.ncml");
+    File outFile = Files.createFile(tempFolder.toPath().resolve("TestNcmlWriter.ncml")).toFile();
 
     Element netcdfElem = ncmlWriterO.makeExplicitNetcdfElement(ncFile, null);
     ncmlWriterO.writeToFile(netcdfElem, outFile);

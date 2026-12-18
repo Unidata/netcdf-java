@@ -1,10 +1,9 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.experimental.categories.Category;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -14,11 +13,11 @@ import java.io.*;
 import java.lang.invoke.MethodHandles;
 
 /** Test nc2 read JUnit framework. */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestH5ReadBasic {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   /* attribute array of String */
   public void testReadH5attributeArrayString() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/astrarr.h5")) {
@@ -67,7 +66,7 @@ public class TestH5ReadBasic {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadH5attributeString() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/attstr.h5")) {
 
@@ -82,7 +81,7 @@ public class TestH5ReadBasic {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadH5boolean() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/bool.h5")) {
 
@@ -119,7 +118,7 @@ public class TestH5ReadBasic {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadH5StringFixed() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/dstr.h5")) {
 
@@ -148,7 +147,7 @@ public class TestH5ReadBasic {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadH5StringArray() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/dstrarr.h5")) {
 
@@ -184,7 +183,7 @@ public class TestH5ReadBasic {
     }
   }
 
-  @org.junit.Test
+  @org.junit.jupiter.api.Test
   public void testReadH5ShortArray() throws IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/short.h5")) {
 

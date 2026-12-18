@@ -1,8 +1,13 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.simpgeometry;
 
 import java.util.Random;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.ft2.simpgeometry.CFPoint;
 import ucar.nc2.ft2.simpgeometry.Point;
 
@@ -21,10 +26,10 @@ public class TestCFPoint {
   @Test
   public void testPointSingle() {
     CFPoint pt = new CFPoint(0.1, 0.3, null, null, null);
-    Assert.assertEquals(0.1, pt.getX(), delt);
-    Assert.assertEquals(0.3, pt.getY(), delt);
-    Assert.assertEquals(null, pt.getNext());
-    Assert.assertEquals(null, pt.getPrev());
+    Assertions.assertEquals(0.1, pt.getX(), delt);
+    Assertions.assertEquals(0.3, pt.getY(), delt);
+    Assertions.assertEquals(null, pt.getNext());
+    Assertions.assertEquals(null, pt.getPrev());
   }
 
   @Test
@@ -56,8 +61,8 @@ public class TestCFPoint {
     int k = 0;
 
     while (testPt != null) {
-      Assert.assertEquals(refX[k], testPt.getX(), delt);
-      Assert.assertEquals(refY[k], testPt.getY(), delt);
+      Assertions.assertEquals(refX[k], testPt.getX(), delt);
+      Assertions.assertEquals(refY[k], testPt.getY(), delt);
       testPt = testPt.getNext();
       k++;
     }
@@ -68,9 +73,9 @@ public class TestCFPoint {
 
     while (testPt != null) {
       if (refX[k] != testPt.getX())
-        Assert.assertEquals(refX[k], testPt.getX(), delt);
+        Assertions.assertEquals(refX[k], testPt.getX(), delt);
       if (refY[k] != testPt.getY())
-        Assert.assertEquals(refY[k], testPt.getY(), delt);
+        Assertions.assertEquals(refY[k], testPt.getY(), delt);
       testPt = testPt.getPrev();
       k--;
     }
@@ -115,8 +120,8 @@ public class TestCFPoint {
     k = 0;
 
     while (testPt != null) {
-      Assert.assertEquals(refX[k], testPt.getX(), delt);
-      Assert.assertEquals(refY[k], testPt.getY(), delt);
+      Assertions.assertEquals(refX[k], testPt.getX(), delt);
+      Assertions.assertEquals(refY[k], testPt.getY(), delt);
       testPt = testPt.getPrev();
       k++;
     }
@@ -127,8 +132,8 @@ public class TestCFPoint {
 
     while (testPt != null) {
 
-      Assert.assertEquals(refX[k], testPt.getX(), delt);
-      Assert.assertEquals(refY[k], testPt.getY(), delt);
+      Assertions.assertEquals(refX[k], testPt.getX(), delt);
+      Assertions.assertEquals(refY[k], testPt.getY(), delt);
       testPt = testPt.getNext();
       k--;
     }

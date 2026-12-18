@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2023 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.gcdm;
@@ -9,10 +9,9 @@ import static ucar.gcdm.TestUtils.gcdmPrefix;
 
 import java.lang.invoke.MethodHandles;
 import java.nio.file.Paths;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.gcdm.client.GcdmNetcdfFile;
@@ -24,13 +23,13 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 public class TestGcdmReadSection {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     // make sure to fetch data through gcdm every time
     Variable.permitCaching = false;
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Variable.permitCaching = true;
   }
@@ -70,7 +69,7 @@ public class TestGcdmReadSection {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testReadSectionOfArrayStructure() throws Exception {
     String localFilename = TestDir.cdmUnitTestDir + "formats/hdf5/IASI/IASI.h5";
     String varName = "U-MARF/EPS/IASI_xxx_1C/DATA/MDR_1C_IASI_L1_ARRAY_000001";

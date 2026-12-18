@@ -1,11 +1,17 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.unidata.util.test.category;
 
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import org.junit.jupiter.api.Tag;
+
 /**
- * A marker to be used with JUnit categories to indicate that a test method or test class requires access to
+ * A marker to be used with JUnit 5 tags to indicate that a test method or test class requires access to
  * RDA Data.
  *
  * To enable these tests, set the rdaDataAvailable system property, for example
@@ -15,5 +21,8 @@ package ucar.unidata.util.test.category;
  * See gradle/root/testing.gradle
  *
  */
-public interface NeedsRdaData {
+@Target({ElementType.TYPE, ElementType.METHOD})
+@Retention(RetentionPolicy.RUNTIME)
+@Tag("ucar.unidata.util.test.category.NeedsRdaData")
+public @interface NeedsRdaData {
 }

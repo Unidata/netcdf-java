@@ -1,9 +1,14 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.coverage.adapter;
 
 import java.io.IOException;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.InvalidRangeException;
 import ucar.nc2.Variable;
 import ucar.nc2.dataset.CoordinateSystem;
@@ -37,10 +42,10 @@ public class TestSimpleGeometryCSAll {
     sgc.setCoordSys(builder.makeCoordSys());
 
     // Test retrieval of axis
-    Assert.assertEquals("catchments_x", sgc.getXAxis().getFullNameEscaped());
-    Assert.assertEquals("catchments_y", sgc.getYAxis().getFullNameEscaped());
-    Assert.assertEquals("hruid", sgc.getIDAxis().getFullNameEscaped());
-    Assert.assertEquals(null, sgc.getZAxis());
+    Assertions.assertEquals("catchments_x", sgc.getXAxis().getFullNameEscaped());
+    Assertions.assertEquals("catchments_y", sgc.getYAxis().getFullNameEscaped());
+    Assertions.assertEquals("hruid", sgc.getIDAxis().getFullNameEscaped());
+    Assertions.assertEquals(null, sgc.getZAxis());
 
     // Now test reading a geometry.
     SimpleGeometry testGeometry = sgc.readGeometry(0);
@@ -48,9 +53,9 @@ public class TestSimpleGeometryCSAll {
 
     if (testGeometry instanceof Polygon)
       testInstancePolygon = true;
-    Assert.assertEquals(true, testInstancePolygon);
+    Assertions.assertEquals(true, testInstancePolygon);
 
     Polygon polygonTestGeometry = (Polygon) testGeometry;
-    Assert.assertEquals(6233, polygonTestGeometry.getPoints().size());
+    Assertions.assertEquals(6233, polygonTestGeometry.getPoints().size());
   }
 }

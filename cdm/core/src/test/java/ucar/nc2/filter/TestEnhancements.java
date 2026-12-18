@@ -1,9 +1,13 @@
+/*
+ * Copyright (c) 2023-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.filter;
 
-import org.junit.BeforeClass;
-import org.junit.ClassRule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.ma2.InvalidRangeException;
@@ -18,6 +22,8 @@ import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 import java.util.Arrays;
+
+import java.io.File;
 
 public class TestEnhancements {
 
@@ -34,13 +40,13 @@ public class TestEnhancements {
   private static final Short SIGNED_SCALED_FILL_VALUE = -4;
   private static final Short SIGNED_SCALED_MISSING_VALUE = -3;
 
-  @ClassRule
-  public static final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public static File tempFolder;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUp() throws IOException, InvalidRangeException {
     final int dataLen = 10;
-    String filePath = tempFolder.newFile().getAbsolutePath();
+    String filePath = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter.Builder builder = NetcdfFormatWriter.createNewNetcdf3(filePath);
     builder.addDimension("dim", dataLen);
 

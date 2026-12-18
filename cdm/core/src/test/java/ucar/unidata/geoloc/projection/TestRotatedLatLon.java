@@ -1,9 +1,14 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.unidata.geoloc.projection;
 
 import java.io.PrintStream;
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.geoloc.LatLonPoint;
@@ -40,8 +45,8 @@ public class TestRotatedLatLon {
   public void testLatLonToProj() {
     LatLonPoint latlon = LatLonPoint.create(54, 254);
     ProjectionPoint result = proj.latLonToProj(latlon);
-    Assert.assertEquals("Unexpected rotated longitude", 0, result.getX(), TOLERANCE);
-    Assert.assertEquals("Unexpected rotated latitude", 0, result.getY(), TOLERANCE);
+    Assertions.assertEquals(0, result.getX(), TOLERANCE, "Unexpected rotated longitude");
+    Assertions.assertEquals(0, result.getY(), TOLERANCE, "Unexpected rotated latitude");
   }
 
   /**
@@ -52,8 +57,8 @@ public class TestRotatedLatLon {
   public void testProjToLatLon() {
     ProjectionPoint p = ProjectionPoint.create(0, 0);
     LatLonPoint latlonResult = proj.projToLatLon(p);
-    Assert.assertEquals("Unexpected longitude", 254 - 360, latlonResult.getLongitude(), TOLERANCE);
-    Assert.assertEquals("Unexpected latitude", 54, latlonResult.getLatitude(), TOLERANCE);
+    Assertions.assertEquals(254 - 360, latlonResult.getLongitude(), TOLERANCE, "Unexpected longitude");
+    Assertions.assertEquals(54, latlonResult.getLatitude(), TOLERANCE, "Unexpected latitude");
   }
 
   private static class Testing {

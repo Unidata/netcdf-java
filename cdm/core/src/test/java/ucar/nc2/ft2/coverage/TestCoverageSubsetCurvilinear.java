@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2020 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2020-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ft2.coverage;
@@ -9,10 +9,9 @@ import static com.google.common.truth.Truth.assertThat;
 import com.google.common.collect.ImmutableList;
 import java.io.IOException;
 import java.util.Collections;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.Index;
 import ucar.ma2.InvalidRangeException;
@@ -37,7 +36,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
  *
  * todo: merge with cdm-test/src/test/java/ucar/nc2/ft/coverage/TestCoverageCurvilinear.java
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageSubsetCurvilinear {
   private static final String curvilinearGrid = TestDir.cdmUnitTestDir + "transforms/UTM/artabro_20120425.nc";
   private static FeatureDatasetCoverage covDs;
@@ -83,7 +82,7 @@ public class TestCoverageSubsetCurvilinear {
   private final int closestIndexX2 = 129;
   private final int closestIndexY2 = 97;
 
-  @BeforeClass
+  @BeforeAll
   public static void readDataset() throws IOException {
     covDs = CoverageDatasetFactory.open(curvilinearGrid);
     ncf = NetcdfDatasets.openFile(curvilinearGrid, null);
@@ -416,7 +415,7 @@ public class TestCoverageSubsetCurvilinear {
     assertThat(subsetBoundingBox.containedIn(covSubsetBoundingBox)).isTrue();
   }
 
-  @AfterClass
+  @AfterAll
   public static void closeResources() throws IOException {
     covDs.close();
     ncf.close();

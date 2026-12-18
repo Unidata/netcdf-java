@@ -1,10 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.units;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 /**
  * Provides support for testing the ucar.units package.

@@ -1,12 +1,11 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.grib;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -31,7 +30,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 4/9/2015
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCollectionReadingIosp {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -75,7 +74,7 @@ public class TestGribCollectionReadingIosp {
       assert data.getSize() == 2;
       float[] got = (float[]) data.copyTo1DJavaArray();
       float[] expect = new float[] {103031.914f, 103064.164f};
-      Assert.assertArrayEquals(expect, got, (float) Misc.defaultMaxRelativeDiffFloat);
+      Assertions.assertArrayEquals(expect, got, (float) Misc.defaultMaxRelativeDiffFloat);
     }
   }
 
@@ -97,7 +96,7 @@ public class TestGribCollectionReadingIosp {
       }
       float[] got = (float[]) data.copyTo1DJavaArray();
       float[] expect = new float[] {68.0f, 74.0f};
-      Assert.assertArrayEquals(expect, got, (float) Misc.defaultMaxRelativeDiffFloat);
+      Assertions.assertArrayEquals(expect, got, (float) Misc.defaultMaxRelativeDiffFloat);
     }
   }
 
@@ -119,7 +118,7 @@ public class TestGribCollectionReadingIosp {
       }
       float[] got = (float[]) data.copyTo1DJavaArray();
       float[] expect = new float[] {57.8f, 53.1f, 91.3f, 85.5f, 80.0f, 69.3f, 32.8f, 41.8f, 88.9f, 81.3f, 70.9f, 70.6f};
-      Assert.assertArrayEquals(expect, got, (float) Misc.defaultMaxRelativeDiffFloat);
+      Assertions.assertArrayEquals(expect, got, (float) Misc.defaultMaxRelativeDiffFloat);
     }
   }
 

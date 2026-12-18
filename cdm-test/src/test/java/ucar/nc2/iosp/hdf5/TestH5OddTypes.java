@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.iosp.hdf5;
 
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -32,13 +31,13 @@ public class TestH5OddTypes {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   public static String testDir = TestH5.testDir;
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     H5header.setDebugFlags(new DebugFlagsImpl("")); // make sure debug flags are off
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testOpaque() throws InvalidRangeException, IOException {
     H5header.setDebugFlags(new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     try (NetcdfFile ncfile = TestH5.openH5("samples/opaque.h5")) {
@@ -59,21 +58,21 @@ public class TestH5OddTypes {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testEnum() throws InvalidRangeException, IOException {
     try (NetcdfFile ncfile = TestH5.openH5("support/enum.h5")) {
-      Assert.assertNotNull(ncfile);
+      Assertions.assertNotNull(ncfile);
       Variable v2 = ncfile.findVariable("enum");
-      Assert.assertNotNull(v2);
+      Assertions.assertNotNull(v2);
 
       Array data = v2.read();
       assert data.getElementType() == int.class;
     }
 
     try (NetcdfDataset ncd = TestH5.openH5dataset("support/enum.h5")) {
-      Assert.assertNotNull(ncd);
+      Assertions.assertNotNull(ncd);
       Variable v2 = ncd.findVariable("enum");
-      Assert.assertNotNull(v2);
+      Assertions.assertNotNull(v2);
 
       Array data = v2.read();
       assert data.getElementType() == String.class;
@@ -96,7 +95,7 @@ public class TestH5OddTypes {
 
   // not supporting bitfield, poor documentation
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testBitfield() throws InvalidRangeException, IOException {
     H5header.setDebugFlags(new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     try (NetcdfFile ncfile = TestH5.openH5("samples/bitfield.h5")) {
@@ -107,7 +106,7 @@ public class TestH5OddTypes {
 
   // attribute vlen String
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testVlenStrings() throws InvalidRangeException, IOException {
     H5header.setDebugFlags(new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     try (NetcdfFile ncfile = TestH5.openH5("support/vlstra.h5")) {
@@ -117,7 +116,7 @@ public class TestH5OddTypes {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testAttString() throws InvalidRangeException, IOException {
     // H5header.setDebugFlags( new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     try (NetcdfFile ncfile = TestH5.openH5("support/attstr.h5")) {
@@ -126,7 +125,7 @@ public class TestH5OddTypes {
 
   // FIXME: This is a crappy test; it doesn't fail when it can't read the file.
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testCompoundString() throws InvalidRangeException, IOException {
     H5header.setDebugFlags(new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     TestDir.readAll(TestH5.testDir + "support/cstr.h5");
@@ -134,7 +133,7 @@ public class TestH5OddTypes {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testCompoundEnum() throws IOException {
     H5header.setDebugFlags(new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
     try (NetcdfFile ncfile = TestH5.openH5("support/cenum.h5")) {
@@ -147,7 +146,7 @@ public class TestH5OddTypes {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void misc() throws IOException {
     H5header.setDebugFlags(new ucar.nc2.util.DebugFlagsImpl("H5header/header"));
 

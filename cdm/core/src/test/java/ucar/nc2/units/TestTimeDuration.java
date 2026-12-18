@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.units;
 
 import java.util.Calendar;
@@ -5,7 +10,7 @@ import java.util.Date;
 import javax.xml.datatype.DatatypeConfigurationException;
 import javax.xml.datatype.DatatypeFactory;
 import javax.xml.datatype.Duration;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestTimeDuration {
 

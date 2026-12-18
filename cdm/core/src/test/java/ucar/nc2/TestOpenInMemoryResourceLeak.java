@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2;
 
 import java.io.IOException;
@@ -5,10 +10,10 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import org.junit.After;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ucar.unidata.util.test.TestDir;
 
 /**
@@ -27,7 +32,7 @@ public class TestOpenInMemoryResourceLeak {
    * Before each test, create a copy of an existing netcdf file from the built-in test datasets.
    * We will try to delete this temp file after opening it in memory.
    */
-  @Before
+  @BeforeEach
   public void makeFileToBeDeleted() throws IOException {
     tempFile = Files.createTempFile("cdmTest_", ".nc");
     Path ncfileToCopy = Paths.get(TestDir.cdmLocalTestDataDir + "jan.nc");
@@ -46,7 +51,7 @@ public class TestOpenInMemoryResourceLeak {
      */
     try (NetcdfFile ncfile = NetcdfFiles.openInMemory(tempFile.toUri())) {
       // prove it's opened
-      Assert.assertTrue(ncfile.getFileTypeId().equalsIgnoreCase("netcdf"));
+      Assertions.assertTrue(ncfile.getFileTypeId().equalsIgnoreCase("netcdf"));
     }
 
     /*
@@ -67,7 +72,7 @@ public class TestOpenInMemoryResourceLeak {
 
     try (NetcdfFile ncfile = NetcdfFiles.openInMemory(tempFile.toUri())) {
       // prove it's opened
-      Assert.assertTrue(ncfile.getFileTypeId().equalsIgnoreCase("netcdf"));
+      Assertions.assertTrue(ncfile.getFileTypeId().equalsIgnoreCase("netcdf"));
     }
 
     Files.delete(tempFile);
@@ -76,9 +81,9 @@ public class TestOpenInMemoryResourceLeak {
   /**
    * Check that the temp file has been deleted after each test
    */
-  @After
+  @AfterEach
   public void reallyDeleted() {
-    Assert.assertTrue(Files.notExists(tempFile));
+    Assertions.assertTrue(Files.notExists(tempFile));
   }
 
 }

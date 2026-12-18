@@ -1,12 +1,9 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dt.grid;
 
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
@@ -15,14 +12,14 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Check opening grib datasets - local files */
 
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestReadandCountGrib {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -61,17 +58,12 @@ public class TestReadandCountGrib {
   String dir, name;
   int ngrids, ncoordSys, ncoordAxes, nVertCooordAxes;
 
-  public TestReadandCountGrib(String dir, String name, int ngrids, int ncoordSys, int ncoordAxes, int nVertCooordAxes) {
-    this.dir = dir;
-    this.name = name;
-    this.ngrids = ngrids;
-    this.ncoordSys = ncoordSys;
-    this.ncoordAxes = ncoordAxes;
-    this.nVertCooordAxes = nVertCooordAxes;
-  }
+  
 
-  @org.junit.Test
-  public void doOne() throws Exception {
+  @ParameterizedTest(name = "{0}{1}")
+  @MethodSource("getTestParameters")
+  public void doOne(String dir, String name, int ngrids, int ncoordSys, int ncoordAxes, int nVertCooordAxes)
+      throws Exception {
     dir = TestDir.cdmUnitTestDir + "formats/" + dir;
     TestReadandCount.doOne(dir, name, ngrids, ncoordSys, ncoordAxes, nVertCooordAxes);
   }

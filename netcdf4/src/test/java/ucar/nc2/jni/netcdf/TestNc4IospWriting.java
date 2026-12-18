@@ -1,13 +1,14 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.nc2.jni.netcdf;
 
-import org.junit.*;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -24,6 +25,8 @@ import java.io.*;
 import java.lang.invoke.MethodHandles;
 import java.util.Formatter;
 
+import java.io.File;
+
 /**
  * Test copying files to netcdf4 with FileWriter2.
  * Compare original.
@@ -31,31 +34,31 @@ import java.util.Formatter;
 public class TestNc4IospWriting {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private int countNotOK = 0;
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void unlimDim0() throws IOException {
     File fin = new File(TestDir.cdmUnitTestDir + "formats/netcdf3/longOffset.nc");
-    String datasetOut = tempFolder.newFile().getAbsolutePath();
+    String datasetOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     copyFile(fin.getAbsolutePath(), datasetOut, NetcdfFileWriter.Version.netcdf3);
     copyFile(fin.getAbsolutePath(), datasetOut, NetcdfFileWriter.Version.netcdf4);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void writeNetcdf4Files() throws IOException {
     int count = 0;
     count += TestDir.actOnAll(TestDir.cdmUnitTestDir + "formats/netcdf4/files/", new MyFileFilter(), new MyAct(), true);
@@ -63,7 +66,7 @@ public class TestNc4IospWriting {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void writeNetcdf4Compound() throws IOException {
     int count = 0;
     count +=
@@ -74,7 +77,7 @@ public class TestNc4IospWriting {
   // enum not ready
 
   // @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void writeHdf5Samples() throws IOException {
     int count = 0;
     count += TestDir.actOnAll(TestDir.cdmUnitTestDir + "formats/hdf5/samples/", new MyFileFilter(), new MyAct(), true);
@@ -82,7 +85,7 @@ public class TestNc4IospWriting {
   }
 
   // @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void writeHdf5Support() throws IOException {
     int count = 0;
     count += TestDir.actOnAll(TestDir.cdmUnitTestDir + "formats/hdf5/support/", new MyFileFilter(), new MyAct(), true);
@@ -90,7 +93,7 @@ public class TestNc4IospWriting {
   }
 
   // @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void writeNetcdf4Tst() throws IOException {
     int count = 0;
     count += TestDir.actOnAll(TestDir.cdmUnitTestDir + "formats/netcdf4/tst/", new MyFileFilter(), new MyAct(), true);
@@ -98,7 +101,7 @@ public class TestNc4IospWriting {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void writeNetcdf4Zender() throws IOException {
     int count = 0;
     count +=
@@ -107,7 +110,7 @@ public class TestNc4IospWriting {
   }
 
   // @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void readAllHDF5() throws IOException {
     int count = 0;
     count += TestDir.actOnAll(TestDir.cdmUnitTestDir + "formats/hdf5/", null, new MyAct(), true);
@@ -115,7 +118,7 @@ public class TestNc4IospWriting {
   }
 
   // @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void writeAllNetcdf3() throws IOException {
     int count = 0;
     count += TestDir.actOnAll(TestDir.cdmUnitTestDir + "formats/netcdf3/", null, new MyAct());
@@ -124,7 +127,7 @@ public class TestNc4IospWriting {
 
   private class MyAct implements TestDir.Act {
     public int doAct(String datasetIn) throws IOException {
-      String datasetOut = tempFolder.newFile().getAbsolutePath();
+      String datasetOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
       if (!copyFile(datasetIn, datasetOut, NetcdfFileWriter.Version.netcdf4))
         countNotOK++;
@@ -173,7 +176,7 @@ public class TestNc4IospWriting {
   // Demonstrates GitHub issue #301--badly writing subsetted arrays
   @Test
   public void writeSubset() throws IOException, InvalidRangeException {
-    String fname = tempFolder.newFile().getAbsolutePath();
+    String fname = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     try (NetcdfFileWriter ncFile = NetcdfFileWriter.createNew(NetcdfFileWriter.Version.netcdf4, fname)) {
       // Create shared, unlimited Dimension
       ncFile.addDimension(null, "x", 5);
@@ -196,17 +199,17 @@ public class TestNc4IospWriting {
     // Make sure file has what we expect
     try (NetcdfFile ncFile = NetcdfFile.open(fname)) {
       Variable arr = ncFile.getRootGroup().findVariableLocal("arr");
-      Assert.assertEquals(5, arr.getSize());
+      Assertions.assertEquals(5, arr.getSize());
       Array arrData = arr.read();
       float[] data = (float[]) arrData.get1DJavaArray(Float.class);
-      Assert.assertEquals(5, data.length);
-      Assert.assertArrayEquals(new float[] {2.f, 4.f, 6.f, 8.f, 10.f}, data, 1e-6f);
+      Assertions.assertEquals(5, data.length);
+      Assertions.assertArrayEquals(new float[] {2.f, 4.f, 6.f, 8.f, 10.f}, data, 1e-6f);
     }
   }
 
   @Test
   public void testOpenExisting() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb =
         NetcdfFormatWriter.createNewNetcdf4(NetcdfFileFormat.NETCDF4, filename, null).setFill(false);

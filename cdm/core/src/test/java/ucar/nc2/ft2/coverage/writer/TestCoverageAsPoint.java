@@ -1,11 +1,16 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.coverage.writer;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.nc2.constants.FeatureType;
 import ucar.nc2.ft.*;
@@ -37,7 +42,7 @@ public class TestCoverageAsPoint {
   // point data values
   private static final double[] expected = new double[] {11.0, 111.0, 211.0, 311.0, 1011.0, 1111.0, 1211.0, 1311.0};
 
-  @BeforeClass
+  @BeforeAll
   public static void setupTest() throws IOException {
     // create coverage as point for all vars in test file
     gds = CoverageDatasetFactory.open(testFilePath).getCoverageCollections().get(0);
@@ -104,7 +109,7 @@ public class TestCoverageAsPoint {
     readCoverageAsPoint(varNames, params, alts[0], times, vals);
   }
 
-  @Ignore("Enable when custom axis names are working")
+  @Disabled("Enable when custom axis names are working")
   @Test
   public void testCoverageAsPointWithAxisName() throws IOException {
 
@@ -166,7 +171,7 @@ public class TestCoverageAsPoint {
     readCoverageAsProfile(varNames, params, alts, times, expected);
   }
 
-  @Ignore("Enable when custom axis names are working")
+  @Disabled("Enable when custom axis names are working")
   @Test
   public void testCoverageAsProfileWithAxisNames() throws IOException {
     List<String> varNames = new ArrayList<>();

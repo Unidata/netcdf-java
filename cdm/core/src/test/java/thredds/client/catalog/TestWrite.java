@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package thredds.client.catalog;
 
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.client.catalog.tools.CatalogXmlWriter;
@@ -16,11 +15,13 @@ import java.lang.invoke.MethodHandles;
 import java.util.Iterator;
 import java.util.List;
 
+import java.io.File;
+
 public class TestWrite {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
   static boolean debugCompare = true, debugCompareList = true;
 
   @Test
@@ -29,7 +30,7 @@ public class TestWrite {
     Catalog cat = ClientCatalogUtil.open(filename);
     assert cat != null;
 
-    File tmpFile = tempFolder.newFile();
+    File tmpFile = File.createTempFile("temp", null, tempFolder);
     System.out.println(" output filename= " + tmpFile.getPath());
 
     try {
@@ -53,7 +54,7 @@ public class TestWrite {
     List<Dataset> datasets = cat.getDatasetsLocal();
     List<Dataset> datasetsR = catR.getDatasetsLocal();
 
-    Assert.assertEquals("different number of datasets", datasets.size(), datasetsR.size());
+    Assertions.assertEquals(datasets.size(), datasetsR.size(), "different number of datasets");
 
     int n = Math.min(datasets.size(), datasetsR.size());
     for (int i = 0; i < n; i++) {

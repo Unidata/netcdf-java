@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2012. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -32,8 +32,8 @@
 
 package ucar.nc2.util.net;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.httpservices.HTTPUtil;
@@ -103,7 +103,7 @@ public class TestURIParse extends UnitTestCommon {
       if (!passthis)
         pass = false;
     }
-    Assert.assertTrue("TestMisc.testURX", pass);
+    Assertions.assertTrue(pass, "TestMisc.testURX");
   }
 
   protected static String dump(URI uri) {

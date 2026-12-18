@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.write;
 
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -20,6 +19,8 @@ import ucar.nc2.constants.CDM;
 import ucar.unidata.util.test.Assert2;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
+
+import java.io.File;
 
 /**
  * Simple example to create a new netCDF file corresponding to the following CDL:
@@ -73,12 +74,12 @@ public class TestWriteRecord {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testNC3WriteWithRecordVariables() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename).setFill(false);
     writerb.addUnlimitedDimension("time");
@@ -181,7 +182,7 @@ public class TestWriteRecord {
        * type of the "lat" variable.
        */
       Variable lat = ncfile.findVariable("lat");
-      Assert.assertNotNull(lat);
+      Assertions.assertNotNull(lat);
       assert (lat.getRank() == 1); // make sure it's 1-dimensional
       int nlats = lat.getShape()[0]; // number of latitudes
       double[] lats = new double[nlats]; // where to put them
@@ -198,7 +199,7 @@ public class TestWriteRecord {
 
       /* Read the longitudes. */
       Variable lon = ncfile.findVariable("lon");
-      Assert.assertNotNull(lon);
+      Assertions.assertNotNull(lon);
       values = lon.read();
       assert (values instanceof ArrayFloat.D1);
       ArrayFloat.D1 fa = (ArrayFloat.D1) values;
@@ -217,12 +218,12 @@ public class TestWriteRecord {
 
       /* Whats the time dimension length ? */
       Dimension td = ncfile.findDimension("time");
-      Assert.assertNotNull(td);
+      Assertions.assertNotNull(td);
       assert td.getLength() == 2;
 
       /* Read the times: unlimited dimension */
       Variable time = ncfile.findVariable("time");
-      Assert.assertNotNull(time);
+      Assertions.assertNotNull(time);
       Array timeValues = time.read();
       assert (timeValues instanceof ArrayInt.D1);
       ArrayInt.D1 ta = (ArrayInt.D1) timeValues;
@@ -231,7 +232,7 @@ public class TestWriteRecord {
 
       /* Read the relative humidity data */
       Variable rh = ncfile.findVariable("rh");
-      Assert.assertNotNull(rh);
+      Assertions.assertNotNull(rh);
       Array rhValues = rh.read();
       assert (rhValues instanceof ArrayInt.D3);
       ArrayInt.D3 rha = (ArrayInt.D3) rhValues;
@@ -248,7 +249,7 @@ public class TestWriteRecord {
 
       /* Read the temperature data */
       Variable t = ncfile.findVariable("T");
-      Assert.assertNotNull(t);
+      Assertions.assertNotNull(t);
       Array tValues = t.read();
       assert (tValues instanceof ArrayDouble.D3);
       ArrayDouble.D3 Ta = (ArrayDouble.D3) tValues;
@@ -267,7 +268,7 @@ public class TestWriteRecord {
   // make an example writing records
   @Test
   public void testNC3WriteWithRecord() throws IOException, InvalidRangeException {
-    String filename = tempFolder.newFile().getAbsolutePath();
+    String filename = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filename).setFill(false);
     writerb.addUnlimitedDimension("time");
@@ -300,7 +301,7 @@ public class TestWriteRecord {
     try (NetcdfFormatWriter writer = writerb.build()) {
       // now write one record at a time
       Variable v = writer.findVariable("T");
-      Assert.assertNotNull(v);
+      Assertions.assertNotNull(v);
       ArrayDouble data = new ArrayDouble.D3(1, latDim.getLength(), lonDim.getLength());
       ArrayInt timeData = new ArrayInt.D1(1, false);
       int[] origin = new int[v.getRank()];

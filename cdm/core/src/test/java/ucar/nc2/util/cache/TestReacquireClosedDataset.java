@@ -1,12 +1,17 @@
+/*
+ * Copyright (c) 2024-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.util.cache;
 
 import static com.google.common.truth.Truth.assertThat;
 
 import java.io.IOException;
 import java.util.Formatter;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.dataset.DatasetUrl;
 import ucar.nc2.dataset.NetcdfDataset;
 import ucar.unidata.util.test.TestDir;
@@ -16,13 +21,13 @@ import ucar.unidata.util.test.TestDir;
  */
 public class TestReacquireClosedDataset {
 
-  @BeforeClass
+  @BeforeAll
   public static void setup() {
     // All datasets, once opened, will be added to this cache. Config values copied from CdmInit.
     NetcdfDataset.initNetcdfFileCache(100, 150, 12 * 60);
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanup() {
     // Undo global changes we made in setup() so that they do not affect subsequent test classes.
     NetcdfDataset.shutdown();

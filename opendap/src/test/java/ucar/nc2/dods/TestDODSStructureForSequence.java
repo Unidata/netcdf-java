@@ -1,16 +1,16 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 // $Id: TestDODSStructureForSequence.java 51 2006-07-12 17:13:13Z caron $
 package ucar.nc2.dods;
 
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.Ignore;
-import org.junit.Test;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.StructureData;
@@ -22,7 +22,7 @@ import ucar.ma2.StructureDataIterator;
 public class TestDODSStructureForSequence {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Ignore("Server dods.jpl.nasa.gov not found")
+  @Disabled("Server dods.jpl.nasa.gov not found")
   @Test
   public void utestConstrainedAccess() {
     // URL for the JPL QuikSCAT DODS File Server (DFS).
@@ -34,14 +34,14 @@ public class TestDODSStructureForSequence {
     try {
       dfs = new DODSNetcdfFile(dfsURL);
     } catch (IOException e) {
-      assertTrue("Unexpected IOException connecting to JPL DODS File Server <" + dfsURL + ">: " + e.getMessage(),
-          false);
+      assertTrue(false,
+          "Unexpected IOException connecting to JPL DODS File Server <" + dfsURL + ">: " + e.getMessage());
     }
 
     // Get the DODS structure for this DFS catalog.
     DODSStructure struct = (DODSStructure) dfs.findVariable(seqName);
     if (struct == null) {
-      assertTrue("Did not find \"" + seqName + "\" variable on JPL DFS.", false);
+      assertTrue(false, "Did not find \"" + seqName + "\" variable on JPL DFS.");
     }
 
 
@@ -51,8 +51,8 @@ public class TestDODSStructureForSequence {
     try {
       dodsIt = struct.getStructureIterator(ce);
     } catch (IOException e) {
-      assertTrue("Unexpected IOException getting structure iterator for constraint <" + ce + ">: " + e.getMessage(),
-          false);
+      assertTrue(false,
+          "Unexpected IOException getting structure iterator for constraint <" + ce + ">: " + e.getMessage());
       return;
     }
 
@@ -69,10 +69,10 @@ public class TestDODSStructureForSequence {
     StructureData curData;
     try {
       if (!dodsIt.hasNext())
-        assertTrue("DODS result does not contain expected entry.", false);
+        assertTrue(false, "DODS result does not contain expected entry.");
       curData = dodsIt.next();
     } catch (IOException e) {
-      assertTrue("Unexpected IOException reading from structure iterator: " + e.getMessage(), false);
+      assertTrue(false, "Unexpected IOException reading from structure iterator: " + e.getMessage());
       return;
     }
     int year = curData.getScalarInt("year");
@@ -98,13 +98,14 @@ public class TestDODSStructureForSequence {
       System.out.println("longitude = " + longitude + " should be > " + expectedEntry.getLongitude() + longDelta);
       System.out.println("dodsUrl = " + dodsUrl + " should be " + expectedEntry.getDodsUrl());
 
-      assertTrue("Current entry <" + year + "-" + day + "T" + hours + ":" + minutes + ":" + seconds + ":" + m_seconds
-          + " Long: " + longitude + " revNum: " + rev_num + " wvcRows: " + wvc_rows + " dodsUrl: " + dodsUrl
-          + "> is not as expected <" + expectedEntry.getYear() + "-" + expectedEntry.getDay() + "T"
-          + expectedEntry.getHours() + ":" + expectedEntry.getMinutes() + ":" + expectedEntry.getSeconds() + ":"
-          + expectedEntry.getM_seconds() + " Long: " + expectedEntry.getLongitude() + " revNum: "
-          + expectedEntry.getRev_num() + " wvcRows: " + expectedEntry.getWvc_rows() + " dodsUrl: "
-          + expectedEntry.getDodsUrl() + ">.", false);
+      assertTrue(false,
+          "Current entry <" + year + "-" + day + "T" + hours + ":" + minutes + ":" + seconds + ":" + m_seconds
+              + " Long: " + longitude + " revNum: " + rev_num + " wvcRows: " + wvc_rows + " dodsUrl: " + dodsUrl
+              + "> is not as expected <" + expectedEntry.getYear() + "-" + expectedEntry.getDay() + "T"
+              + expectedEntry.getHours() + ":" + expectedEntry.getMinutes() + ":" + expectedEntry.getSeconds() + ":"
+              + expectedEntry.getM_seconds() + " Long: " + expectedEntry.getLongitude() + " revNum: "
+              + expectedEntry.getRev_num() + " wvcRows: " + expectedEntry.getWvc_rows() + " dodsUrl: "
+              + expectedEntry.getDodsUrl() + ">.");
 
     }
   }

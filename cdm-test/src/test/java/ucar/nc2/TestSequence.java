@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2009. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -33,9 +33,8 @@
 package ucar.nc2;
 
 import com.google.common.collect.Sets;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.*;
 import ucar.nc2.dataset.NetcdfDatasets;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
@@ -54,7 +53,7 @@ import java.util.List;
 public class TestSequence {
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testReadNestedSequence() throws IOException {
     try (
         NetcdfFile ncfile = NetcdfFiles.open(TestDir.cdmUnitTestDir + "formats/bufr/userExamples/5900.20030601.rass")) {
@@ -64,7 +63,7 @@ public class TestSequence {
           "Year", "Month", "Day", "Hour", "Minute", "Latitude_coarse_accuracy", "Longitude_coarse_accuracy",
           "Height_of_station", "Short_station_or_site_name", "Type_of_measuring_equipment_used", "Time_significance",
           "Time_period_or_displacement", "seq1");
-      Assert.assertEquals(Sets.newHashSet(expectedMemberNames), Sets.newHashSet(obs.getVariableNames()));
+      Assertions.assertEquals(Sets.newHashSet(expectedMemberNames), Sets.newHashSet(obs.getVariableNames()));
 
       ArraySequence obsArray = (ArraySequence) obs.read();
       int obsCount = 0;
@@ -77,7 +76,7 @@ public class TestSequence {
           if (obsCount == 0) {
             List<String> expectedNestedMemberNames = Arrays.asList("Height_above_station", "Virtual_temperature",
                 "Wind_profiler_quality_control_test_results");
-            Assert.assertEquals(Sets.newHashSet(expectedNestedMemberNames),
+            Assertions.assertEquals(Sets.newHashSet(expectedNestedMemberNames),
                 Sets.newHashSet(nestedSequence.getStructureMemberNames()));
           }
 
@@ -86,23 +85,23 @@ public class TestSequence {
           try (StructureDataIterator nestedIter = nestedSequence.getStructureDataIterator()) {
             for (; nestedIter.hasNext(); ++seq1Count) {
               StructureData nestedData = nestedIter.next();
-              Assert.assertNotNull(nestedData);
+              Assertions.assertNotNull(nestedData);
 
               // Assert that obs[0].seq1[0].Height_above_station has expected value.
               // It would be impractical to assert values for all records, so we just picked the first.
               if (obsCount == 0 && seq1Count == 0) {
-                Assert.assertEquals(500, nestedData.getScalarShort("Height_above_station"));
+                Assertions.assertEquals(500, nestedData.getScalarShort("Height_above_station"));
               }
             }
           }
 
           if (obsCount == 0) {
-            Assert.assertEquals(11, seq1Count); // Assert that obs[0].seq1 has expected number of records.
+            Assertions.assertEquals(11, seq1Count); // Assert that obs[0].seq1 has expected number of records.
           }
         }
       }
 
-      Assert.assertEquals(225, obsCount); // Assert that obs has expected number of records.
+      Assertions.assertEquals(225, obsCount); // Assert that obs has expected number of records.
     }
   }
 
@@ -133,9 +132,9 @@ public class TestSequence {
       ArrayStructure obsArray = (ArrayStructure) obs.read(); // Before the bug fix, this threw a NullPointerException.
 
       try (StructureDataIterator obsIter = obsArray.getStructureDataIterator()) {
-        Assert.assertTrue(obsIter.hasNext());
+        Assertions.assertTrue(obsIter.hasNext());
         StructureData obsData = obsIter.next();
-        Assert.assertFalse("Expected to find only one 'obs' record.", obsIter.hasNext());
+        Assertions.assertFalse(obsIter.hasNext(), "Expected to find only one 'obs' record.");
 
         ArrayStructure struct1Array = obsData.getArrayStructure("struct1");
 
@@ -149,6 +148,6 @@ public class TestSequence {
 
     Array expectedUcomponentValues = Array.makeFromJavaArray(
         new float[] {-1.1f, -1.0f, -0.7f, -0.8f, -0.5f, -0.2f, 0.0f, 0.3f, 0.5f, 1.3000001f, 1.6f, 1.7f, 2.2f, 2.8f});
-    Assert.assertTrue(MAMath.nearlyEquals(expectedUcomponentValues, actualUcomponentValues));
+    Assertions.assertTrue(MAMath.nearlyEquals(expectedUcomponentValues, actualUcomponentValues));
   }
 }

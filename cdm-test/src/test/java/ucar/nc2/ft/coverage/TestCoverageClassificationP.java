@@ -1,11 +1,8 @@
 /* Copyright */
 package ucar.nc2.ft.coverage;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.constants.FeatureType;
@@ -26,18 +23,18 @@ import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test GridCoverageDataset, and adapters
  *
  * @author caron
  * @since 5/28/2015
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageClassificationP {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -81,45 +78,51 @@ public class TestCoverageClassificationP {
   int domain, range, ncoverages;
 
 
-  public TestCoverageClassificationP(String endpoint, FeatureType expectType, int domain, int range, int ncoverages) {
-    this.endpoint = endpoint;
-    this.expectType = expectType;
-    this.domain = domain;
-    this.range = range;
-    this.ncoverages = ncoverages;
-  }
+  
 
-  @Test
-  public void testAdapter() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testAdapter(String endpoint, FeatureType expectType, int domain, int range, int ncoverages) throws IOException {
+    this.endpoint = endpoint;
+      this.expectType = expectType;
+      this.domain = domain;
+      this.range = range;
+      this.ncoverages = ncoverages;
     System.out.printf("open %s%n", endpoint);
 
     try (DtCoverageDataset gds = DtCoverageDataset.open(endpoint)) {
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals("NGrids", ncoverages, gds.getGrids().size());
-      Assert.assertEquals(expectType, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(ncoverages, gds.getGrids().size(), "NGrids");
+      Assertions.assertEquals(expectType, gds.getCoverageType());
     }
 
     // check DtCoverageCS
     try (NetcdfDataset ds = NetcdfDatasets.openDataset(endpoint)) {
       Formatter errlog = new Formatter();
       DtCoverageCSBuilder builder = DtCoverageCSBuilder.classify(ds, errlog); // uses cs with largest # axes
-      Assert.assertNotNull(errlog.toString(), builder);
+      Assertions.assertNotNull(builder, errlog.toString());
       DtCoverageCS cs = builder.makeCoordSys();
-      Assert.assertEquals(expectType, cs.getCoverageType());
-      Assert.assertEquals("Domain", domain, CoordinateSystem.makeDomain(cs.getCoordAxes()).size());
-      Assert.assertEquals("Range", range, cs.getCoordAxes().size());
+      Assertions.assertEquals(expectType, cs.getCoverageType());
+      Assertions.assertEquals(domain, CoordinateSystem.makeDomain(cs.getCoordAxes()).size(), "Domain");
+      Assertions.assertEquals(range, cs.getCoordAxes().size(), "Range");
     }
   }
 
-  @Test
-  public void testFactory() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testFactory(String endpoint, FeatureType expectType, int domain, int range, int ncoverages) throws IOException {
+    this.endpoint = endpoint;
+      this.expectType = expectType;
+      this.domain = domain;
+      this.range = range;
+      this.ncoverages = ncoverages;
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
       assert cc != null;
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
-      Assert.assertNotNull(endpoint, gds);
-      Assert.assertEquals("NGrids", ncoverages, gds.getCoverageCount());
-      Assert.assertEquals(expectType, gds.getCoverageType());
+      Assertions.assertNotNull(gds, endpoint);
+      Assertions.assertEquals(ncoverages, gds.getCoverageCount(), "NGrids");
+      Assertions.assertEquals(expectType, gds.getCoverageType());
     }
   }
 

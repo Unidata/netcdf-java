@@ -1,8 +1,11 @@
+/*
+ * Copyright (c) 2014-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.inventory;
 
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.time.CalendarDate;
@@ -10,17 +13,17 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Test DateExtractorFromName
  *
  * @author caron
  * @since 12/8/2014
  */
-@RunWith(Parameterized.class)
 public class TestDateExtractorFromName {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -49,15 +52,15 @@ public class TestDateExtractorFromName {
   boolean useName;
   String result;
 
-  public TestDateExtractorFromName(String name, String dateFormatMark, boolean useName, String result) {
-    this.name = name;
-    this.dateFormatMark = dateFormatMark;
-    this.useName = useName;
-    this.result = result;
-  }
+  
 
-  @Test
-  public void doit() {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doit(String name, String dateFormatMark, boolean useName, String result) {
+    this.name = name;
+      this.dateFormatMark = dateFormatMark;
+      this.useName = useName;
+      this.result = result;
     DateExtractorFromName de = new DateExtractorFromName(dateFormatMark, useName);
     CalendarDate d = de.getCalendarDateFromPath(name);
     logger.debug("{} == {}", name, d);

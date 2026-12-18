@@ -1,6 +1,11 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.ui.image;
 
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestImageIO {
 

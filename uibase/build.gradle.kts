@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -31,11 +31,11 @@ dependencies {
   testImplementation(ncjLibs.commons.io)
   testImplementation(ncjLibs.google.truth)
   testImplementation(ncjLibs.mockito.core)
-
-  testCompileOnly(ncjLibs.junit4)
+  testImplementation(ncjLibs.mockito.junitJupiter)
+  testImplementation(ncjLibs.junit5.jupiterApi)
 
   testRuntimeOnly(ncjLibs.junit5.platformLauncher)
-  testRuntimeOnly(ncjLibs.junit5.vintageEngine)
+  testRuntimeOnly(ncjLibs.junit5.jupiterEngine)
   testRuntimeOnly(ncjLibs.logback.classic)
 }
 

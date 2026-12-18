@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2014-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ogc.erddap.util;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
@@ -717,11 +722,11 @@ public class ErddapEDUnitsTest {
 
   private static void testUdunitsToUcum(String udunits, String expectedUcum) {
     String actualUcum = ErddapEDUnits.udunitsToUcum(udunits);
-    Assert.assertEquals(expectedUcum, actualUcum);
+    Assertions.assertEquals(expectedUcum, actualUcum);
   }
 
   private static void testUcumToUdunits(String ucum, String expectedUdunits) {
     String actualUdunits = ErddapEDUnits.ucumToUdunits(ucum);
-    Assert.assertEquals(expectedUdunits, actualUdunits);
+    Assertions.assertEquals(expectedUdunits, actualUdunits);
   }
 }

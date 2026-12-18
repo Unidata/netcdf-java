@@ -1,8 +1,13 @@
+/*
+ * Copyright (c) 2021-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.iosp.zarr;
 
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.nc2.NetcdfFile;
@@ -20,12 +25,12 @@ public class TestZarrFilters {
 
   private static NetcdfFile ncfile;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpTests() throws IOException {
     ncfile = NetcdfFiles.open(FILE_PATH);
   }
 
-  @AfterClass
+  @AfterAll
   public static void cleanUpTests() throws IOException {
     ncfile.close();
   }

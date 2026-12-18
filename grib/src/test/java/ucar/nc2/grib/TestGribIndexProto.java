@@ -1,10 +1,8 @@
 /* Copyright Unidata */
 package ucar.nc2.grib;
 
-import static org.junit.Assert.*;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.inventory.CollectionUpdateType;
@@ -14,6 +12,9 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Test can read both proto2 and proto3 gbx9.
  * Also test failure mode for invalid proto.
@@ -21,11 +22,9 @@ import java.util.List;
  * @author caron
  * @since 11/28/2015.
  */
-@RunWith(Parameterized.class)
 public class TestGribIndexProto {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result.add(new Object[] {"grib1.proto2.gbx9", true, true});
@@ -41,14 +40,14 @@ public class TestGribIndexProto {
   boolean isGrib1;
   boolean expectedResult;
 
-  public TestGribIndexProto(String ds, boolean isGrib1, boolean expectedResult) {
+
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testOpen(String ds, boolean isGrib1, boolean expectedResult) {
     this.filename = "../grib/src/test/data/index/" + ds;
     this.isGrib1 = isGrib1;
     this.expectedResult = expectedResult;
-  }
-
-  @Test
-  public void testOpen() {
     try {
       if (isGrib1) {
         Grib1Index reader = new Grib1Index();

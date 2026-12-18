@@ -1,10 +1,8 @@
 /* Copyright Unidata */
 package ucar.nc2.grib.grib1;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -23,7 +21,6 @@ import ucar.nc2.write.Ncdump;
  * @author caron
  * @since 11/23/2015.
  */
-@RunWith(JUnit4.class)
 public class TestGrib1Unpack {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -36,7 +33,7 @@ public class TestGrib1Unpack {
       Array data = var.read();
       float first = data.getFloat(0);
 
-      Assert.assertEquals(264.135559, first, 1e-6);
+      Assertions.assertEquals(264.135559, first, 1e-6);
     }
   }
 
@@ -51,7 +48,7 @@ public class TestGrib1Unpack {
 
       float first = data.getFloat(0);
 
-      Assert.assertEquals(.326607, first, 1e-6);
+      Assertions.assertEquals(.326607, first, 1e-6);
     }
   }
 
@@ -64,13 +61,13 @@ public class TestGrib1Unpack {
 
       Variable var = nc.findVariable("Temperature_isobaric");
       Array data = var.read();
-      Assert.assertEquals(73 * 73, data.getSize());
+      Assertions.assertEquals(73 * 73, data.getSize());
 
       float first = data.getFloat(0);
       float last = data.getFloat((73 * 73) - 1);
 
-      Assert.assertEquals(291.0, first, 1e-6);
-      Assert.assertEquals(278.0, last, 1e-6);
+      Assertions.assertEquals(291.0, first, 1e-6);
+      Assertions.assertEquals(278.0, last, 1e-6);
     }
   }
 

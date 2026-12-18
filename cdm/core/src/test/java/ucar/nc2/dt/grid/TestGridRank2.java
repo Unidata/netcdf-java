@@ -1,10 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dt.grid;
 
-import junit.framework.*;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -16,11 +16,12 @@ import java.lang.invoke.MethodHandles;
 
 /** Test grids with a problem in their dimension. */
 
-public class TestGridRank2 extends TestCase {
+public class TestGridRank2 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private boolean show = false;
 
+  @Test
   public void testWrite() throws Exception {
     NetcdfFileWriter ncfile = NetcdfFileWriter.createNew(TestDir.cdmLocalTestDataDir + "rankTest2.nc", true);
 
@@ -183,6 +184,7 @@ public class TestGridRank2 extends TestCase {
   }
 
   //////////////////////////////////////////////
+  @Test
   public void testRead() {
     try {
 

@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ft.coverage;
 
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.constants.FeatureType;
 import ucar.nc2.ft2.coverage.Coverage;
 import ucar.nc2.ft2.coverage.CoverageCollection;
@@ -26,24 +25,24 @@ import ucar.unidata.util.test.category.NeedsExternalResource;
 public class TestDodsCoverage {
 
   @Test
-  @Category(NeedsExternalResource.class)
+  @NeedsExternalResource
   public void testDodsSubset() throws Exception {
     String filename = "dods://thredds.ucar.edu/thredds/dodsC/grib/NCEP/GFS/CONUS_80km/best";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "Pressure_surface";
       Coverage coverage = gcs.findCoverage(gribId);
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
-      // Assert.assertArrayEquals(new int[]{65, 361, 720}, cs.getShape());
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
+      // Assertions.assertArrayEquals(new int[]{65, 361, 720}, cs.getShape());
 
       LatLonRect llbb = gcs.getLatlonBoundingBox();
       LatLonRect llbb_subset = new LatLonRect(llbb.getLowerLeftPoint(), 20.0, llbb.getWidth() / 2);
@@ -61,12 +60,12 @@ public class TestDodsCoverage {
     SubsetParams params = new SubsetParams().setLatLonBoundingBox(bbox).setTimePresent();
     GeoReferencedArray geo = coverage.readData(params);
     CoverageCoordSys gcs2 = geo.getCoordSysForData();
-    Assert.assertNotNull("CoordSysForData", gcs2);
+    Assertions.assertNotNull(gcs2, "CoordSysForData");
     System.out.printf(" data cs shape=%s%n", Arrays.toString(gcs2.getShape()));
     System.out.printf(" data shape=%s%n", Arrays.toString(geo.getData().getShape()));
 
-    Assert.assertArrayEquals("CoordSys=Data shape", gcs2.getShape(), geo.getData().getShape());
-    Assert.assertArrayEquals("expected data shape", expectedShape, geo.getData().getShape());
+    Assertions.assertArrayEquals(gcs2.getShape(), geo.getData().getShape(), "CoordSys=Data shape");
+    Assertions.assertArrayEquals(expectedShape, geo.getData().getShape(), "expected data shape");
   }
 
 }

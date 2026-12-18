@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2013-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.grib.coord;
 
 import org.slf4j.Logger;

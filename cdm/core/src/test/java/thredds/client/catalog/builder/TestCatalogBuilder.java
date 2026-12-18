@@ -1,14 +1,13 @@
 /*
- * Copyright (c) 1998-2023 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package thredds.client.catalog.builder;
 
 import java.lang.invoke.MethodHandles;
 import java.net.URISyntaxException;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.net.URI;
@@ -18,7 +17,7 @@ import ucar.unidata.util.test.category.NeedsExternalResource;
 /**
  * Unit tests for catalog builder port validation using thredds-test server
  */
-@Category(NeedsExternalResource.class)
+@NeedsExternalResource
 public class TestCatalogBuilder {
 
   public static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -31,11 +30,11 @@ public class TestCatalogBuilder {
   public void testValidationNoPort() throws URISyntaxException {
     // no port specified; should be -1
     URI testURI = new URI(host + catalog);
-    Assert.assertEquals(Long.valueOf(-1), Long.valueOf(testURI.getPort()));
+    Assertions.assertEquals(Long.valueOf(-1), Long.valueOf(testURI.getPort()));
 
     // no port specified; -1 is OK for port validation
     catalogBuilder.buildFromURI(testURI);
-    Assert.assertFalse(catalogBuilder.hasFatalError());
+    Assertions.assertFalse(catalogBuilder.hasFatalError());
   }
 
   @Test
@@ -43,11 +42,11 @@ public class TestCatalogBuilder {
     String port = "443";
     // valid root privileged port specified
     URI testURI = new URI(host + ":" + port + catalog);
-    Assert.assertEquals(Long.valueOf(port), Long.valueOf(testURI.getPort()));
+    Assertions.assertEquals(Long.valueOf(port), Long.valueOf(testURI.getPort()));
 
     // 443 is OK for port validation
     catalogBuilder.buildFromURI(testURI);
-    Assert.assertFalse(catalogBuilder.hasFatalError());
+    Assertions.assertFalse(catalogBuilder.hasFatalError());
   }
 
   @Test
@@ -55,11 +54,11 @@ public class TestCatalogBuilder {
     String port = "22";
     // invalid root privileged port specified
     URI testURI = new URI(host + ":" + port + catalog);
-    Assert.assertEquals(Long.valueOf(port), Long.valueOf(testURI.getPort()));
+    Assertions.assertEquals(Long.valueOf(port), Long.valueOf(testURI.getPort()));
 
     // fails port validation
     catalogBuilder.buildFromURI(testURI);
-    Assert.assertTrue(catalogBuilder.hasFatalError());
+    Assertions.assertTrue(catalogBuilder.hasFatalError());
   }
 
   @Test
@@ -67,10 +66,10 @@ public class TestCatalogBuilder {
     String port = "8081";
     // valid non-root privileged port specified
     URI testURI = new URI(host + ":" + port + catalog);
-    Assert.assertEquals(Long.valueOf(port), Long.valueOf(testURI.getPort()));
+    Assertions.assertEquals(Long.valueOf(port), Long.valueOf(testURI.getPort()));
 
     // non-root privileged port is OK for port validation, but will fail against Unidata TDS server
     catalogBuilder.buildFromURI(testURI);
-    Assert.assertTrue(catalogBuilder.hasFatalError());
+    Assertions.assertTrue(catalogBuilder.hasFatalError());
   }
 }

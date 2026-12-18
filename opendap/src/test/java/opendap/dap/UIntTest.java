@@ -40,7 +40,7 @@
 package opendap.dap;
 
 import java.io.*;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class UIntTest {
 

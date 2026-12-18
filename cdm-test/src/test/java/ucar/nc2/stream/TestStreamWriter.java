@@ -1,16 +1,12 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.stream;
 
 import java.util.Formatter;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -30,18 +26,18 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * test N3outputStreamWriter, then reading back and comparing to original.
  */
-@Category(NeedsCdmUnitTest.class)
-@RunWith(Parameterized.class)
+@NeedsCdmUnitTest
 public class TestStreamWriter {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -53,18 +49,18 @@ public class TestStreamWriter {
 
   String endpoint;
 
-  public TestStreamWriter(String endpoint) {
-    this.endpoint = endpoint;
-  }
+  
 
-  @Test
-  public void testN3outputStreamWriter() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testN3outputStreamWriter(String endpoint) throws IOException {
+    this.endpoint = endpoint;
     System.out.println("\nFile= " + endpoint + " size=" + new File(endpoint).length());
     long start = System.currentTimeMillis();
     // LOOK fails if NetcdfFiles.open
     NetcdfFile fileIn = NetcdfFile.open(endpoint);
 
-    String fileOut = tempFolder.newFile().getAbsolutePath();
+    String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     N3outputStreamWriter.writeFromFile(fileIn, fileOut);
     long took = System.currentTimeMillis() - start;
     System.out.println("N3streamWriter took " + took + " msecs");
@@ -76,13 +72,15 @@ public class TestStreamWriter {
     file2.close();
   }
 
-  @Test
-  public void testN3channelWriter() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testN3channelWriter(String endpoint) throws IOException, InvalidRangeException {
+    this.endpoint = endpoint;
     System.out.println("\nFile= " + endpoint + " size=" + new File(endpoint).length());
     NetcdfFile fileIn = NetcdfFile.open(endpoint);
 
     long start = System.currentTimeMillis();
-    String fileOut = tempFolder.newFile().getAbsolutePath();
+    String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     N3channelWriter.writeFromFile(fileIn, fileOut);
     long took = System.currentTimeMillis() - start;
     System.out.println("N3channelWriter took " + took + " msecs");
@@ -94,13 +92,15 @@ public class TestStreamWriter {
     file2.close();
   }
 
-  @Test
-  public void testFormatWriter() throws IOException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testFormatWriter(String endpoint) throws IOException {
+    this.endpoint = endpoint;
     System.out.println("\nFile= " + endpoint + " size=" + new File(endpoint).length());
     NetcdfFile fileIn = NetcdfFile.open(endpoint);
 
     long start = System.currentTimeMillis();
-    String fileOut = tempFolder.newFile().getAbsolutePath();
+    String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     NetcdfFormatWriter.Builder builder =
         NetcdfFormatWriter.builder().setNewFile(true).setFormat(NetcdfFileFormat.NETCDF3).setLocation(fileOut);
     NetcdfCopier copier = NetcdfCopier.create(fileIn, builder);

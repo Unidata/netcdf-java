@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2;
 
 import static ucar.nc2.util.DiskCache.cleanCache;
@@ -7,7 +12,7 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Date;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.util.DiskCache;
 
 /** Test DiskCache */

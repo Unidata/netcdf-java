@@ -1,10 +1,15 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.ui.widget;
 
 import java.awt.Dimension;
 import java.awt.HeadlessException;
 import javax.swing.UIManager;
 import javax.swing.UnsupportedLookAndFeelException;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestImprovedFileChooser {
 

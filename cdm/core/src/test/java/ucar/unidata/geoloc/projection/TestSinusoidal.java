@@ -1,7 +1,12 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.unidata.geoloc.projection;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.geoloc.*;
@@ -34,10 +39,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(upperLeft, lowerRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-25.84, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(35.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(-40.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(10.0, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-25.84, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(35.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(-40.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(10.0, latLonBB.getLatMax(), 0.1);
   }
 
   @Test // Reproduces issue from ETO-719860
@@ -55,10 +60,10 @@ public class TestSinusoidal {
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
     // Values come from visual inspection in ToolsUI->Grid Viewer
-    Assert.assertEquals(140.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(60.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(67.11, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(140.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(60.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(67.11, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -77,10 +82,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(upperLeft, lowerRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(-35.761, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(-79.627, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(-25.002, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(-35.761, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(-79.627, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(-25.002, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -99,10 +104,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(upperLeft, lowerRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(138.62, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(-39.224, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(-20.037, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(138.62, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(-39.224, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(-20.037, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -121,10 +126,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(upperLeft, lowerRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(-109.99, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(39.985, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(56.465, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(-109.99, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(39.985, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(56.465, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -146,10 +151,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(lowerLeft, upperRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(85.0, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(85.0, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -163,10 +168,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(lowerLeft, upperRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(85.0, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(85.0, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -180,10 +185,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(lowerLeft, upperRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(90.0, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(90.0, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -198,10 +203,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(lowerLeft, upperRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(90.0, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(75.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(90.0, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -220,10 +225,10 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(upperLeft, lowerRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(-90.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(-60.0, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(-90.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(-60.0, latLonBB.getLatMax(), 0.1);
   }
 
   @Test
@@ -236,7 +241,7 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(upperLeft, lowerRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(LatLonRect.INVALID, latLonBB);
+    Assertions.assertEquals(LatLonRect.INVALID, latLonBB);
   }
 
   @Test
@@ -249,9 +254,9 @@ public class TestSinusoidal {
     ProjectionRect projBB = new ProjectionRect(lowerLeft, upperRight);
     LatLonRect latLonBB = proj.projToLatLonBB(projBB);
 
-    Assert.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
-    Assert.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
-    Assert.assertEquals(-90.0, latLonBB.getLatMin(), 0.1);
-    Assert.assertEquals(90.0, latLonBB.getLatMax(), 0.1);
+    Assertions.assertEquals(-180.0, latLonBB.getLonMin(), 0.1);
+    Assertions.assertEquals(180.0, latLonBB.getLonMax(), 0.1);
+    Assertions.assertEquals(-90.0, latLonBB.getLatMin(), 0.1);
+    Assertions.assertEquals(90.0, latLonBB.getLatMax(), 0.1);
   }
 }

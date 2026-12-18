@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2023-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.coverage.writer;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -5,9 +10,8 @@ import static com.google.common.truth.Truth.assertThat;
 import java.io.File;
 import java.io.IOException;
 import java.net.URISyntaxException;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import ucar.ma2.Array;
 import ucar.ma2.DataType;
 import ucar.ma2.InvalidRangeException;
@@ -23,8 +27,8 @@ import ucar.nc2.ft2.coverage.TestHorizCoordSysCrossSeamBoundary;
 public class TestCFGridCoverageWriter2 {
   private static final double TOL = 1e-5;
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void shouldCalcOutputFileSizes() throws IOException, URISyntaxException, InvalidRangeException {
@@ -83,7 +87,7 @@ public class TestCFGridCoverageWriter2 {
       assertThat(featDsetCov.getCoverageCollections().size()).isEqualTo(1);
       CoverageCollection covColl = featDsetCov.getCoverageCollections().get(0);
 
-      File outputFile = tempFolder.newFile();
+      File outputFile = File.createTempFile("temp", null, tempFolder);
       try (NetcdfFileWriter writer = NetcdfFileWriter.createNew(outputFile.getAbsolutePath(), false)) {
         CFGridCoverageWriter2.write(covColl, null, null, true, writer);
 

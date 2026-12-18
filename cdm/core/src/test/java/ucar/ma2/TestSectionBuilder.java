@@ -1,18 +1,23 @@
+/*
+ * Copyright (c) 2020-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.ma2;
 
 import static com.google.common.truth.Truth.assertThat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.Section.Builder;
 
 public class TestSectionBuilder {
 
   Builder sb;
 
-  @Before
+  @BeforeEach
   public void setupSectionBuilder() {
     sb = Section.builder();
     // add three ranges

@@ -3,11 +3,9 @@ package ucar.nc2.ft.coverage;
 
 import com.google.common.collect.Lists;
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -32,25 +30,25 @@ public class TestCoverageCrossSeamWriteFile {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testSubsetDt() throws Exception { // try a subset without crossing the seam
     String filename = TestDir.cdmUnitTestDir + "ft/grid/GFS_Global_onedeg_20081229_1800.grib2.nc";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String covName = "Pressure_surface";
       Coverage coverage = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, coverage);
+      Assertions.assertNotNull(coverage, covName);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       System.out.printf(" org coverage shape=%s%n", Arrays.toString(cs.getShape()));
 
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
 
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(10.0, 40.0), 50.0, 120.0);
       writeTestFile(gcs, coverage, bbox, new int[] {1, 51, 121});
@@ -58,25 +56,25 @@ public class TestCoverageCrossSeamWriteFile {
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testCrossLongitudeSeamDt() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "ft/grid/GFS_Global_onedeg_20081229_1800.grib2.nc";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String covName = "Pressure_surface";
       Coverage coverage = gcs.findCoverage(covName);
-      Assert.assertNotNull(covName, coverage);
+      Assertions.assertNotNull(coverage, covName);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       System.out.printf(" org coverage shape=%s%n", Arrays.toString(cs.getShape()));
 
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
 
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(40.0, -100.0), 10.0, 120.0);
       writeTestFile(gcs, coverage, bbox, new int[] {1, 11, 121});
@@ -85,39 +83,39 @@ public class TestCoverageCrossSeamWriteFile {
 
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testCrossLongitudeSeamGrib() throws Exception {
     String filename = TestDir.cdmUnitTestDir + "tds/ncep/GFS_Global_0p5deg_20100913_0000.grib2";
     System.out.printf("open %s%n", filename);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, cc);
+      Assertions.assertNotNull(cc, filename);
       CoverageCollection gcs = cc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull("gcs", gcs);
+      Assertions.assertNotNull(gcs, "gcs");
       String gribId = "VAR_2-0-0_L1";
       Coverage coverage = gcs.findCoverageByAttribute(Grib.VARIABLE_ID_ATTNAME, gribId); // Land_cover_0__sea_1__land_surface
-      Assert.assertNotNull(gribId, coverage);
+      Assertions.assertNotNull(coverage, gribId);
 
       CoverageCoordSys cs = coverage.getCoordSys();
-      Assert.assertNotNull("coordSys", cs);
+      Assertions.assertNotNull(cs, "coordSys");
       System.out.printf(" org coverage shape=%s%n", Arrays.toString(cs.getShape()));
 
       HorizCoordSys hcs = cs.getHorizCoordSys();
-      Assert.assertNotNull("HorizCoordSys", hcs);
-      Assert.assertEquals("rank", 3, cs.getShape().length);
+      Assertions.assertNotNull(hcs, "HorizCoordSys");
+      Assertions.assertEquals(3, cs.getShape().length, "rank");
 
       LatLonRect bbox = new LatLonRect(LatLonPoint.create(40.0, -100.0), 10.0, 120.0);
       writeTestFile(gcs, coverage, bbox, new int[] {1, 21, 241});
     }
   }
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private void writeTestFile(CoverageCollection coverageDataset, Coverage coverage, LatLonRect bbox,
       int[] expectedShape) throws IOException, InvalidRangeException {
     String covName = coverage.getName();
-    File tempFile = tempFolder.newFile();
+    File tempFile = File.createTempFile("temp", null, tempFolder);
     System.out.printf(" write %s to %s%n", covName, tempFile.getAbsolutePath());
 
     SubsetParams params = new SubsetParams().set(SubsetParams.latlonBB, bbox).set(SubsetParams.timePresent, true);
@@ -131,29 +129,29 @@ public class TestCoverageCrossSeamWriteFile {
 
     // open the new file as a Coverage
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(tempFile.getPath())) {
-      Assert.assertNotNull(tempFile.getPath(), cc);
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertNotNull(cc, tempFile.getPath());
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection cd2 = cc.getCoverageCollections().get(0);
 
       Coverage coverage2 = cd2.findCoverage(covName);
-      Assert.assertNotNull(covName, coverage2);
+      Assertions.assertNotNull(coverage2, covName);
 
       CoverageCoordSys gcs2 = coverage2.getCoordSys();
       System.out.printf(" data cs shape=%s%n", Arrays.toString(gcs2.getShape()));
       System.out.printf(" expected shape=%s%n", Arrays.toString(expectedShape));
-      Assert.assertArrayEquals("expected data shape", expectedShape, gcs2.getShape());
+      Assertions.assertArrayEquals(expectedShape, gcs2.getShape(), "expected data shape");
     }
 
     // open the new file as a Grid
     try (GridDataset gds = GridDataset.open(tempFile.getPath())) {
-      Assert.assertNotNull(tempFile.getPath(), gds);
-      Assert.assertNotNull(covName, gds.findGridByName(covName));
+      Assertions.assertNotNull(gds, tempFile.getPath());
+      Assertions.assertNotNull(gds.findGridByName(covName), covName);
     }
 
     // open the file as old style Grid
     try (NetcdfDataset nf = NetcdfDatasets.openDataset(tempFile.getPath())) {
       ucar.nc2.dt.grid.GridDataset dtDataset = new ucar.nc2.dt.grid.GridDataset(nf);
-      Assert.assertNotNull(covName, dtDataset.findGridByName(covName));
+      Assertions.assertNotNull(dtDataset.findGridByName(covName), covName);
     }
   }
 }

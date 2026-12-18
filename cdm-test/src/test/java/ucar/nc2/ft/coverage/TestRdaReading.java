@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ft.coverage;
 
 import java.util.Arrays;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -27,7 +26,7 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 2/24/2016.
  */
-@Category(NeedsRdaData.class)
+@NeedsRdaData
 public class TestRdaReading {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -42,11 +41,11 @@ public class TestRdaReading {
     String ccName = "ds277.6#MRUTC-LatLon_418X360-4p83S-179p50W";
     String covName = "Salinity_depth_below_sea_Average";
     try (FeatureDatasetCoverage fdc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, fdc);
+      Assertions.assertNotNull(fdc, endpoint);
       CoverageCollection cc = fdc.findCoverageDataset(ccName);
-      Assert.assertNotNull(ccName, cc);
+      Assertions.assertNotNull(cc, ccName);
       Coverage cov = cc.findCoverage(covName);
-      Assert.assertNotNull(covName, cov);
+      Assertions.assertNotNull(cov, covName);
 
       SubsetParams subset = new SubsetParams().setTimePresent();
       GeoReferencedArray geo = cov.readData(subset);
@@ -65,11 +64,11 @@ public class TestRdaReading {
     String endpoint = "D:/work/rdavm/ds084.3/ds084.3.ncx4";
     String covName = "v-component_of_wind_potential_vorticity_surface";
     try (FeatureDatasetCoverage fdc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, fdc);
+      Assertions.assertNotNull(fdc, endpoint);
       CoverageCollection cc = fdc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull(FeatureType.FMRC.toString(), cc);
+      Assertions.assertNotNull(cc, FeatureType.FMRC.toString());
       Coverage cov = cc.findCoverage(covName);
-      Assert.assertNotNull(covName, cov);
+      Assertions.assertNotNull(cov, covName);
 
       SubsetParams subset = new SubsetParams().setTimePresent();
       GeoReferencedArray geo = cov.readData(subset);
@@ -105,11 +104,11 @@ public class TestRdaReading {
     String endpoint = "D:/work/rdavm/index/ds083.2_Grib2.ncx4";
     String covName = "Soil_temperature_depth_below_surface_layer";
     try (FeatureDatasetCoverage fdc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, fdc);
+      Assertions.assertNotNull(fdc, endpoint);
       CoverageCollection cc = fdc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull(FeatureType.GRID.toString(), cc);
+      Assertions.assertNotNull(cc, FeatureType.GRID.toString());
       Coverage cov = cc.findCoverage(covName);
-      Assert.assertNotNull(covName, cov);
+      Assertions.assertNotNull(cov, covName);
 
       SubsetParams subset = new SubsetParams().setTimePresent();
       GeoReferencedArray geo = cov.readData(subset);
@@ -148,11 +147,11 @@ public class TestRdaReading {
     String endpoint = "D:/work/rdavm/ds084.3/ds084.3.ncx4";
     String covName = "Geopotential_height_isobaric";
     try (FeatureDatasetCoverage fdc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, fdc);
+      Assertions.assertNotNull(fdc, endpoint);
       CoverageCollection cc = fdc.findCoverageDataset(FeatureType.GRID);
-      Assert.assertNotNull(FeatureType.FMRC.toString(), cc);
+      Assertions.assertNotNull(cc, FeatureType.FMRC.toString());
       Coverage cov = cc.findCoverage(covName);
-      Assert.assertNotNull(covName, cov);
+      Assertions.assertNotNull(cov, covName);
 
       SubsetParams subset = new SubsetParams().setTimePresent();
       GeoReferencedArray geo = cov.readData(subset);

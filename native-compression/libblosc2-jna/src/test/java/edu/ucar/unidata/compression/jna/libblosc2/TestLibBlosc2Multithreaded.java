@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -14,9 +14,9 @@ import java.util.Random;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicReference;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 
 public class TestLibBlosc2Multithreaded {
   private static final Random r = new Random();
@@ -25,12 +25,12 @@ public class TestLibBlosc2Multithreaded {
   CountDownLatch startupLatch, readyLatch, finishedLatch;
   boolean testDebugMessages = true;
 
-  @BeforeClass
+  @BeforeAll
   public static void init() {
     LibBlosc2.init();
   }
 
-  @AfterClass
+  @AfterAll
   public static void destroy() {
     LibBlosc2.destroy();
   }

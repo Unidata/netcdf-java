@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2;
 
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -19,7 +18,9 @@ import java.lang.invoke.MethodHandles;
 import ucar.nc2.util.CompareNetcdf2;
 import ucar.nc2.write.NetcdfFormatWriter;
 import ucar.nc2.write.NetcdfFormatWriter.Builder;
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.io.File;
 
 /** Test writing data and reading slices of it. */
 public class TestSlice {
@@ -31,14 +32,14 @@ public class TestSlice {
   private static final int DIM_LAT = 123;
   private static final int DIM_LON = 234;
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   private String filePath;
 
-  @Before
+  @BeforeEach
   public void setUp() throws IOException, InvalidRangeException {
-    filePath = tempFolder.newFile().getAbsolutePath();
+    filePath = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     Builder writerb = NetcdfFormatWriter.createNewNetcdf3(filePath);
     writerb.addDimension("t", DIM_T);

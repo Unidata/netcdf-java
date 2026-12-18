@@ -1,13 +1,12 @@
 /*
- * Copyright (c) 1998-2022 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.geotiff;
 
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.apache.commons.io.FileUtils;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,8 +32,8 @@ import java.awt.Color;
 public class TestGeoTiffPalette {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
   @Test
   public void testCreateColorMap() {
@@ -45,17 +44,17 @@ public class TestGeoTiffPalette {
     expected.put(3, new Color(21, 20, 18));
     expected.put(145, new Color(222, 1, 171));
     expected.put(4, new Color(16, 10, 187));
-    Assert.assertEquals(expected, result);
+    Assertions.assertEquals(expected, result);
 
-    Exception badargs = Assert.assertThrows(IllegalArgumentException.class, () -> {
+    Exception badargs = Assertions.assertThrows(IllegalArgumentException.class, () -> {
       GeotiffWriter.createColorMap(new int[] {10, 3}, new String[] {"#00AAff"});
     });
-    Assert.assertEquals("flag_values and flag_colors must be of equal length", badargs.getMessage());
+    Assertions.assertEquals("flag_values and flag_colors must be of equal length", badargs.getMessage());
 
-    Exception badcolor = Assert.assertThrows(NumberFormatException.class, () -> {
+    Exception badcolor = Assertions.assertThrows(NumberFormatException.class, () -> {
       GeotiffWriter.createColorMap(new int[] {10, 3}, new String[] {"#00AAff", "Yellow"});
     });
-    Assert.assertEquals("For input string: \"Yellow\"", badcolor.getMessage());
+    Assertions.assertEquals("For input string: \"Yellow\"", badcolor.getMessage());
   }
 
   @Test
@@ -89,21 +88,21 @@ public class TestGeoTiffPalette {
       // 1 should map to 511
       // 2 should map to 767
       // 255 should map to 65535
-      Assert.assertEquals(expectedRGBs[0 + 3 * (i - 1)], colorMap.get(i).getRed());
+      Assertions.assertEquals(expectedRGBs[0 + 3 * (i - 1)], colorMap.get(i).getRed());
       expectedTable[0 * 256 + i] = (colorMap.get(i).getRed() + 1) * 256 - 1;
 
-      Assert.assertEquals(expectedRGBs[1 + 3 * (i - 1)], colorMap.get(i).getGreen());
+      Assertions.assertEquals(expectedRGBs[1 + 3 * (i - 1)], colorMap.get(i).getGreen());
       expectedTable[1 * 256 + i] = (colorMap.get(i).getGreen() + 1) * 256 - 1;
 
-      Assert.assertEquals(expectedRGBs[2 + 3 * (i - 1)], colorMap.get(i).getBlue());
+      Assertions.assertEquals(expectedRGBs[2 + 3 * (i - 1)], colorMap.get(i).getBlue());
       expectedTable[2 * 256 + i] = (colorMap.get(i).getBlue() + 1) * 256 - 1;
     }
-    Assert.assertArrayEquals(expectedTable, resultTable);
+    Assertions.assertArrayEquals(expectedTable, resultTable);
 
     // Also make sure unsetting works, too.
     writer.setColorTable(null);
     resultTable = writer.getColorTable();
-    Assert.assertNull(resultTable);
+    Assertions.assertNull(resultTable);
   }
 
   @Test
@@ -117,23 +116,23 @@ public class TestGeoTiffPalette {
     int[] colorTable;
     writer.setColorTable(colorMap, Color.black);
     Exception badargs;
-    badargs = Assert.assertThrows(IllegalArgumentException.class, () -> {
+    badargs = Assertions.assertThrows(IllegalArgumentException.class, () -> {
       writer.writeGrid(null, false, DataType.BYTE);
     });
-    badargs = Assert.assertThrows(IllegalArgumentException.class, () -> {
+    badargs = Assertions.assertThrows(IllegalArgumentException.class, () -> {
       writer.writeGrid(null, null, null, false, DataType.UINT);
     });
-    badargs = Assert.assertThrows(IllegalArgumentException.class, () -> {
+    badargs = Assertions.assertThrows(IllegalArgumentException.class, () -> {
       writer.writeGrid(null, null, false, 0, 0, 0, 0, 0, DataType.SHORT);
     });
-    badargs = Assert.assertThrows(IllegalArgumentException.class, () -> {
+    badargs = Assertions.assertThrows(IllegalArgumentException.class, () -> {
       writer.writeGrid(null, null, false, 0, 0, 0, 0, 0, DataType.FLOAT);
     });
   }
 
   @Test
   public void testWritePalette() throws IOException {
-    String gridOut = tempFolder.newFile().getAbsolutePath();
+    String gridOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     String baseline = "src/test/data/ucar/nc2/geotiff/baseline_palette.tif";
     logger.info("****geotiff palette write {}", gridOut);
 
@@ -166,38 +165,38 @@ public class TestGeoTiffPalette {
         logger.debug("{}", geotiff.showInfo());
 
         IFDEntry photoTag = geotiff.findTag(Tag.PhotometricInterpretation);
-        Assert.assertNotNull(photoTag);
-        Assert.assertEquals(1, photoTag.count);
-        Assert.assertEquals(3, photoTag.value[0]);
+        Assertions.assertNotNull(photoTag);
+        Assertions.assertEquals(1, photoTag.count);
+        Assertions.assertEquals(3, photoTag.value[0]);
 
         IFDEntry colorTableTag = geotiff.findTag(Tag.ColorMap);
-        Assert.assertNotNull(colorTableTag);
-        Assert.assertEquals(3 * 256, colorTableTag.count);
-        Assert.assertArrayEquals(colorTable, colorTableTag.value);
+        Assertions.assertNotNull(colorTableTag);
+        Assertions.assertEquals(3 * 256, colorTableTag.count);
+        Assertions.assertArrayEquals(colorTable, colorTableTag.value);
 
         IFDEntry sMinTag = geotiff.findTag(Tag.SMinSampleValue);
-        Assert.assertNotNull(sMinTag);
-        Assert.assertEquals(FieldType.BYTE, sMinTag.type);
-        Assert.assertEquals(1, sMinTag.count);
-        Assert.assertEquals(1, sMinTag.value[0]);
+        Assertions.assertNotNull(sMinTag);
+        Assertions.assertEquals(FieldType.BYTE, sMinTag.type);
+        Assertions.assertEquals(1, sMinTag.count);
+        Assertions.assertEquals(1, sMinTag.value[0]);
 
         IFDEntry sMaxTag = geotiff.findTag(Tag.SMaxSampleValue);
-        Assert.assertNotNull(sMaxTag);
-        Assert.assertEquals(FieldType.BYTE, sMaxTag.type);
-        Assert.assertEquals(1, sMaxTag.count);
-        Assert.assertEquals(255, sMaxTag.value[0]);
+        Assertions.assertNotNull(sMaxTag);
+        Assertions.assertEquals(FieldType.BYTE, sMaxTag.type);
+        Assertions.assertEquals(1, sMaxTag.count);
+        Assertions.assertEquals(255, sMaxTag.value[0]);
 
         // When doing a color paletted geotiff, no assumption is made
         // about the NoData value and is therefore not encoded.
         IFDEntry noDataTag = geotiff.findTag(Tag.GDALNoData);
-        Assert.assertNull(noDataTag);
+        Assertions.assertNull(noDataTag);
       }
 
       // compare files are equal
       File file1 = new File(gridOut);
       File file2 = new File(baseline);
 
-      Assert.assertTrue(FileUtils.contentEquals(file1, file2));
+      Assertions.assertTrue(FileUtils.contentEquals(file1, file2));
     }
   }
 
@@ -208,7 +207,7 @@ public class TestGeoTiffPalette {
     // typically take as a greyscale, but there is no reason why a color table can't
     // be applied to it as well. This test exercises this.
     // Note that this test does not check the data, only the tags.
-    String gridOut = tempFolder.newFile().getAbsolutePath();
+    String gridOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     String baseline = "src/test/data/ucar/nc2/geotiff/baseline_palette.tif";
     logger.info("****geotiff palette write {}", gridOut);
 
@@ -241,26 +240,26 @@ public class TestGeoTiffPalette {
         logger.debug("{}", geotiff.showInfo());
 
         IFDEntry photoTag = geotiff.findTag(Tag.PhotometricInterpretation);
-        Assert.assertNotNull(photoTag);
-        Assert.assertEquals(1, photoTag.count);
-        Assert.assertEquals(3, photoTag.value[0]);
+        Assertions.assertNotNull(photoTag);
+        Assertions.assertEquals(1, photoTag.count);
+        Assertions.assertEquals(3, photoTag.value[0]);
 
         IFDEntry colorTableTag = geotiff.findTag(Tag.ColorMap);
-        Assert.assertNotNull(colorTableTag);
-        Assert.assertEquals(3 * 256, colorTableTag.count);
-        Assert.assertArrayEquals(colorTable, colorTableTag.value);
+        Assertions.assertNotNull(colorTableTag);
+        Assertions.assertEquals(3 * 256, colorTableTag.count);
+        Assertions.assertArrayEquals(colorTable, colorTableTag.value);
 
         // For backwards-compatibility, the min/max/nodata tags are not recorded.
         // There is no reason why this has to be the case.
         IFDEntry sMinTag = geotiff.findTag(Tag.SMinSampleValue);
-        Assert.assertNull(sMinTag);
+        Assertions.assertNull(sMinTag);
         IFDEntry sMaxTag = geotiff.findTag(Tag.SMaxSampleValue);
-        Assert.assertNull(sMaxTag);
+        Assertions.assertNull(sMaxTag);
 
         // When doing a color paletted geotiff, no assumption is made
         // about the NoData value and is therefore not encoded.
         IFDEntry noDataTag = geotiff.findTag(Tag.GDALNoData);
-        Assert.assertNull(noDataTag);
+        Assertions.assertNull(noDataTag);
       }
     }
   }

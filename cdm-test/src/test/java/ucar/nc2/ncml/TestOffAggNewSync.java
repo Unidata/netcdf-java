@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ncml;
@@ -8,9 +8,8 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -23,7 +22,7 @@ import java.io.IOException;
 import java.io.StringReader;
 import java.lang.invoke.MethodHandles;
 
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestOffAggNewSync {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -38,7 +37,7 @@ public class TestOffAggNewSync {
       + "  </aggregation>\n" + "</netcdf>";
 
   @Test
-  @Ignore("file in use - testing artifact")
+  @Disabled("file in use - testing artifact")
   public void testMove() throws IOException, InterruptedException {
     String fname = dataDir + "WEST-CONUS_4km_3.9_20050912_2130.gini";
     if (!move(fname))
@@ -58,7 +57,7 @@ public class TestOffAggNewSync {
   }
 
   @Test
-  @Ignore("file in use - testing artifact")
+  @Disabled("file in use - testing artifact")
   public void testRemove() throws IOException, InterruptedException {
     NetcdfFile ncfile = NcMLReader.readNcML(new StringReader(aggExistingSync), "aggExistingSync", null);
     testAggCoordVar(ncfile, ntimes);
@@ -78,7 +77,7 @@ public class TestOffAggNewSync {
   }
 
   @Test
-  @Ignore("file in use - testing artifact")
+  @Disabled("file in use - testing artifact")
   public void testSync() throws IOException, InterruptedException {
     String fname = dataDir + "WEST-CONUS_4km_3.9_20050912_2130.gini";
     if (!move(fname))
@@ -99,7 +98,7 @@ public class TestOffAggNewSync {
   }
 
   @Test
-  @Ignore("file in use - testing artifact")
+  @Disabled("file in use - testing artifact")
   public void testSyncRemove() throws IOException, InterruptedException {
     NetcdfFile ncfile = NcMLReader.readNcML(new StringReader(aggExistingSync), "aggExistingSync", null);
     testAggCoordVar(ncfile, ntimes);

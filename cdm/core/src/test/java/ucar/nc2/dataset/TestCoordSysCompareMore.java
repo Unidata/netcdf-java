@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.dataset;
@@ -13,10 +13,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -28,9 +25,11 @@ import ucar.nc2.util.CompareNetcdf2.ObjFilter;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /** Compare CoordSysBuilder (new) and CoordSystemBuilderImpl (old) in cdmUnitTestDir */
-@Category(NeedsCdmUnitTest.class)
-@RunWith(Parameterized.class)
+@NeedsCdmUnitTest
 public class TestCoordSysCompareMore {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static String convDir = TestDir.cdmUnitTestDir + "/conventions";
@@ -39,7 +38,6 @@ public class TestCoordSysCompareMore {
   private static List<String> hdfDirs =
       ImmutableList.of(TestDir.cdmUnitTestDir + "/formats/hdf4/", TestDir.cdmUnitTestDir + "/formats/hdf5/");
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() {
     Collection<Object[]> filenames = new ArrayList<>();
     try {
@@ -85,12 +83,12 @@ public class TestCoordSysCompareMore {
 
   private String fileLocation;
 
-  public TestCoordSysCompareMore(String filename) {
-    this.fileLocation = "file:" + filename;
-  }
 
-  @Test
-  public void compareCoordSysBuilders() throws IOException {
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareCoordSysBuilders(String filename) throws IOException {
+    this.fileLocation = "file:" + filename;
     System.out.printf("Compare %s%n", fileLocation);
     logger.info("TestCoordSysCompare on {}%n", fileLocation);
     try (NetcdfDataset org = NetcdfDataset.openDataset(fileLocation)) {

@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.ui.monitor;
 
 import java.awt.BorderLayout;
@@ -6,7 +11,7 @@ import javax.swing.JFrame;
 import org.jfree.data.time.Minute;
 import org.jfree.data.time.RegularTimePeriod;
 import org.jfree.data.time.TimeSeries;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 public class TestMultipleAxisChart {
   /**

@@ -1,15 +1,12 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ft.coverage;
 
 import org.apache.commons.io.filefilter.SuffixFileFilter;
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -24,21 +21,21 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * sanity check on all rdavm indices in the directory
  *
  * @author caron
  * @since 1/5/2016.
  */
-@RunWith(Parameterized.class)
-@Category(NeedsRdaData.class)
+@NeedsRdaData
 public class TestGribCoverageRdavmIndicesP {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private static String topdir = "D:/work/rdavm/index/";
   private static boolean showDetails = false;
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>(30);
     try {
@@ -51,21 +48,21 @@ public class TestGribCoverageRdavmIndicesP {
 
   String filename;
 
-  public TestGribCoverageRdavmIndicesP(String filename) {
-    this.filename = filename;
-  }
+  
 
-  @Test
-  public void testGridCoverageDatasetRdavm() throws IOException, InvalidRangeException {
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testGridCoverageDatasetRdavm(String filename) throws IOException, InvalidRangeException {
+    this.filename = filename;
     if (showDetails)
       System.out.printf("%s%n", filename);
     try (FeatureDatasetCoverage fdc = CoverageDatasetFactory.open(filename)) {
-      Assert.assertNotNull(filename, fdc);
+      Assertions.assertNotNull(fdc, filename);
       for (CoverageCollection cc : fdc.getCoverageCollections()) {
         System.out.printf(" %s type=%s%n", cc.getName(), cc.getCoverageType());
         // for (CoverageCoordSys coordSys : cc.getCoordSys()) {
-        // Assert.assertTrue( coordSys.isTime2D(coordSys.getAxis(AxisType.RunTime)));
-        // Assert.assertTrue( coordSys.isTime2D(coordSys.getTimeAxis()));
+        // Assertions.assertTrue( coordSys.isTime2D(coordSys.getAxis(AxisType.RunTime)));
+        // Assertions.assertTrue( coordSys.isTime2D(coordSys.getTimeAxis()));
         // }
 
         if (showDetails)

@@ -1,30 +1,35 @@
+/*
+ * Copyright (c) 2024-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.dataset;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 
 import java.io.IOException;
-import org.junit.After;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.ncml.TestNcmlRead;
 import ucar.nc2.util.cache.FileCacheIF;
 import ucar.unidata.util.test.TestDir;
 
 public class TestNetcdfFileCache {
-  @BeforeClass
+  @BeforeAll
   public static void setupCaches() {
     NetcdfDatasets.initNetcdfFileCache(1, 10, 15, -1);
   }
 
-  @AfterClass
+  @AfterAll
   public static void shutdownCaches() {
     NetcdfDatasets.shutdown();
   }
 
-  @After
+  @AfterEach
   public void cleanupAfterEach() {
     NetcdfDatasets.getNetcdfFileCache().clearCache(true);
   }

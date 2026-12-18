@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ft.coverage;
@@ -12,13 +12,9 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -43,15 +39,15 @@ import ucar.nc2.write.NetcdfFormatWriter;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * Compare CFGridCoverageWriter and CFGridCoverageWriter2
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageFileWritingCompare {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -82,41 +78,41 @@ public class TestCoverageFileWritingCompare {
     return result;
   }
 
-  private final String endpoint;
-  private final List<String> covList;
-  private final NetcdfFileFormat format;
-  private final FeatureType type;
-  private final SubsetParams params;
+  private String endpoint;
+  private List<String> covList;
+  private NetcdfFileFormat format;
+  private FeatureType type;
+  private SubsetParams params;
 
-  public TestCoverageFileWritingCompare(String endpoint, FeatureType type, List<String> covList, SubsetParams params,
-      NetcdfFileFormat format) {
+  
+
+  @TempDir
+  public File tempFolder;
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void writeTestFile(String endpoint, FeatureType type, List<String> covList, SubsetParams params,
+      NetcdfFileFormat format) throws IOException, InvalidRangeException {
     this.endpoint = endpoint;
-    this.type = type;
-    this.covList = covList;
-    this.format = format;
-    this.params = (params != null) ? params : new SubsetParams();
-  }
-
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
-
-  @Test
-  public void writeTestFile() throws IOException, InvalidRangeException {
+      this.type = type;
+      this.covList = covList;
+      this.format = format;
+      this.params = (params != null) ? params : new SubsetParams();
     // skip test requiring netcdf4 if not present.
     NetcdfFileWriter.Version version = NetcdfFormatWriter.convertToNetcdfFileWriterVersion(format);
     if (version.useJniIosp() && !NetcdfClibrary.isLibraryPresent()) {
       return;
     }
     System.out.printf("Test Dataset %s type %s%n", endpoint, type);
-    File tempFile = tempFolder.newFile();
-    File tempFile2 = tempFolder.newFile();
+    File tempFile = File.createTempFile("temp", null, tempFolder);
+    File tempFile2 = File.createTempFile("temp", null, tempFolder);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(type);
 
       for (String covName : covList) {
-        Assert.assertNotNull(covName, gcs.findCoverage(covName));
+        Assertions.assertNotNull(gcs.findCoverage(covName), covName);
       }
 
       // write the file using CFGridCoverageWriter2

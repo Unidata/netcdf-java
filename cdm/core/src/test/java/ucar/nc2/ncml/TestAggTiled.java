@@ -1,11 +1,11 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.ncml;
 
-import junit.framework.*;
-import org.junit.Ignore;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -17,17 +17,14 @@ import java.lang.invoke.MethodHandles;
 /**
  * Test tiled aggregation
  */
-@Ignore
-public class TestAggTiled extends TestCase {
+@Disabled
+public class TestAggTiled {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   int nlon = 24;
   int nlat = 12;
 
-  public TestAggTiled(String name) {
-    super(name);
-  }
-
+  @Test
   public void testTiled4() throws IOException, InvalidRangeException {
     String filename = "file:./" + TestNcmlRead.topDir + "tiled/testAggTiled.ncml";
 
@@ -67,6 +64,7 @@ public class TestAggTiled extends TestCase {
     ncfile.close();
   }
 
+  @Test
   public void testStride() throws IOException, InvalidRangeException {
     String filename = "file:./" + TestNcmlRead.topDir + "tiled/testAggTiled.ncml";
 

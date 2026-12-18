@@ -2,13 +2,9 @@
 package ucar.nc2.ft.coverage;
 
 import com.google.common.collect.Lists;
-import org.junit.Assert;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.rules.TemporaryFolder;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.InvalidRangeException;
@@ -32,13 +28,13 @@ import java.util.ArrayList;
 import java.util.Formatter;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /** Test CoverageAsPoint */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestCoverageAsPointFileWriter {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
     result.add(new Object[] {TestDir.cdmUnitTestDir + "ft/coverage/03061219_ruc.nc",
@@ -50,28 +46,28 @@ public class TestCoverageAsPointFileWriter {
   private List<String> covList;
   private NetcdfFileFormat version;
 
-  public TestCoverageAsPointFileWriter(String endpoint, List<String> covList, NetcdfFileFormat version) {
+  
+
+  @TempDir
+  public File tempFolder;
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void writeTestFile(String endpoint, List<String> covList, NetcdfFileFormat version) throws IOException, InvalidRangeException {
     this.endpoint = endpoint;
-    this.covList = covList;
-    this.version = version;
-  }
-
-  @Rule
-  public final TemporaryFolder tempFolder = new TemporaryFolder();
-
-  @Test
-  public void writeTestFile() throws IOException, InvalidRangeException {
+      this.covList = covList;
+      this.version = version;
     System.out.printf("Test Dataset %s%n", endpoint);
-    File tempFile = tempFolder.newFile();
+    File tempFile = File.createTempFile("temp", null, tempFolder);
     System.out.printf(" write to %s%n", tempFile.getAbsolutePath());
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
-      Assert.assertEquals(1, cc.getCoverageCollections().size());
+      Assertions.assertNotNull(cc, endpoint);
+      Assertions.assertEquals(1, cc.getCoverageCollections().size());
       CoverageCollection gds = cc.getCoverageCollections().get(0);
 
       for (String covName : covList) {
-        Assert.assertNotNull(covName, gds.findCoverage(covName));
+        Assertions.assertNotNull(gds.findCoverage(covName), covName);
       }
 
       SubsetParams params = new SubsetParams();
@@ -80,7 +76,7 @@ public class TestCoverageAsPointFileWriter {
 
       CoverageAsPoint writer = new CoverageAsPoint(gds, covList, params);
       FeatureDatasetPoint fdp = writer.asFeatureDatasetPoint();
-      Assert.assertEquals(1, fdp.getPointFeatureCollectionList().size());
+      Assertions.assertEquals(1, fdp.getPointFeatureCollectionList().size());
 
       DsgFeatureCollection fc = fdp.getPointFeatureCollectionList().get(0);
 
@@ -89,32 +85,32 @@ public class TestCoverageAsPointFileWriter {
 
     // open the new file as a Coverage
     try (FeatureDatasetCoverage gcs = CoverageDatasetFactory.open(tempFile.getPath())) {
-      Assert.assertNull(tempFile.getPath(), gcs);
+      Assertions.assertNull(gcs, tempFile.getPath());
     }
 
     // open the new file as a Grid
     try (GridDataset gds = GridDataset.open(tempFile.getPath())) {
-      Assert.assertEquals(0, gds.getGrids().size());
+      Assertions.assertEquals(0, gds.getGrids().size());
     }
 
     // open the new file as a Point Feature dataset
     Formatter errlog = new Formatter();
     try (FeatureDataset fd =
         FeatureDatasetFactoryManager.open(FeatureType.ANY_POINT, tempFile.getPath(), null, errlog)) {
-      Assert.assertNotNull(tempFile.getPath(), fd);
-      Assert.assertEquals(FeatureType.STATION, fd.getFeatureType());
+      Assertions.assertNotNull(fd, tempFile.getPath());
+      Assertions.assertEquals(FeatureType.STATION, fd.getFeatureType());
 
       for (String covName : covList)
-        Assert.assertNotNull(covName, fd.getDataVariable(covName));
+        Assertions.assertNotNull(fd.getDataVariable(covName), covName);
 
       FeatureDatasetPoint fdp = (FeatureDatasetPoint) fd;
-      Assert.assertEquals(1, fdp.getPointFeatureCollectionList().size());
+      Assertions.assertEquals(1, fdp.getPointFeatureCollectionList().size());
       DsgFeatureCollection fc = fdp.getPointFeatureCollectionList().get(0);
-      Assert.assertNotNull("FeatureCollection", fc);
-      Assert.assertEquals(FeatureType.STATION, fc.getCollectionFeatureType());
+      Assertions.assertNotNull(fc, "FeatureCollection");
+      Assertions.assertEquals(FeatureType.STATION, fc.getCollectionFeatureType());
 
       StationTimeSeriesFeatureCollection stColl = (StationTimeSeriesFeatureCollection) fc;
-      Assert.assertEquals(1, stColl.getStationFeatures().size());
+      Assertions.assertEquals(1, stColl.getStationFeatures().size());
 
       int count = 0;
       StationTimeSeriesFeature curr = null;
@@ -122,14 +118,14 @@ public class TestCoverageAsPointFileWriter {
         count++;
         curr = stn;
       }
-      Assert.assertEquals(1, count);
-      Assert.assertNotNull("single station", curr);
+      Assertions.assertEquals(1, count);
+      Assertions.assertNotNull(curr, "single station");
 
       count = 0;
       for (PointFeature pf : curr) {
         count++;
       }
-      Assert.assertEquals(2, count);
+      Assertions.assertEquals(2, count);
     }
 
   }

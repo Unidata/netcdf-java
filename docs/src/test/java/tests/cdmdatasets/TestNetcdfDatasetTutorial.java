@@ -1,8 +1,13 @@
+/*
+ * Copyright (c) 2020-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package tests.cdmdatasets;
 
 import examples.cdmdatasets.NetcdfDatasetTutorial;
-import org.junit.BeforeClass;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import ucar.ma2.DataType;
 import ucar.nc2.NetcdfFile;
 import ucar.nc2.Variable;
@@ -21,7 +26,7 @@ public class TestNetcdfDatasetTutorial {
       TestDir.cdmLocalFromTestDataDir + "ncml/enhance/testStandaloneEnhance.ncml";
   private static DatasetUrl datasetUrl;
 
-  @BeforeClass
+  @BeforeAll
   public static void setUpTests() throws IOException {
     datasetUrl = DatasetUrl.findDatasetUrl(dataPathStr);
   }

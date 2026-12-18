@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2018 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -7,12 +7,11 @@ package ucar.nc2.grib;
 
 import static thredds.inventory.CollectionUpdateType.always;
 
-import org.junit.AfterClass;
-import org.junit.Assert;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -43,7 +42,7 @@ public class TestGribIndexCreation {
   private static final boolean show = false;
   private static CollectionUpdateType updateMode = CollectionUpdateType.always;
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribIosp.debugIndexOnlyCount = 0;
     GribCollectionImmutable.countGC = 0;
@@ -60,7 +59,7 @@ public class TestGribIndexCreation {
     diskCache.setAlwaysUseCache(false);
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
     Formatter out = new Formatter(System.out);
@@ -92,17 +91,17 @@ public class TestGribIndexCreation {
   /////////////////////////////////////////////////////////
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void shouldReturnFalseForEmptyPartition() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("empty", "test/empty", FeatureCollectionType.GRIB2,
         TestDir.cdmUnitTestDir + "gribCollections/Emptiness/.*grib2", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertFalse(changed);
+    Assertions.assertFalse(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGdsHashChange() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config =
@@ -112,12 +111,12 @@ public class TestGribIndexCreation {
     config.gribConfig.addGdsHash("-1506003048", "-1505079527");
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     String location = TestDir.cdmUnitTestDir + "gribCollections/gdsHashChange/noaaport/NDFD-CONUS_noaaport.ncx4";
     // LOOK add check that records were combined
     try (NetcdfFile ncfile = NetcdfFiles.open(location, null)) {
       Group root = ncfile.getRootGroup();
-      Assert.assertEquals(2, root.getGroups().size());
+      Assertions.assertEquals(2, root.getGroups().size());
     }
 
     Grib.setDebugFlags(new DebugFlagsImpl());
@@ -146,7 +145,7 @@ public class TestGribIndexCreation {
    * </featureCollection>
    */
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createNDFD() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config =
@@ -156,11 +155,11 @@ public class TestGribIndexCreation {
     config.gribConfig.useGenType = true;
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testCfrsAnalysisOnly() throws IOException {
     // this dataset 0-6 hour forecasts x 124 runtimes (4x31)
     // there are 2 groups, likely miscoded, the smaller group are 0 hour, duplicates, possibly miscoded
@@ -171,102 +170,102 @@ public class TestGribIndexCreation {
     config.gribConfig.addGdsHash("1450192070", "1450218978");
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testDgex() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("dgex_46", "test/dgex", FeatureCollectionType.GRIB2,
         TestDir.cdmUnitTestDir + "gribCollections/dgex/**/.*grib2", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGFSconus80_file() throws IOException {
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("gfsConus80_file", "test/gfsConus80", FeatureCollectionType.GRIB1,
             TestDir.cdmUnitTestDir + "gribCollections/gfs_conus80/**/.*grib1", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGFSconus80_dir() throws IOException {
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("gfsConus80_dir", "test/gfsConus80", FeatureCollectionType.GRIB1,
             TestDir.cdmUnitTestDir + "gribCollections/gfs_conus80/**/.*grib1", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGFSconus80ncss() throws IOException {
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("GFS_CONUS_80km", "test/gfsConus80", FeatureCollectionType.GRIB1,
             TestDir.cdmUnitTestDir + "ncss/GFS/CONUS_80km/.*grib1", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testGFS_2p5deg() throws IOException {
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("gfs_2p5deg", "test/gfs_2p5deg", FeatureCollectionType.GRIB2,
             TestDir.cdmUnitTestDir + "gribCollections/gfs_2p5deg/.*grib2", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testSeanProblem() throws IOException {
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("gfs_2p5deg", "test/gfs_2p5deg", FeatureCollectionType.GRIB2,
             TestDir.cdmUnitTestDir + "gribCollections/gfs_2p5deg/.*grib2", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
-  @Ignore("This data directory no longer has .grib2 files so partition creation fails")
+  @Disabled("This data directory no longer has .grib2 files so partition creation fails")
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testEnsembles() throws IOException {
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("gefs_ens", "test/gefs_ens", FeatureCollectionType.GRIB2,
             TestDir.cdmUnitTestDir + "gribCollections/ens/.*grib2", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   ////////////////
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testRdvamds083p2_PofP() throws IOException {
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds083.2-pofp", "test/ds083.2-pofp",
         FeatureCollectionType.GRIB1, TestDir.cdmUnitTestDir + "gribCollections/rdavm/ds083.2/PofP/**/.*grib1", null,
         null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testRdvamds083p2() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds083.2_Aggregation", "test/ds083.2",
@@ -274,7 +273,7 @@ public class TestGribIndexCreation {
         null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, CollectionUpdateType.always, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
@@ -294,7 +293,7 @@ public class TestGribIndexCreation {
    */
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testRdvamds627p0() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config = new FeatureCollectionConfig("ds627.0_46", "test/ds627.0",
@@ -302,13 +301,13 @@ public class TestGribIndexCreation {
         null, "#ei.oper.an.pv/#yyyyMM", null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
 
   @Test // has one file for each month, all in same directory
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testRdvamds627p1() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config =
@@ -316,14 +315,14 @@ public class TestGribIndexCreation {
             TestDir.cdmUnitTestDir + "gribCollections/rdavm/ds627.1/.*gbx9", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
   ////////////////
 
   @Test // has one file for each month, all in same directory
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testTimePartition() throws IOException {
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config = new FeatureCollectionConfig("yearPartition", "test/yearPartition",
@@ -332,12 +331,12 @@ public class TestGribIndexCreation {
     logger.debug("config = " + config);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void testMRUTP() throws IOException { // should be a TP (multiple runtime, single offset
     // String name, String path, FeatureCollectionType fcType,
     // String spec, String collectionName,
@@ -347,12 +346,12 @@ public class TestGribIndexCreation {
             TestDir.cdmUnitTestDir + "gribCollections/tp/.*grib2", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
-  @Ignore("There appears to be an issue with the encoding of these messages, so they have been moved to "
+  @NeedsCdmUnitTest
+  @Disabled("There appears to be an issue with the encoding of these messages, so they have been moved to "
       + "cdmUnitTest/gribCollections/ecmwf/exclude/bcs/ until we can figure out what ECMWF has done to make these.")
   public void createECMWFbcs() throws IOException { // SRC
     FeatureCollectionConfig config =
@@ -360,66 +359,66 @@ public class TestGribIndexCreation {
             TestDir.cdmUnitTestDir + "gribCollections/ecmwf/bcs/.*001$", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createECMWFemd() throws IOException { // SRC
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("ECMWFemd", "test/ECMWFemd", FeatureCollectionType.GRIB1,
             TestDir.cdmUnitTestDir + "gribCollections/ecmwf/emd/.*grib$", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createECMWFmad() throws IOException { // SRC
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("ECMWFmad", "test/ECMWFmad", FeatureCollectionType.GRIB1,
             TestDir.cdmUnitTestDir + "gribCollections/ecmwf/mad/.*001$", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createECMWFmee() throws IOException { // SRC
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("ECMWFmee", "test/ECMWFmee", FeatureCollectionType.GRIB1,
             TestDir.cdmUnitTestDir + "gribCollections/ecmwf/mee/.*001$", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createECMWFmwp() throws IOException { // SRC
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("ECMWFmwp", "test/ECMWFmwp", FeatureCollectionType.GRIB1,
             TestDir.cdmUnitTestDir + "gribCollections/ecmwf/mwp/.*001$", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createHRRRanalysis() throws IOException { // MRUTC
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("HRRRanalysis", "test/HRRRanalysis", FeatureCollectionType.GRIB2,
             TestDir.cdmUnitTestDir + "gribCollections/anal/.*grib2$", null, null, null, "directory", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, updateMode, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createNBMOcean() throws IOException { // TWOD
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config =
@@ -427,12 +426,12 @@ public class TestGribIndexCreation {
             TestDir.cdmUnitTestDir + "tds_index/NCEP/NBM/Ocean/.*gbx9", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, always, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
   @Test
-  @Category(NeedsCdmUnitTest.class)
+  @NeedsCdmUnitTest
   public void createNndfCpc() throws IOException { // TWOD
     Grib.setDebugFlags(new DebugFlagsImpl("Grib/debugGbxIndexOnly"));
     FeatureCollectionConfig config =
@@ -440,19 +439,19 @@ public class TestGribIndexCreation {
             TestDir.cdmUnitTestDir + "tds_index/NCEP/NDFD/CPC/.*gbx9", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, always, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
 
   @Test
-  @Ignore("Missing grib2 files in test datasets.")
+  @Disabled("Missing grib2 files in test datasets.")
   public void createNdfdSpc() throws IOException {
     FeatureCollectionConfig config =
         new FeatureCollectionConfig("NDFD-SPC", "test/NDFD-SPC", FeatureCollectionType.GRIB2,
             TestDir.cdmUnitTestDir + "gribCollections/ndfd_spc/.*grib2$", null, null, null, "file", null);
 
     boolean changed = GribCdmIndex.updateGribCollection(config, always, logger);
-    Assert.assertTrue(changed);
+    Assertions.assertTrue(changed);
   }
 
   @Test
@@ -462,6 +461,6 @@ public class TestGribIndexCreation {
     // tests out of the cdm-test subproject. However, gradle became upset that the special task no long found any tests
     // to run, and the entire build would fail. This test exists so that gradle can find something to do in our special
     // task.
-    Assert.assertTrue(true);
+    Assertions.assertTrue(true);
   }
 }

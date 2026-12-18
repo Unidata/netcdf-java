@@ -1,10 +1,8 @@
 /* Copyright */
 package ucar.nc2.ft.coverage;
 
-import org.junit.*;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.*;
+import org.junit.jupiter.api.Assertions;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -27,6 +25,8 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 /**
  * GridCoverage Subsetting
  * Read all the data for a coverage variable and compare it to dt.Grid
@@ -34,22 +34,20 @@ import java.util.List;
  * @author caron
  * @since 6/1/2015
  */
-@RunWith(Parameterized.class)
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestDtWithCoverageReadingP {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @BeforeClass
+  @BeforeAll
   public static void before() {
     GribDataReader.validator = new GribCoverageValidator();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     GribDataReader.validator = null;
   }
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -78,20 +76,20 @@ public class TestDtWithCoverageReadingP {
   private String endpoint;
   private FeatureType expectType;
 
-  public TestDtWithCoverageReadingP(String endpoint, FeatureType expectType) {
-    this.endpoint = endpoint;
-    this.expectType = expectType;
-  }
+  
 
-  @Ignore("takes too long")
-  @Test
-  public void testGridCoverageDataset() throws IOException {
+  @Disabled("takes too long")
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void testGridCoverageDataset(String endpoint, FeatureType expectType) throws IOException {
+    this.endpoint = endpoint;
+      this.expectType = expectType;
     System.out.printf("Test Dataset %s%n", endpoint);
 
     try (FeatureDatasetCoverage cc = CoverageDatasetFactory.open(endpoint)) {
-      Assert.assertNotNull(endpoint, cc);
+      Assertions.assertNotNull(cc, endpoint);
       CoverageCollection gcs = cc.findCoverageDataset(expectType);
-      Assert.assertNotNull(expectType.toString(), gcs);
+      Assertions.assertNotNull(gcs, expectType.toString());
 
       // check DtCoverageCS
       try (GridDataset ds = GridDataset.open(endpoint)) {

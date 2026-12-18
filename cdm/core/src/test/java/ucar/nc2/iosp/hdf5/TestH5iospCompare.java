@@ -1,7 +1,7 @@
 /* Copyright Unidata */
 package ucar.nc2.iosp.hdf5;
 
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 import com.google.common.collect.ImmutableList;
 import java.io.File;
 import java.io.FileFilter;
@@ -11,12 +11,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.BeforeClass;
-import org.junit.Ignore;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.Attribute;
@@ -29,14 +26,15 @@ import ucar.nc2.util.CompareNetcdf2.ObjFilter;
 import ucar.unidata.util.test.TestDir;
 import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /** Compare objects in original H5iosp vs H5iospNew using builders. */
-@Category(NeedsCdmUnitTest.class)
-@RunWith(Parameterized.class)
+@NeedsCdmUnitTest
 public class TestH5iospCompare {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static String testDir = TestDir.cdmUnitTestDir + "/formats/hdf5";
 
-  @Parameterized.Parameters(name = "{0}")
   public static Collection<Object[]> getTestParameters() {
     Collection<Object[]> filenames = new ArrayList<>();
     try {
@@ -49,12 +47,12 @@ public class TestH5iospCompare {
 
   private String filename;
 
-  public TestH5iospCompare(String filename) {
-    this.filename = filename;
-  }
 
-  @Test
-  public void compareWithBuilder() throws IOException {
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void compareWithBuilder(String filename) throws IOException {
+    this.filename = filename;
     System.out.printf("TestBuilders on %s%n", filename);
     try (NetcdfFile org = NetcdfFile.open(filename)) {
       try (NetcdfFile withBuilder = NetcdfFiles.open(filename)) {

@@ -1,10 +1,10 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.util.EscapeStrings;
@@ -29,9 +29,10 @@ import java.util.List;
  * @author caron
  * @since May 13, 2009
  */
-public class TestMisc extends TestCase {
+public class TestMisc {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
+  @Test
   public void testBackslashTokens() {
     testBackslashTokens("group/name.member.mom");
     testBackslashTokens("var\\.name.member.mom");
@@ -49,6 +50,7 @@ public class TestMisc extends TestCase {
     System.out.printf("%n");
   }
 
+  @Test
   public void testCompareLongs() {
 
     try {

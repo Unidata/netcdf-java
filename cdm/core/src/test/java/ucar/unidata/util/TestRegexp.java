@@ -1,15 +1,15 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
 package ucar.unidata.util;
 
-import static org.junit.Assert.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import com.google.re2j.Matcher;
 import com.google.re2j.Pattern;
 import java.lang.invoke.MethodHandles;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.time.CalendarDateFormatter;
@@ -87,7 +87,7 @@ public class TestRegexp {
     String[] split = "what is  it".split("[ ]+");
     String[] res = {"what", "is", "it"};
     for (int i = 0; i < res.length; ++i)
-      assertEquals("split wrong", res[i], split[i]);
+      assertEquals(res[i], split[i], "split wrong");
   }
 
   @Test
@@ -102,7 +102,7 @@ public class TestRegexp {
   public static void testOne(String ps, String match, boolean expect) {
     Pattern pattern = Pattern.compile(ps);
     Matcher matcher = pattern.matcher(match);
-    assertEquals("match " + ps + " against: " + match, expect, matcher.matches());
+    assertEquals(expect, matcher.matches(), "match " + ps + " against: " + match);
   }
 
   @Test
@@ -318,11 +318,11 @@ public class TestRegexp {
     Pattern pattern = Pattern.compile(ps);
     Matcher matcher = pattern.matcher(match);
 
-    assertEquals("Match " + ps + " against " + match, expect, matcher.matches());
+    assertEquals(expect, matcher.matches(), "Match " + ps + " against " + match);
 
     if (groups != null) {
       for (int i = 1; i <= matcher.groupCount(); ++i)
-        assertEquals("Wrong group " + i, groups[i - 1], matcher.group(i));
+        assertEquals(groups[i - 1], matcher.group(i), "Wrong group " + i);
     }
   }
 

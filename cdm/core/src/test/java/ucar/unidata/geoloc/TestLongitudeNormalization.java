@@ -1,10 +1,8 @@
 /* Copyright Unidata */
 package ucar.unidata.geoloc;
 
-import org.junit.Assert;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.test.Assert2;
@@ -12,17 +10,18 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Describe
  *
  * @author caron
  * @since 9/11/2015.
  */
-@RunWith(Parameterized.class)
 public class TestLongitudeNormalization {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     List<Object[]> result = new ArrayList<>();
 
@@ -42,14 +41,14 @@ public class TestLongitudeNormalization {
   double lon, from;
   Double expectedDiff;
 
-  public TestLongitudeNormalization(double lon, double from, Double expectedDiff) {
+
+
+  @ParameterizedTest(name = "{0}")
+  @MethodSource("getTestParameters")
+  public void doit(double lon, double from, Double expectedDiff) {
     this.lon = lon;
     this.from = from;
     this.expectedDiff = expectedDiff;
-  }
-
-  @Test
-  public void doit() {
     double compute = lonNormalFrom(lon, from);
 
     if (expectedDiff != null) {
@@ -60,8 +59,8 @@ public class TestLongitudeNormalization {
     }
 
     String msg = String.format("(%f from %f) = %f%n", lon, from, compute);
-    Assert.assertTrue(msg, compute >= from);
-    Assert.assertTrue(msg, compute < from + 360);
+    Assertions.assertTrue(compute >= from, msg);
+    Assertions.assertTrue(compute < from + 360, msg);
   }
 
   /**

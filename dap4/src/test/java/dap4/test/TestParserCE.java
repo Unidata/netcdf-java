@@ -1,5 +1,5 @@
 /*
- * Copyright 2012, UCAR/Unidata.
+ * Copyright 2012-2026, UCAR/Unidata.
  * See the LICENSE file for more information.
  */
 
@@ -12,16 +12,17 @@ import dap4.core.dmr.DMRFactory;
 import dap4.core.dmr.DapDataset;
 import dap4.core.dmr.parser.DOM4Parser;
 import dap4.core.dmr.parser.Dap4Parser;
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * This Test uses the JUNIT Version 4 parameterized test mechanism.
@@ -35,7 +36,6 @@ import java.util.List;
  * it is completely self-contained.
  */
 
-@RunWith(Parameterized.class)
 public class TestParserCE extends DapTestCommon implements Dap4ManifestIF {
 
   //////////////////////////////////////////////////
@@ -99,7 +99,6 @@ public class TestParserCE extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Test Generator
 
-  @Parameterized.Parameters(name = "{index}: {0}")
   public static List<TestCaseCommon> defineTestCases() {
     List<TestCaseCommon> testcases = new ArrayList<>();
     for (String[] triple : testinputs) {
@@ -118,22 +117,21 @@ public class TestParserCE extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Constructor(s)
 
-  public TestParserCE(TestCaseCommon tc) {
-    super();
-    this.tc = (TestCase) tc;
-  }
+
 
   //////////////////////////////////////////////////
   // Junit test method(s)
 
-  @Before
+  @BeforeEach
   public void setup() {
     // Set any properties
     super.setup();
   }
 
-  @Test
-  public void test() throws Exception {
+  @ParameterizedTest(name = "{index}: {0}")
+  @MethodSource("defineTestCases")
+  public void test(TestCaseCommon tcParam) throws Exception {
+    this.tc = (TestCase) tcParam;
     int i, c;
 
     // Create the DMR tree
@@ -141,25 +139,25 @@ public class TestParserCE extends DapTestCommon implements Dap4ManifestIF {
     if (DMRPARSEDEBUG)
       parser.setDebugLevel(1);
     // Parse document
-    Assert.assertTrue("DMR Parse failed", parser.parse(tc.dmr));
-    Assert.assertNull("DMR Parser returned Error response", parser.getErrorResponse()); // Check result
+    Assertions.assertTrue(parser.parse(tc.dmr), "DMR Parse failed");
+    Assertions.assertNull(parser.getErrorResponse(), "DMR Parser returned Error response"); // Check result
     DapDataset dmr = parser.getDMR();
-    Assert.assertNotNull("No DMR created", dmr);
+    Assertions.assertNotNull(dmr, "No DMR created");
 
     // Parse the constraint expression against the DMR
     CEParserImpl ceparser = new CEParserImpl(dmr);
     if (CEPARSEDEBUG)
       ceparser.setDebugLevel(1);
-    Assert.assertTrue("CE Parse failed", ceparser.parse(tc.ce));
+    Assertions.assertTrue(ceparser.parse(tc.ce), "CE Parse failed");
     CECompiler compiler = new CECompiler();
     CEConstraint ceroot = compiler.compile(dmr, ceparser.getCEAST());
-    Assert.assertNotNull("No CEConstraint created", ceroot);
+    Assertions.assertNotNull(ceroot, "No CEConstraint created");
 
     // Dump the parsed CE for comparison purposes
     String cedump = ceroot.toConstraintString();
     if (props.prop_visual)
       visual("|" + tc.ce + "|", cedump);
-    Assert.assertTrue("expected :: CE mismatch", same(getTitle(), tc.expected, cedump));
+    Assertions.assertTrue(same(getTitle(), tc.expected, cedump), "expected :: CE mismatch");
     System.out.println(tc.ce + ": Passed");
   }
 

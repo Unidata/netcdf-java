@@ -1,15 +1,13 @@
 /*
- * Copyright 2012, UCAR/Unidata.
+ * Copyright 2012-2026, UCAR/Unidata.
  * See the LICENSE file for more information.
  */
 
 package dap4.test;
 
-import org.junit.Assert;
-import org.junit.Before;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.nc2.dataset.DatasetUrl;
@@ -17,6 +15,9 @@ import java.lang.invoke.MethodHandles;
 import java.util.ArrayList;
 import java.util.List;
 import ucar.unidata.util.test.DapTestContainer;
+
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 
 /**
  * This Test uses the JUNIT Version 4 parameterized test mechanism.
@@ -30,7 +31,6 @@ import ucar.unidata.util.test.DapTestContainer;
  * a DAP4 server.
  */
 
-@RunWith(Parameterized.class)
 public class TestDap4Url extends DapTestCommon implements Dap4ManifestIF {
 
   //////////////////////////////////////////////////
@@ -72,7 +72,6 @@ public class TestDap4Url extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Test Generator
 
-  @Parameterized.Parameters(name = "{index}: {0}")
   public static List<TestCaseCommon> defineTestCases() {
     List<TestCaseCommon> testcases = new ArrayList<>();
     for (String u : urls) {
@@ -90,21 +89,20 @@ public class TestDap4Url extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Constructor(s)
 
-  public TestDap4Url(TestCaseCommon tc) {
-    super();
-    this.tc = (TestCase) tc;
-  }
+
 
   //////////////////////////////////////////////////
   // Junit test method(s)
 
-  @Before
+  @BeforeEach
   public void setup() {
     super.setup();
   }
 
-  @Test
-  public void test() throws Exception {
+  @ParameterizedTest(name = "{index}: {0}")
+  @MethodSource("defineTestCases")
+  public void test(TestCaseCommon tcParam) throws Exception {
+    this.tc = (TestCase) tcParam;
     int i, c;
     System.err.println(">>> Test: " + tc.url);
     DatasetUrl durl;
@@ -114,7 +112,7 @@ public class TestDap4Url extends DapTestCommon implements Dap4ManifestIF {
       e.printStackTrace();
       durl = null;
     }
-    Assert.assertNotNull("*** FAIL: " + tc.name, durl);
+    Assertions.assertNotNull(durl, "*** FAIL: " + tc.name);
     System.out.println("*** PASS: " + tc.name);
   }
 }

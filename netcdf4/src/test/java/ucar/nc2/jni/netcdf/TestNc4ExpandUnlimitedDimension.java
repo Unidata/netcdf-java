@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2020 John Caron and University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 John Caron and University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 
@@ -8,12 +8,11 @@ package ucar.nc2.jni.netcdf;
 import java.io.File;
 import java.io.IOException;
 import java.lang.invoke.MethodHandles;
-import org.junit.Assert;
-import org.junit.Assume;
-import org.junit.Before;
-import org.junit.Rule;
-import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -32,20 +31,20 @@ import ucar.nc2.write.NetcdfFormatWriter;
 public class TestNc4ExpandUnlimitedDimension {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  @Rule
-  public TemporaryFolder tempFolder = new TemporaryFolder();
+  @TempDir
+  public File tempFolder;
 
-  @Before
+  @BeforeEach
   public void setLibrary() {
     // Ignore this class's tests if NetCDF-4 isn't present.
-    // We're using @Before because it shows these tests as being ignored.
-    // @BeforeClass shows them as *non-existent*, which is not what we want.
-    Assume.assumeTrue("NetCDF-4 C library not present.", NetcdfClibrary.isLibraryPresent());
+    // We're using @BeforeEach because it shows these tests as being ignored.
+    // @BeforeAll shows them as *non-existent*, which is not what we want.
+    Assumptions.assumeTrue(NetcdfClibrary.isLibraryPresent(), "NetCDF-4 C library not present.");
   }
 
   @Test
   public void expandUnlimitedDimensions() throws IOException, InvalidRangeException {
-    File outFile = tempFolder.newFile();
+    File outFile = File.createTempFile("temp", null, tempFolder);
     NetcdfFormatWriter.Builder writerb = NetcdfFormatWriter.createNewNetcdf4(NetcdfFileFormat.NETCDF4,
         outFile.getAbsolutePath(), new Nc4ChunkingStrategyNone());
 
@@ -133,7 +132,7 @@ public class TestNc4ExpandUnlimitedDimension {
           fill, fill, fill, fill, 5};
       Array expectedVals = Array.factory(DataType.INT, new int[] {5, 5}, expectedData);
 
-      Assert.assertTrue(MAMath.equals(expectedVals, actualVals));
+      Assertions.assertTrue(MAMath.equals(expectedVals, actualVals));
     }
   }
 }

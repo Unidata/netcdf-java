@@ -1,17 +1,20 @@
 /*
+ * Copyright (c) 2018-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
+/*
  * (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
  */
 package ucar.nc2.grib.grib2;
 
-import org.junit.Before;
-import org.junit.Test;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
-import org.junit.runner.RunWith;
-import org.junit.runners.JUnit4;
 import ucar.nc2.time.CalendarDate;
-import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
  * Test data provided by github issue https://github.com/Unidata/thredds/issues/834
@@ -23,12 +26,11 @@ import static org.junit.Assert.assertTrue;
  * use policy, we are only testing the gbx9 file (which is the GRIB record, minus the
  * data block)
  */
-@RunWith(JUnit4.class)
 public class TestPds61 {
 
   private Grib2Pds pds;
 
-  @Before
+  @BeforeEach
   public void openTestFile() throws IOException {
     String testfile = "../grib/src/test/data/index/example_pds_61.grib2.gbx9";
 

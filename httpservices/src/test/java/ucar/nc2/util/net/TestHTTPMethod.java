@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998 - 2012. University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026. University Corporation for Atmospheric Research/Unidata
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.
  *
@@ -32,8 +32,8 @@
 
 package ucar.nc2.util.net;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.httpservices.HTTPFactory;
@@ -83,7 +83,7 @@ public class TestHTTPMethod extends UnitTestCommon {
       byte[] buffer = new byte[EXPECTED];
       int count = stream.read(buffer);
       stream.close(); /* should close the method also */
-      Assert.assertTrue("TestHTTPMethod: stream close did not close method", method.isClosed());
+      Assertions.assertTrue(method.isClosed(), "TestHTTPMethod: stream close did not close method");
     }
   }
 
@@ -100,13 +100,13 @@ public class TestHTTPMethod extends UnitTestCommon {
       InputStream stream = method.getResponseBodyAsStream();
       byte[] buffer = new byte[EXPECTED];
       int count = stream.read(buffer, 0, 10); // partial read
-      Assert.assertTrue("TestHTTPMethod: partial stream read closed ,ethod", !method.isClosed());
+      Assertions.assertTrue(!method.isClosed(), "TestHTTPMethod: partial stream read closed ,ethod");
       method.close();
-      Assert.assertTrue("TestHTTPMetthod: method.close() did not close", method.isClosed());
+      Assertions.assertTrue(method.isClosed(), "TestHTTPMetthod: method.close() did not close");
       try {
         count = stream.read(buffer);
       } catch (Throwable t) {
-        Assert.assertTrue("TestHTTPMethod: stream read after method.close()", method.isClosed());
+        Assertions.assertTrue(method.isClosed(), "TestHTTPMethod: stream read after method.close()");
       }
     }
   }

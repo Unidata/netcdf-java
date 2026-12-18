@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.coverage;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -5,10 +10,11 @@ import static com.google.common.truth.Truth.assertThat;
 import java.util.Arrays;
 import java.util.List;
 
-import org.junit.Test;
-import org.junit.experimental.runners.Enclosed;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestInstance;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
 import ucar.ma2.DataType;
 import ucar.ma2.InvalidRangeException;
 import ucar.ma2.Range;
@@ -16,14 +22,13 @@ import ucar.nc2.constants.AxisType;
 import ucar.nc2.ft2.coverage.CoverageCoordAxis.Spacing;
 import ucar.nc2.util.Optional;
 
-@RunWith(Enclosed.class)
 public class TestCoordAxisHelper {
 
-  @RunWith(Parameterized.class)
-  public static class TestCoordAxisHelperParametrized {
+  @Nested
+  @TestInstance(TestInstance.Lifecycle.PER_CLASS)
+  class TestCoordAxisHelperParametrized {
 
-    @Parameterized.Parameters(name = "{0}, {1}")
-    public static List<Object[]> getTestParameters() {
+    public List<Object[]> getTestParameters() {
       return Arrays.asList(
 
           new Object[] {Spacing.regularPoint, new double[] {0.0, 10.0, 20.0, 30.0, 40.0}},
@@ -35,16 +40,9 @@ public class TestCoordAxisHelper {
       );
     }
 
-    private final Spacing spacing;
-    private final double[] values;
-
-    public TestCoordAxisHelperParametrized(Spacing spacing, double[] values) {
-      this.spacing = spacing;
-      this.values = values;
-    }
-
-    @Test
-    public void shouldSubsetAxisByRange() throws InvalidRangeException {
+    @ParameterizedTest(name = "{0}, {1}")
+    @MethodSource("getTestParameters")
+    public void shouldSubsetAxisByRange(Spacing spacing, double[] values) throws InvalidRangeException {
       final AxisType axisType = AxisType.Time;
       final double resolution = values[1] - values[0];
 
@@ -69,7 +67,8 @@ public class TestCoordAxisHelper {
     }
   }
 
-  public static class TestCoordAxisHelperNonParameterized {
+  @Nested
+  class TestCoordAxisHelperNonParameterized {
 
     @Test
     public void shouldSubsetSingleValuedAxis() {

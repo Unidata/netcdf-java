@@ -1,22 +1,18 @@
 /*
- * Copyright (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 package ucar.nc2.units;
 
 import static com.google.common.truth.Truth.assertThat;
 
-import junit.framework.*;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
-public class TestSimpleUnits extends TestCase {
+public class TestSimpleUnits {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestSimpleUnits(String name) {
-    super(name);
-  }
 
 
   ///////////////////////////////////////////////////////////
@@ -42,6 +38,7 @@ public class TestSimpleUnits extends TestCase {
   }
 
   /** testing */
+  @Test
   public void testUnits() throws Exception {
     SimpleUnit su = SimpleUnit.factory("11 hPa");
     assert !(su instanceof TimeUnit);
@@ -82,6 +79,7 @@ public class TestSimpleUnits extends TestCase {
     tryConvert();
   }
 
+  @Test
   public void testCompatible() {
     SimpleUnit su = SimpleUnit.factory("11 hPa");
     assert su.isCompatible("mbar");
@@ -90,6 +88,7 @@ public class TestSimpleUnits extends TestCase {
     assert !su.isCompatible("3 days since 1930-07-27 12:00:00-05:00");
   }
 
+  @Test
   public void testDates() throws Exception {
     DateFormatter df = new DateFormatter();
     String text = "months since 1930-01-01";
@@ -105,6 +104,7 @@ public class TestSimpleUnits extends TestCase {
     }
   }
 
+  @Test
   public void testIsDateUnit() {
     final String timeUnitSince = "Year since 1970";
     assertThat(SimpleUnit.isDateUnit(timeUnitSince)).isTrue();

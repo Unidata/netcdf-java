@@ -1,26 +1,30 @@
+/*
+ * Copyright (c) 2022-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.inventory.s3;
 
 import static com.google.common.truth.Truth.assertThat;
-import static org.junit.Assert.fail;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.lang.invoke.MethodHandles;
 import java.util.Arrays;
 import java.util.Formatter;
 import java.util.List;
-import org.junit.Test;
-import org.junit.runner.RunWith;
-import org.junit.runners.Parameterized;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-@RunWith(Parameterized.class)
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestCollectionSpecParserS3 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   public static final String BUCKET = "cdms3:thredds-test-data";
   public static final String FRAGMENT = "#delimiter=/";
 
-  @Parameterized.Parameters(name = "{0}")
   public static List<Object[]> getTestParameters() {
     return Arrays.asList(new Object[][] {
         {"u00/FNMOC/NAVGEM/pressure/**/US058GMET-GR1mdl.0018_0056_00000F0..#yyyyMMddHH#_0102_000000-000000pres$",
@@ -78,14 +82,18 @@ public class TestCollectionSpecParserS3 {
         {"dir/**/subdir/.*grib1", "dir/", true, "subdir/.*grib1", null},});
   }
 
-  private final String spec;
-  private final String expectedPrefix;
-  private final String expectedRootDir;
-  private final boolean expectedWantSubDirs;
-  private final String expectedFilter;
-  private final String expectedDateFormatMark;
+  private String spec;
+  private String expectedPrefix;
+  private String expectedRootDir;
+  private boolean expectedWantSubDirs;
+  private String expectedFilter;
+  private String expectedDateFormatMark;
 
-  public TestCollectionSpecParserS3(String key, String expectedPrefix, boolean expectedWantSubDirs,
+
+
+  @ParameterizedTest(name = "[{index}] {0}")
+  @MethodSource("getTestParameters")
+  public void shouldParseS3CollectionSpecWithDelimiter(String key, String expectedPrefix, boolean expectedWantSubDirs,
       String expectedFilter, String expectedDateFormatMark) {
     this.spec = key.isEmpty() ? BUCKET : BUCKET + "?" + key;
     this.expectedPrefix = expectedPrefix;
@@ -93,10 +101,6 @@ public class TestCollectionSpecParserS3 {
     this.expectedWantSubDirs = expectedWantSubDirs;
     this.expectedFilter = expectedFilter;
     this.expectedDateFormatMark = expectedDateFormatMark;
-  }
-
-  @Test
-  public void shouldParseS3CollectionSpecWithDelimiter() {
     final Formatter errlog = new Formatter();
     final CollectionSpecParserS3 specParser = CollectionSpecParserS3.create(spec + FRAGMENT, errlog);
     final String filter = (specParser.getFilter() != null) ? specParser.getFilter().toString() : null;
@@ -109,8 +113,16 @@ public class TestCollectionSpecParserS3 {
     assertThat(specParser.getDateFormatMark()).isEqualTo(expectedDateFormatMark);
   }
 
-  @Test
-  public void shouldParseS3CollectionSpecWithoutDelimiter() {
+  @ParameterizedTest(name = "[{index}] {0}")
+  @MethodSource("getTestParameters")
+  public void shouldParseS3CollectionSpecWithoutDelimiter(String key, String expectedPrefix,
+      boolean expectedWantSubDirs, String expectedFilter, String expectedDateFormatMark) {
+    this.spec = key.isEmpty() ? BUCKET : BUCKET + "?" + key;
+    this.expectedPrefix = expectedPrefix;
+    this.expectedRootDir = expectedPrefix.isEmpty() ? BUCKET : BUCKET + "?" + expectedPrefix;
+    this.expectedWantSubDirs = expectedWantSubDirs;
+    this.expectedFilter = expectedFilter;
+    this.expectedDateFormatMark = expectedDateFormatMark;
     if (spec.contains("**")) {
       assertException();
     } else {

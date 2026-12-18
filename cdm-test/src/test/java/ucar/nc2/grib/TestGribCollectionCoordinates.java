@@ -8,10 +8,9 @@ package ucar.nc2.grib;
 import static com.google.common.truth.Truth.assertThat;
 
 import java.util.List;
-import org.junit.AfterClass;
-import org.junit.BeforeClass;
-import org.junit.Test;
-import org.junit.experimental.categories.Category;
+import org.junit.jupiter.api.AfterAll;
+import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import thredds.featurecollection.FeatureCollectionConfig;
@@ -35,12 +34,12 @@ import java.lang.invoke.MethodHandles;
  * @author caron
  * @since 3/2/2015
  */
-@Category(NeedsCdmUnitTest.class)
+@NeedsCdmUnitTest
 public class TestGribCollectionCoordinates {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   private static CollectionUpdateType updateMode = CollectionUpdateType.always;
 
-  @BeforeClass
+  @BeforeAll
   public static void before() throws IOException {
     GribIosp.debugIndexOnlyCount = 0;
     GribCollectionImmutable.countGC = 0;
@@ -52,7 +51,7 @@ public class TestGribCollectionCoordinates {
     GribCdmIndex.gribCollectionCache.resetTracking();
   }
 
-  @AfterClass
+  @AfterAll
   public static void after() {
     Grib.setDebugFlags(new DebugFlagsImpl());
   }
