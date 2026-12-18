@@ -26,6 +26,7 @@ import org.junit.jupiter.params.provider.MethodSource;
  * @author caron
  * @since 7/22/2014
  */
+@NeedsCdmUnitTest
 public class TestGeotiffRead {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   public static File topdir = new File(TestDir.cdmUnitTestDir + "/formats/geotiff/");
