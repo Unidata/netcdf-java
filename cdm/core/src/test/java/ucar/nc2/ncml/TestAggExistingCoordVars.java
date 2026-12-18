@@ -4,7 +4,7 @@
  */
 package ucar.nc2.ncml;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -27,13 +27,10 @@ import java.util.Date;
  * @see "https://www.unidata.ucar.edu/software/netcdf/ncml/Aggregation.html#JoinExistingTypes"
  **/
 
-public class TestAggExistingCoordVars extends TestCase {
+public class TestAggExistingCoordVars {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  public TestAggExistingCoordVars(String name) {
-    super(name);
-  }
-
+  @Test
   public void testType1() throws IOException {
     String filename = "file:./" + TestNcmlRead.topDir + "aggExisting1.xml";
 
@@ -78,6 +75,7 @@ public class TestAggExistingCoordVars extends TestCase {
       + "    <netcdf location='nc/cg/CG2006158_140000h_usfc.nc' ncoords='1' coordValue='14' />\n" + "  </aggregation>\n"
       + "</netcdf>";
 
+  @Test
   public void testType2() throws IOException {
     String filename = "file:./" + TestNcmlRead.topDir + "aggExisting2.xml";
 
@@ -114,6 +112,7 @@ public class TestAggExistingCoordVars extends TestCase {
     ncfile.close();
   }
 
+  @Test
   public void testType3() throws IOException {
     String filename = "file:./" + TestNcmlRead.topDir + "aggExisting.xml";
 
@@ -149,6 +148,7 @@ public class TestAggExistingCoordVars extends TestCase {
     ncfile.close();
   }
 
+  @Test
   public void testType4() throws IOException {
     String filename = "file:" + TestNcmlRead.topDir + "aggExisting4.ncml";
 
@@ -183,6 +183,7 @@ public class TestAggExistingCoordVars extends TestCase {
     ncfile.close();
   }
 
+  @Test
   public void testWithDateFormatMark() throws Exception {
     String filename = "file:" + TestNcmlRead.topDir + "aggExistingOne.xml";
 
@@ -263,6 +264,7 @@ public class TestAggExistingCoordVars extends TestCase {
     ncfile.close();
   }
 
+  @Test
   public void testClimatologicalDate() throws IOException {
     String filename = "file:" + TestNcmlRead.topDir + "aggExisting5.ncml";
 

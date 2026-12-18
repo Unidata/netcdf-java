@@ -4,19 +4,16 @@
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
 /** Test string access methods in the JUnit framework. */
 
-public class TestString extends TestCase {
+public class TestString {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestString(String name) {
-    super(name);
-  }
 
   int m = 4, n = 3;
   int[] sA = {m, n};
@@ -25,6 +22,7 @@ public class TestString extends TestCase {
   int i, j, k;
   Index ima = A.getIndex();
 
+  @BeforeEach
   public void setUp() {
 
     // write
@@ -37,6 +35,7 @@ public class TestString extends TestCase {
     }
   }
 
+  @Test
   public void testRegular() {
     System.out.println("testString: testRegular");
 
@@ -51,6 +50,7 @@ public class TestString extends TestCase {
     }
   }
 
+  @Test
   public void testString() {
     System.out.println("testString: testString");
 
@@ -62,6 +62,7 @@ public class TestString extends TestCase {
     }
   }
 
+  @Test
   public void testStringPutGet() {
     System.out.println("testString: testStringPutGet");
 

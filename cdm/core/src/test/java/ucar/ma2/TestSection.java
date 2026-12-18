@@ -4,7 +4,8 @@
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.io.IOException;
@@ -13,12 +14,8 @@ import ucar.nc2.write.Ncdump;
 
 /** Test ma2 section methods in the JUnit framework. */
 
-public class TestSection extends TestCase {
+public class TestSection {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestSection(String name) {
-    super(name);
-  }
 
   int m = 4, n = 5, p = 6;
   int[] sA = {m, n, p};
@@ -34,6 +31,7 @@ public class TestSection extends TestCase {
   int mlen = (m2 - m1 + 1);
 
 
+  @BeforeEach
   public void setUp() throws InvalidRangeException {
     Index ima = A.getIndex();
 
@@ -53,6 +51,7 @@ public class TestSection extends TestCase {
     secA = (ArrayDouble) A.section(new Section(m1 + ":" + m2 + ",:,:").getRanges());
   }
 
+  @Test
   public void testSection() {
     Index ima = secA.getIndex();
     int[] shape = ima.getShape();
@@ -64,6 +63,7 @@ public class TestSection extends TestCase {
     assert (shape[2] == p);
   }
 
+  @Test
   public void testSectionRead() {
     Index ima = secA.getIndex();
 
@@ -78,6 +78,7 @@ public class TestSection extends TestCase {
     System.out.println("testSection ");
   }
 
+  @Test
   public void testIter() {
     IndexIterator iter = secA.getIndexIterator();
     for (i = 0; i < mlen; i++) {
@@ -92,6 +93,7 @@ public class TestSection extends TestCase {
     System.out.println("testSectionIter ");
   }
 
+  @Test
   public void testRangeIterator() {
     IndexIterator iter;
     try {
@@ -114,6 +116,7 @@ public class TestSection extends TestCase {
   }
 
 
+  @Test
   public void testSectionReduce() {
     ArrayDouble secA2;
     try {
@@ -152,6 +155,7 @@ public class TestSection extends TestCase {
     System.out.println("testSectionReduce ");
   }
 
+  @Test
   public void testSectionNoReduce() throws InvalidRangeException {
     ArrayDouble secA2 = (ArrayDouble) A.sectionNoReduce(new Section("2,:,:").getRanges());
 
@@ -185,6 +189,7 @@ public class TestSection extends TestCase {
     System.out.println("testSectionNoReduce ");
   }
 
+  @Test
   public void testDoubleRange() throws InvalidRangeException {
     ArrayDouble secA2 = (ArrayDouble) A.section(new Section("2,:,:").getRanges());
 
@@ -215,6 +220,7 @@ public class TestSection extends TestCase {
     System.out.println("testDoubleRange");
   }
 
+  @Test
   public void testDoubleRange2() throws InvalidRangeException {
     ArrayDouble secA2 = (ArrayDouble) A.section(new Section("2,:,:").getRanges());
     secA2 = (ArrayDouble) secA2.reduce();
@@ -246,6 +252,7 @@ public class TestSection extends TestCase {
     System.out.println("testDoubleRange 2");
   }
 
+  @Test
   public void testRange3() throws InvalidRangeException {
     ArrayDouble secA2 =
         (ArrayDouble) A.section(new Section(1 + ":" + (m - 2) + ",0:" + (n - 2) + ",1:" + (p - 1)).getRanges());
@@ -275,6 +282,7 @@ public class TestSection extends TestCase {
     System.out.println("testRange 3");
   }
 
+  @Test
   public void testSlice() {
     ArrayDouble secA2 = (ArrayDouble) A.slice(0, 2);
     Index ima = secA2.getIndex();
@@ -308,6 +316,7 @@ public class TestSection extends TestCase {
     System.out.println("testSlice ");
   }
 
+  @Test
   public void testSliceOne() throws InvalidRangeException {
     ArrayDouble secA1 = (ArrayDouble) A.sectionNoReduce(new Section("1,0:" + (n - 2) + ",1:" + (p - 1)).getRanges());
 
@@ -337,6 +346,7 @@ public class TestSection extends TestCase {
     System.out.println("testSlice with length 1 dim");
   }
 
+  @Test
   public void testSectionCopy() throws InvalidRangeException {
     ArrayDouble secA2 =
         (ArrayDouble) A.section(new Section(1 + ":" + (m - 2) + ",0:" + (n - 2) + ",1:" + (p - 1)).getRanges()).copy();
@@ -367,6 +377,7 @@ public class TestSection extends TestCase {
     System.out.println("test sectionCopy");
   }
 
+  @Test
   public void testIntersect() throws InvalidRangeException {
     Section have = new Section("101:101,0:1919");
     Section want = new Section("100:229:3,100:191:7");
@@ -375,6 +386,7 @@ public class TestSection extends TestCase {
     assert !b;
   }
 
+  @Test
   public void testIntersectWithStrides() throws InvalidRangeException {
     Section have = new Section("121:121:1,0:1919:1");
     Section want = new Section("100:229:3,100:191:7");
@@ -425,6 +437,7 @@ public class TestSection extends TestCase {
    * So this kind of looks like a bug to me. How do I get the first element of my slice rather than of the entire parent
    * array?
    */
+  @Test
   public void testSlice3D() throws InvalidRangeException, IOException {
     Array a = Array.makeArray(DataType.DOUBLE, 1000, 0.0, 1.0);
     Array a3 = a.reshape(new int[] {10, 10, 10});

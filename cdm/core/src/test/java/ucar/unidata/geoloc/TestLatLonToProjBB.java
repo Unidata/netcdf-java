@@ -5,7 +5,7 @@
 
 package ucar.unidata.geoloc;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.geoloc.projection.LambertConformal;
@@ -17,7 +17,7 @@ import java.lang.invoke.MethodHandles;
  *
  * @author caron
  */
-public class TestLatLonToProjBB extends TestCase {
+public class TestLatLonToProjBB {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   void doTest(ProjectionImpl p, LatLonRect rect) {
@@ -47,6 +47,7 @@ public class TestLatLonToProjBB extends TestCase {
     }
   }
 
+  @Test
   public void testLC() {
     doTests(new LambertConformal(40.0, 0, 20.0, 60.0), 0);
   }

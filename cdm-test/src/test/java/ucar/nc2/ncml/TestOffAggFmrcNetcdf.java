@@ -5,7 +5,6 @@
 
 package ucar.nc2.ncml;
 
-import junit.framework.TestCase;
 import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

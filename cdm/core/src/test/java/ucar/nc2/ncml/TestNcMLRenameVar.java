@@ -4,7 +4,9 @@
  */
 package ucar.nc2.ncml;
 
-import junit.framework.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -14,16 +16,13 @@ import java.lang.invoke.MethodHandles;
 
 /** Test netcdf dataset in the JUnit framework. */
 
-public class TestNcMLRenameVar extends TestCase {
+public class TestNcMLRenameVar {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestNcMLRenameVar(String name) {
-    super(name);
-  }
 
   NetcdfFile ncfile = null;
   String filename = "file:./" + TestNcmlRead.topDir + "renameVar.xml";
 
+  @BeforeEach
   public void setUp() {
     try {
       ncfile = NcMLReader.readNcML(filename, null);
@@ -35,10 +34,12 @@ public class TestNcMLRenameVar extends TestCase {
     }
   }
 
+  @AfterEach
   protected void tearDown() throws IOException {
     ncfile.close();
   }
 
+  @Test
   public void testStructure() {
     // System.out.println("ncfile opened = "+filename+"\n"+ncfile);
 
@@ -73,6 +74,7 @@ public class TestNcMLRenameVar extends TestCase {
     assert timeDim.isUnlimited();
   }
 
+  @Test
   public void testReadCoordvar() {
 
     Variable lat = ncfile.findVariable("lat");
@@ -111,6 +113,7 @@ public class TestNcMLRenameVar extends TestCase {
 
   }
 
+  @Test
   public void testReadData() {
 
     Variable v = ncfile.findVariable("ReletiveHumidity");
@@ -158,6 +161,7 @@ public class TestNcMLRenameVar extends TestCase {
     }
   }
 
+  @Test
   public void testReadSlice() {
 
     Variable v = ncfile.findVariable("ReletiveHumidity");
@@ -188,6 +192,7 @@ public class TestNcMLRenameVar extends TestCase {
     }
   }
 
+  @Test
   public void testReadSlice2() {
 
     Variable v = ncfile.findVariable("ReletiveHumidity");

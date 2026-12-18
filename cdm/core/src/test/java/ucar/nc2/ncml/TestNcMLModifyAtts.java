@@ -4,7 +4,9 @@
  */
 package ucar.nc2.ncml;
 
-import junit.framework.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -16,24 +18,23 @@ import java.lang.invoke.MethodHandles;
 
 /** Test netcdf dataset in the JUnit framework. */
 
-public class TestNcMLModifyAtts extends TestCase {
+public class TestNcMLModifyAtts {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestNcMLModifyAtts(String name) {
-    super(name);
-  }
 
   NetcdfFile ncfile = null;
 
+  @BeforeEach
   public void setUp() throws IOException {
     String filename = "file:" + TestNcmlRead.topDir + "modifyAtts.xml";
     ncfile = NcMLReader.readNcML(filename, null);
   }
 
+  @AfterEach
   protected void tearDown() throws IOException {
     ncfile.close();
   }
 
+  @Test
   public void testGlobalAtt() {
     Attribute att = ncfile.findGlobalAttribute("Conventions");
     assert null != att;
@@ -45,6 +46,7 @@ public class TestNcMLModifyAtts extends TestCase {
     assert att.getNumericValue(3) == null;
   }
 
+  @Test
   public void testVarAtt() {
     Variable v = ncfile.findVariable("rh");
     assert null != v;
@@ -67,6 +69,7 @@ public class TestNcMLModifyAtts extends TestCase {
     assert att.getStringValue().equals("Abe said what?");
   }
 
+  @Test
   public void testStructure() {
 
     Attribute att = ncfile.findGlobalAttribute("title");
@@ -85,6 +88,7 @@ public class TestNcMLModifyAtts extends TestCase {
     assert timeDim.isUnlimited();
   }
 
+  @Test
   public void testReadCoordvar() throws IOException {
     Variable lat = ncfile.findVariable("lat");
     assert null != lat;
@@ -119,6 +123,7 @@ public class TestNcMLModifyAtts extends TestCase {
     Assert2.assertNearlyEquals(dataI.getDoubleNext(), 39.0);
   }
 
+  @Test
   public void testReadData() throws IOException {
     Variable v = ncfile.findVariable("rh");
     assert null != v;
@@ -153,6 +158,7 @@ public class TestNcMLModifyAtts extends TestCase {
     assert dataI.getIntNext() == 5;
   }
 
+  @Test
   public void testReadSlice() throws IOException, InvalidRangeException {
     Variable v = ncfile.findVariable("rh");
     int[] origin = new int[3];
@@ -175,6 +181,7 @@ public class TestNcMLModifyAtts extends TestCase {
     assert dataI.getIntNext() == 29;
   }
 
+  @Test
   public void testReadSlice2() throws IOException, InvalidRangeException {
     Variable v = ncfile.findVariable("rh");
     int[] origin = new int[3];
@@ -196,6 +203,7 @@ public class TestNcMLModifyAtts extends TestCase {
     assert dataI.getIntNext() == 23;
   }
 
+  @Test
   public void testReadData2() throws IOException {
     Variable v = ncfile.findVariable("Temperature");
     assert null == v;

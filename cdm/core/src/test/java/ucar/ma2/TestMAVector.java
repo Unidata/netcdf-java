@@ -4,18 +4,15 @@
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
-public class TestMAVector extends TestCase {
+public class TestMAVector {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
-  public TestMAVector(String name) {
-    super(name);
-  }
-
+  @Test
   public void testDot() {
     System.out.println("testDot");
 
@@ -33,6 +30,7 @@ public class TestMAVector extends TestCase {
     assert (tolerance(v1.norm() - 1.0));
   }
 
+  @Test
   public void testCos() {
     System.out.println("testVectorCos");
 

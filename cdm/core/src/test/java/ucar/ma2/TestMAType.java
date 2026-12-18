@@ -4,19 +4,15 @@
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
 /** Test ma2 methods in the JUnit framework. */
 
-public class TestMAType extends TestCase {
+public class TestMAType {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestMAType(String name) {
-    super(name);
-  }
 
   /*
    * public void testCast() {
@@ -169,6 +165,7 @@ public class TestMAType extends TestCase {
 
   }
 
+  @Test
   public void testConvert() {
     int[] shape = new int[1];
     shape[0] = 10;

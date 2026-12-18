@@ -4,7 +4,7 @@
  */
 package ucar.nc2;
 
-import junit.framework.*;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -15,9 +15,10 @@ import java.lang.invoke.MethodHandles;
 
 /** Test reading variable data */
 
-public class TestReadSlice extends TestCase {
+public class TestReadSlice {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
+  @Test
   public void testReadSlice1() throws InvalidRangeException, IOException {
     NetcdfFile ncfile = TestDir.openFileLocal("testWrite.nc");
 
@@ -61,6 +62,7 @@ public class TestReadSlice extends TestCase {
     System.out.println("*** testReadSlice1 done");
   }
 
+  @Test
   public void testReadSlice2() throws InvalidRangeException, IOException {
     NetcdfFile ncfile = TestDir.openFileLocal("testWrite.nc");
 
@@ -104,6 +106,7 @@ public class TestReadSlice extends TestCase {
     System.out.println("*** testReadSlice2 done");
   }
 
+  @Test
   public void testReadSliceCompose() throws InvalidRangeException, IOException {
     NetcdfFile ncfile = TestDir.openFileLocal("testWrite.nc");
     System.out.printf("Open %s%n", ncfile.location);

@@ -4,7 +4,7 @@
  */
 package ucar.nc2.ncml;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -23,9 +23,10 @@ import ucar.nc2.write.Ncdump;
  * Test promoting an attribute to a variable.
  */
 
-public class TestAggExistingPromote extends TestCase {
+public class TestAggExistingPromote {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
+  @Test
   public void testWithDateFormatMark() throws Exception {
     String filename = "file:" + TestNcmlRead.topDir + "aggExistingPromote.ncml";
 
@@ -142,6 +143,7 @@ public class TestAggExistingPromote extends TestCase {
    * 
    * </netcdf>
    */
+  @Test
   public void testNotOne() throws IOException, InvalidRangeException {
     String filename = "file:" + TestNcmlRead.topDir + "aggExistingPromote2.ncml";
 

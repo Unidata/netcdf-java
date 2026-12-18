@@ -4,20 +4,17 @@
  */
 package ucar.ma2;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import java.lang.invoke.MethodHandles;
 
-public class TestMAMatrix extends TestCase {
+public class TestMAMatrix {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestMAMatrix(String name) {
-    super(name);
-  }
 
   private int n = 5, m = 10;
 
+  @Test
   public void testDot() {
     System.out.println("testMatrixDot");
 
@@ -38,6 +35,7 @@ public class TestMAMatrix extends TestCase {
     assert (tolerance(v2.norm() - Math.sqrt(m * n * n)));
   }
 
+  @Test
   public void testMultiply() {
     System.out.println("testMatrixMultiply");
 
@@ -58,6 +56,7 @@ public class TestMAMatrix extends TestCase {
     assert (tolerance(r.getDouble(1, 1) - 12.0));
   }
 
+  @Test
   public void testTranspose() {
     System.out.println("testMatrixTranspose");
 
@@ -79,6 +78,7 @@ public class TestMAMatrix extends TestCase {
     assert (tolerance(t.getDouble(1, 2) - M1.getDouble(1, 2)));
   }
 
+  @Test
   public void testDiag() {
     System.out.println("testMatrixMultiplyDiagonal");
 
@@ -131,6 +131,7 @@ public class TestMAMatrix extends TestCase {
 
   }
 
+  @Test
   public void testProjection() {
     System.out.println("testMatrixProjection");
 

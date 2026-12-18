@@ -4,7 +4,10 @@
  */
 package ucar.nc2.ncml;
 
-import junit.framework.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -15,17 +18,41 @@ import ucar.unidata.util.test.TestDir;
 
 /** Test netcdf dataset in the JUnit framework. */
 
-public class TestNcmlRead extends TestCase {
-  private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+public class TestNcmlRead extends BaseNcmlRead {
   public static String topDir = TestDir.cdmLocalTestDataDir + "ncml/";
 
-  public TestNcmlRead(String name) {
-    super(name);
+  public TestNcmlRead() {
+    location = "file:" + topDir + "testRead.xml";
   }
 
-  NetcdfFile ncfile = null;
-  String location = "file:" + topDir + "testRead.xml";
+  @Nested
+  public class TestRead2 extends BaseNcmlRead {
 
+    // equivalent dataset using "readMetadata"
+    public TestRead2() {
+      location = "file:" + topDir + "readMetadata.xml";
+    }
+  }
+
+  @Nested
+  public class TestReadHttps extends BaseNcmlRead {
+
+    // Test handling of incorrect https variant of NcML namespace URI.
+    // See note in Catalog.java.
+    public TestReadHttps() {
+      location = "file:" + topDir + "testReadHttps.xml";
+    }
+  }
+}
+
+
+abstract class BaseNcmlRead {
+  private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
+
+  NetcdfFile ncfile = null;
+  String location;
+
+  @BeforeEach
   public void setUp() {
     try {
       ncfile = NcMLReader.readNcML(location, null);
@@ -38,10 +65,12 @@ public class TestNcmlRead extends TestCase {
     }
   }
 
+  @AfterEach
   protected void tearDown() throws IOException {
     ncfile.close();
   }
 
+  @Test
   public void testStructure() {
     System.out.println("ncfile opened = " + location + "\n" + ncfile);
 
@@ -76,6 +105,7 @@ public class TestNcmlRead extends TestCase {
     assert timeDim.isUnlimited();
   }
 
+  @Test
   public void testReadCoordvar() {
 
     Variable lat = ncfile.findVariable("lat");
@@ -115,6 +145,7 @@ public class TestNcmlRead extends TestCase {
 
   }
 
+  @Test
   public void testReadData() throws Exception {
 
     Variable v = ncfile.findVariable("rh");
@@ -159,6 +190,7 @@ public class TestNcmlRead extends TestCase {
     assert dataI.getIntNext() == 5;
   }
 
+  @Test
   public void testReadSlice() throws Exception {
 
     Variable v = ncfile.findVariable("rh");
@@ -182,6 +214,7 @@ public class TestNcmlRead extends TestCase {
     assert dataI.getIntNext() == 29;
   }
 
+  @Test
   public void testReadSlice2() throws Exception {
 
     Variable v = ncfile.findVariable("rh");
@@ -205,6 +238,7 @@ public class TestNcmlRead extends TestCase {
 
   }
 
+  @Test
   public void testReadDataAlias() throws Exception {
 
     Variable v = ncfile.findVariable("T");
@@ -252,27 +286,6 @@ public class TestNcmlRead extends TestCase {
   boolean close(double d1, double d2) {
     // System.out.println(d1+" "+d2);
     return Math.abs((d1 - d2) / d1) < 1.0e-5;
-  }
-
-  public static class TestRead2 extends TestNcmlRead {
-
-    // equivalent dataset using "readMetadata"
-    public TestRead2(String name) {
-      super(name);
-      ncfile = null;
-      location = "file:" + topDir + "readMetadata.xml";
-    }
-  }
-
-  public static class TestReadHttps extends TestNcmlRead {
-
-    // Test handling of incorrect https variant of NcML namespace URI.
-    // See note in Catalog.java.
-    public TestReadHttps(String name) {
-      super(name);
-      ncfile = null;
-      location = "file:" + topDir + "testReadHttps.xml";
-    }
   }
 
 }

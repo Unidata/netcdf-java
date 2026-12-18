@@ -31,7 +31,7 @@
  */
 package ucar.nc2.ncml;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.Array;
@@ -44,12 +44,8 @@ import java.io.StringReader;
 import java.lang.invoke.MethodHandles;
 
 /** Test reading and processing NcML attributes */
-public class TestValuesFromAttribute extends TestCase {
+public class TestValuesFromAttribute {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestValuesFromAttribute(String name) {
-    super(name);
-  }
 
   String ncml = "<?xml version='1.0' encoding='UTF-8'?>\n"
       + "<netcdf xmlns='http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2' location='file:src/test/data/ncml/nc/lflx.mean.nc'>\n"
@@ -59,6 +55,7 @@ public class TestValuesFromAttribute extends TestCase {
       + "   <variable name='VariableAttribute' type='double' shape='2'>\n"
       + "     <values fromAttribute='time@actual_range'/>\n" + "   </variable>\n" + "</netcdf>";
 
+  @Test
   public void testValuesFromAttribute() throws IOException, InvalidRangeException {
     String filename = "file:./" + TestNcmlRead.topDir + "TestValuesFromAttribute.xml";
 

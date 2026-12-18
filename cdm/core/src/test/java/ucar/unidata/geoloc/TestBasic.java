@@ -4,7 +4,7 @@
  */
 package ucar.unidata.geoloc;
 
-import junit.framework.*;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.unidata.util.Format;
@@ -13,17 +13,13 @@ import java.util.Random;
 
 /** Test basic projection methods */
 
-public class TestBasic extends TestCase {
+public class TestBasic {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
   private final boolean debug1 = false;
   private final boolean debug2 = false;
   private final boolean debug3 = false;
   private final boolean debug4 = false;
-
-  public TestBasic(String name) {
-    super(name);
-  }
 
   /////////////////// testLatLonArea /////////////////
 
@@ -68,6 +64,7 @@ public class TestBasic extends TestCase {
     return b;
   }
 
+  @Test
   public void testGlobalBB() {
     Random rand = new Random(System.currentTimeMillis());
     int count = 0;
@@ -80,6 +77,7 @@ public class TestBasic extends TestCase {
     }
   }
 
+  @Test
   public void testLatLonBoundingBox() {
     /* check constructors */
     assert (makeLatLonBoundingBox(140.0, 50.0).equals(makeLatLonBoundingBox(190.0, -50.0)));
@@ -167,6 +165,7 @@ public class TestBasic extends TestCase {
     }
   }
 
+  @Test
   public void testLatLonNormal() {
     runCenter(10.45454545454547);
     runCenter(110.45454545454547);

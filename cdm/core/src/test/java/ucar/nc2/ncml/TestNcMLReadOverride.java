@@ -4,7 +4,9 @@
  */
 package ucar.nc2.ncml;
 
-import junit.framework.*;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import ucar.ma2.*;
@@ -14,15 +16,12 @@ import java.lang.invoke.MethodHandles;
 
 /** Test netcdf dataset in the JUnit framework. */
 
-public class TestNcMLReadOverride extends TestCase {
+public class TestNcMLReadOverride {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestNcMLReadOverride(String name) {
-    super(name);
-  }
 
   static NetcdfFile ncfile = null;
 
+  @BeforeEach
   public void setUp() {
     if (ncfile != null)
       return;
@@ -39,11 +38,13 @@ public class TestNcMLReadOverride extends TestCase {
     }
   }
 
+  @AfterEach
   protected void tearDown() throws IOException {
     ncfile.close();
     ncfile = null;
   }
 
+  @Test
   public void testRemoved() {
 
     // rh was removed
@@ -51,6 +52,7 @@ public class TestNcMLReadOverride extends TestCase {
     assert null == v;
   }
 
+  @Test
   public void testReadReplaced() {
 
     Variable v = ncfile.findVariable("time");
@@ -93,6 +95,7 @@ public class TestNcMLReadOverride extends TestCase {
   }
 
 
+  @Test
   public void testReadData() {
 
     Variable v = ncfile.findVariable("T");

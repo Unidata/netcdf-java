@@ -32,7 +32,7 @@
 
 package ucar.nc2.ncml;
 
-import junit.framework.TestCase;
+import org.junit.jupiter.api.Test;
 import java.io.StringReader;
 import java.lang.invoke.MethodHandles;
 import org.slf4j.Logger;
@@ -46,12 +46,8 @@ import ucar.nc2.Variable;
  * @author caron
  * @since Jul 22, 2009
  */
-public class TestAggModify extends TestCase {
+public class TestAggModify {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-
-  public TestAggModify(String name) {
-    super(name);
-  }
 
 
   String ncml = "<netcdf xmlns='http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2'>\n"
@@ -59,6 +55,7 @@ public class TestAggModify extends TestCase {
       + "    <netcdf location='file:src/test/data/ncml/nc/jan.nc'/>\n"
       + "    <netcdf location='file:src/test/data/ncml/nc/feb.nc'/>\n" + "  </aggregation>\n" + "</netcdf>";
 
+  @Test
   public void testWithDateFormatMark() throws Exception {
     System.out.printf("ncml=%s%n", ncml);
     String filename = "file:" + TestNcmlRead.topDir + "testAggModify.ncml";
