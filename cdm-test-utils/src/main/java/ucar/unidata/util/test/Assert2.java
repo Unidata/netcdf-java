@@ -1,6 +1,7 @@
 package ucar.unidata.util.test;
 
 import java.lang.reflect.Array;
+import org.junit.jupiter.api.AssertionFailureBuilder;
 import org.junit.jupiter.api.Assertions;
 import ucar.nc2.util.Misc;
 
@@ -30,7 +31,7 @@ public class Assert2 {
    */
   public static void assertNearlyEquals(float expected, float actual, float maxRelDiff) {
     if (!Misc.nearlyEquals(expected, actual, maxRelDiff)) {
-      failNotEquals(null, Float.valueOf(expected), Float.valueOf(actual));
+      AssertionFailureBuilder.assertionFailure().expected(expected).actual(actual).buildAndThrow();
     }
   }
 
@@ -45,7 +46,7 @@ public class Assert2 {
   /** Same as {@link #assertNearlyEquals(float, float, float)}, but for doubles. */
   public static void assertNearlyEquals(double expected, double actual, double maxRelDiff) {
     if (!Misc.nearlyEquals(expected, actual, maxRelDiff)) {
-      failNotEquals(null, Double.valueOf(expected), Double.valueOf(actual));
+      AssertionFailureBuilder.assertionFailure().expected(expected).actual(actual).buildAndThrow();
     }
   }
 
@@ -131,35 +132,6 @@ public class Assert2 {
       }
     }
   }
-
-  // The following methods come from the JUnit project, specifically the org.junit.Assert class.
-  // JUnit is licensed under Eclipse Public License 1.0. A copy of the license can be found at
-  // third-party-licenses/junit/
-
-  private static void failNotEquals(String message, Object expected, Object actual) {
-    Assertions.fail(format(message, expected, actual));
-  }
-
-  static String format(String message, Object expected, Object actual) {
-    String formatted = "";
-    if (message != null && !message.equals("")) {
-      formatted = message + " ";
-    }
-    String expectedString = String.valueOf(expected);
-    String actualString = String.valueOf(actual);
-    if (expectedString.equals(actualString)) {
-      return formatted + "expected: " + formatClassAndValue(expected, expectedString) + " but was: "
-          + formatClassAndValue(actual, actualString);
-    } else {
-      return formatted + "expected:<" + expectedString + "> but was:<" + actualString + ">";
-    }
-  }
-
-  private static String formatClassAndValue(Object value, String valueString) {
-    String className = value == null ? "null" : value.getClass().getName();
-    return className + "<" + valueString + ">";
-  }
-
 
   /** Private constructor to ensure non-instantiability. */
   private Assert2() {}

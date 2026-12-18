@@ -24,10 +24,3 @@ dependencies {
   implementation(ncjLibs.slf4j.api)
   implementation(ncjLibs.testcontainers)
 }
-
-tasks.withType<Jar>().configureEach {
-  from(rootDir.absolutePath) {
-    include("third-party-licenses/junit/")
-    into("META-INF/")
-  }
-}
