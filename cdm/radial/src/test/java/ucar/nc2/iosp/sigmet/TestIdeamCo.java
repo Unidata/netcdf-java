@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2014-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.iosp.sigmet;
 
 import org.apache.commons.io.filefilter.WildcardFileFilter;

@@ -1,9 +1,9 @@
-import kotlin.collections.set
-
 /*
- * Copyright (c) 2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2025-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
+
+import kotlin.collections.set
 
 plugins { id("ncj-java-base-conventions") }
 

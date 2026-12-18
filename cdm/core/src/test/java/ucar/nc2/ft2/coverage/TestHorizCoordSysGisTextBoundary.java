@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2024-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.ft2.coverage;
 
 import static com.google.common.truth.Truth.assertThat;

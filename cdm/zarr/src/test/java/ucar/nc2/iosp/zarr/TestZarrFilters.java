@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2021-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.iosp.zarr;
 
 import org.junit.jupiter.api.AfterAll;

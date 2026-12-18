@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2012-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.nc2.util;
 
 import org.junit.jupiter.api.Assertions;

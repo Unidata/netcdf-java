@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2019-2025 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 2019-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 

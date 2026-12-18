@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2013-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package thredds.metadata;
 
 import org.junit.jupiter.api.Test;

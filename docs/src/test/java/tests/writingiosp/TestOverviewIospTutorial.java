@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2020-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package tests.writingiosp;
 
 import examples.writingiosp.OverviewIospTutorial;

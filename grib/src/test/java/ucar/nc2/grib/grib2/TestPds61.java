@@ -1,4 +1,9 @@
 /*
+ * Copyright (c) 2018-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
+/*
  * (c) 1998-2018 University Corporation for Atmospheric Research/Unidata
  */
 package ucar.nc2.grib.grib2;

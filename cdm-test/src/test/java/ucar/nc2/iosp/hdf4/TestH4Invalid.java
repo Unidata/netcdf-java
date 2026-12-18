@@ -1,5 +1,5 @@
 /*
- * Copyright 2015 University Corporation for Atmospheric Research/Unidata
+ * Copyright 2015-2026 University Corporation for Atmospheric Research/Unidata
  *
  * Portions of this software were developed by the Unidata Program at the
  * University Corporation for Atmospheric Research.

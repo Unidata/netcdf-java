@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2015-2026 University Corporation for Atmospheric Research/Unidata
+ * See LICENSE for license information.
+ */
+
 package ucar.unidata.util.test.category;
 
 import java.lang.annotation.ElementType;
