@@ -19,6 +19,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 @NeedsCdmUnitTest
 public class TestPointDatasets {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -47,14 +48,14 @@ public class TestPointDatasets {
   private int countExpected;
   private final boolean show = false;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void checkPointFeatureDataset(String location, FeatureType ftype, int countExpected) throws IOException {
     this.location = location;
-      this.ftype = ftype;
-      this.countExpected = countExpected;
+    this.ftype = ftype;
+    this.countExpected = countExpected;
     CheckPointFeatureDataset checker = new CheckPointFeatureDataset(location, ftype, show);
     Assertions.assertEquals(countExpected, checker.check(), "npoints");
   }

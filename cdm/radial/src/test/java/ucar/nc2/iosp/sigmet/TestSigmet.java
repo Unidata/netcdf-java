@@ -15,6 +15,7 @@ import java.util.Collection;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Created by rmay on 3/28/14.
  */
@@ -48,7 +49,7 @@ public class TestSigmet {
     return filenames;
   }
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

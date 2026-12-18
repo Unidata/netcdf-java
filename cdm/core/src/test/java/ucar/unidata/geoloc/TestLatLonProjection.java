@@ -77,8 +77,8 @@ public class TestLatLonProjection {
   public LatLonRect testIntersection(LatLonRect bbox, LatLonRect bbox2) {
     LatLonRect result = bbox.intersect(bbox2);
     if (result != null)
-      Assertions.assertEquals(bbox.intersect(bbox2), bbox2.intersect(bbox), "bbox= " + bbox.toString2() + "\nbbox2= " + bbox2.toString2() + "\nintersect= "
-          + (result == null ? "null" : result.toString2()));
+      Assertions.assertEquals(bbox.intersect(bbox2), bbox2.intersect(bbox), "bbox= " + bbox.toString2() + "\nbbox2= "
+          + bbox2.toString2() + "\nintersect= " + (result == null ? "null" : result.toString2()));
     return result;
   }
 

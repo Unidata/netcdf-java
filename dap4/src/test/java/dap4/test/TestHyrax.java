@@ -22,6 +22,7 @@ import ucar.unidata.util.test.category.NeedsExternalResource;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * This test set reads DAP4 datasets (both constrained and not)
  * from the test.opendap.org test server
@@ -133,7 +134,7 @@ public class TestHyrax extends DapTestCommon implements Dap4ManifestIF {
   //////////////////////////////////////////////////
   // Constructor(s)
 
-  
+
 
   //////////////////////////////////////////////////
   // Junit test method(s)

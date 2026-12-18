@@ -18,6 +18,7 @@ import ucar.unidata.util.test.TestDir;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Compare objects in original N3iosp vs N3iospNew using builders.
  */
@@ -37,7 +38,7 @@ public class TestN3iospCompare {
 
   private String filename;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

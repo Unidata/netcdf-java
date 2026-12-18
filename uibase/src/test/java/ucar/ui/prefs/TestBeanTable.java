@@ -18,6 +18,7 @@ import ucar.util.prefs.PreferencesExt;
 import ucar.util.prefs.XMLStore;
 
 import java.io.File;
+
 /**
  * Test {@link BeanTable}
  */

@@ -17,6 +17,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * IFDEntry read/write
  *
@@ -69,13 +70,13 @@ public class TestIFDEntry {
     return result;
   }
 
-  
+
 
   @ParameterizedTest(name = "{0}_{1}")
   @MethodSource("getTestParameters")
   public void testRoundtrip(IFDEntry ifd, int testValue) {
     this.ifd = ifd;
-      this.testValue = testValue;
+    this.testValue = testValue;
     // 16 bytes should be more than enough
     ByteBuffer buffer = ByteBuffer.allocate(16);
     ByteOrder byteOrder = ByteOrder.BIG_ENDIAN;

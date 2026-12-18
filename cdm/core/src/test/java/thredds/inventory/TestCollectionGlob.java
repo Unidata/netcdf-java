@@ -11,6 +11,7 @@ import org.slf4j.LoggerFactory;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestCollectionGlob {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -36,14 +37,14 @@ public class TestCollectionGlob {
   private String root;
   private int depth;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void nominalGlobbing(String spec, String root, int depth) {
     this.spec = spec;
-      this.root = root;
-      this.depth = depth;
+    this.root = root;
+    this.depth = depth;
     CollectionGlob globber;
     globber = new CollectionGlob("fooName", spec, logger);
     assertThat(globber.root).isEqualTo(root);

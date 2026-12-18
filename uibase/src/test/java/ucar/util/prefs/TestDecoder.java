@@ -18,6 +18,7 @@ import java.lang.invoke.MethodHandles;
 
 
 import java.io.File;
+
 /** test XMLDecoder */
 public class TestDecoder {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

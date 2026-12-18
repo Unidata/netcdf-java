@@ -20,6 +20,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test NetcdfCopier, write copy, then read back and comparing to original. */
 @NeedsCdmUnitTest
 public class TestNetcdfCopier {
@@ -37,13 +38,13 @@ public class TestNetcdfCopier {
   private String filename;
   private boolean same;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void doOne(String filename, boolean same) throws IOException {
     this.filename = filename;
-      this.same = same;
+    this.same = same;
     File fin = new File(filename);
     File fout = File.createTempFile("temp", null, tempFolder);
     System.out.printf("Write %s %n   to %s (%s %s)%n", fin.getAbsolutePath(), fout.getAbsolutePath(), fout.exists(),

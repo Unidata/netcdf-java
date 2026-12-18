@@ -12,6 +12,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Describe
  *
@@ -31,14 +32,14 @@ public class TestLongitudeWrap {
 
   double lat1, lat2, expected;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void doit(double lat1, double lat2, double expected) {
     this.lat1 = lat1;
-      this.lat2 = lat2;
-      this.expected = expected;
+    this.lat2 = lat2;
+    this.expected = expected;
     double compute = lonDiff(lat1, lat2);
     logger.debug("({} - {}) = {}, expect {}", lat1, lat2, compute, expected);
     Assert2.assertNearlyEquals(expected, compute);

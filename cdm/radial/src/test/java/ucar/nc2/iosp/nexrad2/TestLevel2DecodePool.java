@@ -198,7 +198,8 @@ public class TestLevel2DecodePool {
   }
 
   private File copyOfSource(String subdir) throws IOException {
-    File copy = new File(Files.createDirectories(tempFolder.toPath().resolve(subdir)).toFile(), source.getFileName().toString());
+    File copy = new File(Files.createDirectories(tempFolder.toPath().resolve(subdir)).toFile(),
+        source.getFileName().toString());
     Files.copy(source, copy.toPath());
     return copy;
   }

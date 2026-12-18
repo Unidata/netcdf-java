@@ -21,6 +21,7 @@ import java.util.List;
 import java.io.File;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * GeoTiffWriter2 writing geotiffs
  *
@@ -51,14 +52,14 @@ public class TestGeoTiffWriter2 {
   String filename, field;
   LatLonRect llbb;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void testWrite(String filename, String field, LatLonRect llbb) throws IOException {
     this.filename = filename;
-      this.field = field;
-      this.llbb = llbb;
+    this.field = field;
+    this.llbb = llbb;
     String fileOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
 
     try (GeoTiffWriter2 writer = new GeoTiffWriter2(fileOut)) {

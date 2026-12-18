@@ -26,6 +26,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Compare reading through jni with native java reading
  *
@@ -60,7 +61,7 @@ public class TestNc4JniReadCompare {
 
   /////////////////////////////////////////////////////////////
 
-  
+
 
   private String filename;
 

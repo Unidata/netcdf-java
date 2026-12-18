@@ -27,6 +27,7 @@ import ucar.nc2.internal.ncml.NcmlReader;
 import ucar.nc2.write.NetcdfFormatWriter;
 
 import java.io.File;
+
 /** Reads HTTP datasets referenced by NcML documents with a cdms3 base location. */
 public class TestNcmlAbsoluteReferences {
   private static final String BASE = "cdms3://profile@localhost/bucket?site/wrapper.ncml#delimiter=/";

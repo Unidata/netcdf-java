@@ -110,7 +110,8 @@ public class TestMFileZip {
   }
 
   private static ZipFile createTemporaryZipFile(String name, int size, int numberOfFiles) throws IOException {
-    final File zipFile = Files.createFile(tempFolder.toPath().resolve(name + "-" + size + "-" + numberOfFiles + ".zip")).toFile();
+    final File zipFile =
+        Files.createFile(tempFolder.toPath().resolve(name + "-" + size + "-" + numberOfFiles + ".zip")).toFile();
 
     try (FileOutputStream fos = new FileOutputStream(zipFile.getPath());
         ZipOutputStream zipOS = new ZipOutputStream(fos)) {

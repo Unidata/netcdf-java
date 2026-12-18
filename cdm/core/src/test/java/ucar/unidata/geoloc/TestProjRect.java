@@ -15,6 +15,7 @@ import java.util.*;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test ncml value element in the JUnit framework. */
 public class TestProjRect {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -27,7 +28,7 @@ public class TestProjRect {
     return Arrays.asList(data);
   }
 
-  
+
 
   public void setUp() {
     this.projectionRect = new ProjectionRect(x1, y1, x2, y2);
@@ -37,10 +38,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetX(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the x value for the upper left corner
     double getX = projectionRect.getX();
     double getMinX = projectionRect.getMinX();
@@ -54,10 +55,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetY(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double getY = projectionRect.getY();
     double getMinY = projectionRect.getMinY();
@@ -71,10 +72,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetWidth1(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minX = projectionRect.getMinX();
     double maxX = projectionRect.getMaxX();
@@ -87,10 +88,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetHeight1(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minY = projectionRect.getMinY();
     double maxY = projectionRect.getMaxY();
@@ -103,10 +104,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetWidth2(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minX = projectionRect.getX();
     double maxX = projectionRect.getMaxX();
@@ -120,10 +121,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetHeight2(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // getX() should give the y value for the upper left corner
     double minY = projectionRect.getY();
     double maxY = projectionRect.getMaxY();
@@ -136,10 +137,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetLowerLeftPoint(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     ProjectionPoint getllp = projectionRect.getLowerLeftPoint();
     double llx = projectionRect.getMinX();
     double lly = projectionRect.getMinY();
@@ -156,10 +157,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testGetUpperRightPoint(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     ProjectionPoint geturp = projectionRect.getUpperRightPoint();
 
     double llx = projectionRect.getMinX();
@@ -177,10 +178,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testSetX(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double x = projectionRect.getX();
     double newX2 = x * x + 1d;
@@ -195,10 +196,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testSetY(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double y = projectionRect.getY();
     double newY2 = y * y + 1d;
@@ -213,10 +214,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testSetWidth(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double width = projectionRect.getWidth();
     double width2 = width + 10d;
@@ -230,10 +231,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testSetHeight(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
 
     double height = projectionRect.getHeight();
     double height2 = height + 10d;
@@ -247,10 +248,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testContainsPoint(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // contains the center point? -> YES
     assert (projectionRect.contains(ProjectionPoint.create(projectionRect.getCenterX(), projectionRect.getCenterY())));
     // contains a point outside the rectangle? -> NO
@@ -279,10 +280,10 @@ public class TestProjRect {
   @MethodSource("projectionRectsInits")
   public void testContainsRect(double x1, double y1, double x2, double y2) {
     this.x1 = x1;
-      this.x2 = x2;
-      this.y1 = y1;
-      this.y2 = y2;
-      setUp();
+    this.x2 = x2;
+    this.y1 = y1;
+    this.y2 = y2;
+    setUp();
     // contains a bigger rect? -> NO
     assert (!projectionRect.contains(scaleShiftRect(2.0, 0, 0)));
     // contains a smaller rect? -> YES

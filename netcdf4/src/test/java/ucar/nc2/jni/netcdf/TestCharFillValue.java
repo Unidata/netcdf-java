@@ -35,6 +35,7 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
 import java.io.File;
+
 public class TestCharFillValue extends UnitTestCommon {
 
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

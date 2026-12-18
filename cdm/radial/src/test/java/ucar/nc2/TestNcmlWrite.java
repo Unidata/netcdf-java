@@ -20,6 +20,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 import java.io.File;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Read dataset, write NcML, compare results. */
 @NeedsCdmUnitTest
 public class TestNcmlWrite {
@@ -42,13 +43,13 @@ public class TestNcmlWrite {
   private boolean compareData;
   private DatasetUrl durl;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void compareNcML(String location, boolean compareData) throws IOException {
     this.durl = DatasetUrl.findDatasetUrl(location);
-      this.compareData = compareData;
+    this.compareData = compareData;
     new CompareNcml(tempFolder.toPath(), durl, compareData, showFiles);
   }
 

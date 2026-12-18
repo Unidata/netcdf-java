@@ -34,7 +34,8 @@ public class TestDODSStructureForSequence {
     try {
       dfs = new DODSNetcdfFile(dfsURL);
     } catch (IOException e) {
-      assertTrue(false, "Unexpected IOException connecting to JPL DODS File Server <" + dfsURL + ">: " + e.getMessage());
+      assertTrue(false,
+          "Unexpected IOException connecting to JPL DODS File Server <" + dfsURL + ">: " + e.getMessage());
     }
 
     // Get the DODS structure for this DFS catalog.
@@ -50,7 +51,8 @@ public class TestDODSStructureForSequence {
     try {
       dodsIt = struct.getStructureIterator(ce);
     } catch (IOException e) {
-      assertTrue(false, "Unexpected IOException getting structure iterator for constraint <" + ce + ">: " + e.getMessage());
+      assertTrue(false,
+          "Unexpected IOException getting structure iterator for constraint <" + ce + ">: " + e.getMessage());
       return;
     }
 
@@ -96,13 +98,14 @@ public class TestDODSStructureForSequence {
       System.out.println("longitude = " + longitude + " should be > " + expectedEntry.getLongitude() + longDelta);
       System.out.println("dodsUrl = " + dodsUrl + " should be " + expectedEntry.getDodsUrl());
 
-      assertTrue(false, "Current entry <" + year + "-" + day + "T" + hours + ":" + minutes + ":" + seconds + ":" + m_seconds
-          + " Long: " + longitude + " revNum: " + rev_num + " wvcRows: " + wvc_rows + " dodsUrl: " + dodsUrl
-          + "> is not as expected <" + expectedEntry.getYear() + "-" + expectedEntry.getDay() + "T"
-          + expectedEntry.getHours() + ":" + expectedEntry.getMinutes() + ":" + expectedEntry.getSeconds() + ":"
-          + expectedEntry.getM_seconds() + " Long: " + expectedEntry.getLongitude() + " revNum: "
-          + expectedEntry.getRev_num() + " wvcRows: " + expectedEntry.getWvc_rows() + " dodsUrl: "
-          + expectedEntry.getDodsUrl() + ">.");
+      assertTrue(false,
+          "Current entry <" + year + "-" + day + "T" + hours + ":" + minutes + ":" + seconds + ":" + m_seconds
+              + " Long: " + longitude + " revNum: " + rev_num + " wvcRows: " + wvc_rows + " dodsUrl: " + dodsUrl
+              + "> is not as expected <" + expectedEntry.getYear() + "-" + expectedEntry.getDay() + "T"
+              + expectedEntry.getHours() + ":" + expectedEntry.getMinutes() + ":" + expectedEntry.getSeconds() + ":"
+              + expectedEntry.getM_seconds() + " Long: " + expectedEntry.getLongitude() + " revNum: "
+              + expectedEntry.getRev_num() + " wvcRows: " + expectedEntry.getWvc_rows() + " dodsUrl: "
+              + expectedEntry.getDodsUrl() + ">.");
 
     }
   }

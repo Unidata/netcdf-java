@@ -18,7 +18,8 @@ public class TestDataType {
 
   @Test
   public void testUnsignedLongToBigInt() {
-    Assertions.assertEquals(Long.MAX_VALUE, DataType.unsignedLongToBigInt(Long.MAX_VALUE).longValueExact(), "The long round-trips as expected.");
+    Assertions.assertEquals(Long.MAX_VALUE, DataType.unsignedLongToBigInt(Long.MAX_VALUE).longValueExact(),
+        "The long round-trips as expected.");
 
     BigInteger overflowAsBigInt = BigInteger.valueOf(Long.MAX_VALUE).add(BigInteger.ONE);
     Assertions.assertEquals(new BigInteger("9223372036854775808"), overflowAsBigInt);
@@ -26,7 +27,8 @@ public class TestDataType {
     long overflowAsLong = overflowAsBigInt.longValue();
     Assertions.assertEquals(-9223372036854775808L, overflowAsLong);
 
-    Assertions.assertEquals(overflowAsBigInt, DataType.unsignedLongToBigInt(overflowAsLong), "Interpret signed long as unsigned long");
+    Assertions.assertEquals(overflowAsBigInt, DataType.unsignedLongToBigInt(overflowAsLong),
+        "Interpret signed long as unsigned long");
   }
 
   @Test

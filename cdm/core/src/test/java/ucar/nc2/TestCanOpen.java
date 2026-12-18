@@ -15,11 +15,12 @@ import ucar.unidata.util.test.TestDir;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestCanOpen {
 
   private String filename;
 
-  
+
 
   public static List<String> files() {
     List<String> files = Arrays.asList("example1.nc", "testSpecialAttributes.nc4", "chunked.h5");

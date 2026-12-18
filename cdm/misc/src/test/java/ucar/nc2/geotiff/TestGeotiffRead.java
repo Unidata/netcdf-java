@@ -19,6 +19,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * reading geotiff
  *
@@ -49,7 +50,7 @@ public class TestGeotiffRead {
 
   String filename;
 
-  
+
 
   // Will not run when we have an empty list of parameters, and thus cannot be used to indicate failure to find the
   // expected datasets. That's why we need GetAllFilesTest.

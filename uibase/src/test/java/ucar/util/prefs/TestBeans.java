@@ -16,6 +16,7 @@ import java.lang.invoke.MethodHandles;
 import ucar.util.prefs.TestObjectEncode.TesterBean;
 
 import java.io.File;
+
 public class TestBeans {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 

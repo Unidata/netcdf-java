@@ -30,9 +30,10 @@ public class TestDateFromString {
   public void testGetDateUsingSimpleDateFormat() {
     String dateFormatString = "yyyyMMdd_HHmm";
     Date date = DateFromString.getDateUsingSimpleDateFormat(fileName, dateFormatString);
-    Assertions.assertEquals(date.getTime(), dateAsLong, "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <"
-        + dateAsISOString + "[" + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <"
-        + dateFormatString + ">");
+    Assertions.assertEquals(date.getTime(), dateAsLong,
+        "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
+            + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <" + dateFormatString
+            + ">");
   }
 
   @Test
@@ -41,9 +42,10 @@ public class TestDateFromString {
 
     Date date = DateFromString.getDateUsingCompleteDateFormat(fileName, dateFormatString);
     System.out.printf("date = %s%n", date);
-    Assertions.assertEquals(date.getTime(), dateAsLong, "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <"
-        + dateAsISOString + "[" + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <"
-        + dateFormatString + ">");
+    Assertions.assertEquals(date.getTime(), dateAsLong,
+        "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
+            + dateAsLong + "]>." + "\nUsing fileName <" + fileName + "> and dateFormatString <" + dateFormatString
+            + ">");
   }
 
   @Test
@@ -51,9 +53,10 @@ public class TestDateFromString {
     String matchPattern = ".*([0-9]{4})([0-9]{2})([0-9]{2})_([0-9]{2})([0-9]{2}).*grib";
     String substitutionPattern = "$1-$2-$3T$4:$5";
     Date date = DateFromString.getDateUsingRegExp(fileName, matchPattern, substitutionPattern);
-    Assertions.assertEquals(date.getTime(), dateAsLong, "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <"
-        + dateAsISOString + "[" + dateAsLong + "]>." + "\nUsing fileName <" + fileName + ">, matchPattern <"
-        + matchPattern + ">, and substitutionPattern <" + substitutionPattern + ">");
+    Assertions.assertEquals(date.getTime(), dateAsLong,
+        "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
+            + dateAsLong + "]>." + "\nUsing fileName <" + fileName + ">, matchPattern <" + matchPattern
+            + ">, and substitutionPattern <" + substitutionPattern + ">");
   }
 
   @Test
@@ -64,7 +67,8 @@ public class TestDateFromString {
 
     Date date =
         DateFromString.getDateUsingRegExpAndDateFormat(fileName, matchPattern, substitutionPattern, dateFormatString);
-    Assertions.assertEquals(date.getTime(), dateAsLong, "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
+    Assertions.assertEquals(date.getTime(), dateAsLong,
+        "Calculated date <" + date.toString() + " [" + date.getTime() + "]> not as expected <" + dateAsISOString + "["
             + dateAsLong + "]>." + "\nUsing fileName <" + fileName + ">, matchPattern <" + matchPattern
             + ">, substitutionPattern <" + substitutionPattern + ">, and dateFormatString <" + dateFormatString + ">");
   }

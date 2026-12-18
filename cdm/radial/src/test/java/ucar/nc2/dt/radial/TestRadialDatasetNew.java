@@ -23,6 +23,7 @@ import java.util.Formatter;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test radial datasets in the JUnit framework. */
 @NeedsCdmUnitTest
 public class TestRadialDatasetNew {
@@ -38,18 +39,18 @@ public class TestRadialDatasetNew {
     return Arrays.asList(data);
   }
 
-    public String filename;
+  public String filename;
 
-    public CalendarDate start;
+  public CalendarDate start;
 
-    public CalendarDate end;
+  public CalendarDate end;
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("params")
   public void testDates(String filenameParam, CalendarDate startParam, CalendarDate endParam) throws IOException {
     this.filename = filenameParam;
-  this.start = startParam;
-  this.end = endParam;
+    this.start = startParam;
+    this.end = endParam;
     String fullpath = TestDir.cdmUnitTestDir + filename;
     Formatter errlog = new Formatter();
     RadialDatasetSweep rds =

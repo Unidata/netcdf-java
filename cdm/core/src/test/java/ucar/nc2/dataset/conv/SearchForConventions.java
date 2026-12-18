@@ -25,6 +25,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 @NeedsCdmUnitTest
 public class SearchForConventions {
   private static final int MAX_SHOW = 1000;
@@ -87,7 +88,7 @@ public class SearchForConventions {
 
   private String filename;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

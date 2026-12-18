@@ -21,6 +21,7 @@ import java.nio.charset.Charset;
 import ucar.nc2.write.NetcdfFormatWriter;
 
 import java.io.File;
+
 /** Test using non ascii identifiers with Netcdf3 */
 public class TestUnicode {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

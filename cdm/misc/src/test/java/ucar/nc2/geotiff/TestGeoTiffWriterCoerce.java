@@ -30,6 +30,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * GeotiffWriter writing geotiffs for coerced data types
  *
@@ -67,13 +68,13 @@ public class TestGeoTiffWriterCoerce {
   private DataType dtype;
   private FieldType expectedFieldType;
 
-  
+
 
   @ParameterizedTest(name = "{0}-{1}")
   @MethodSource("getTestParameters")
   public void testWriteCoverage(DataType dtype, FieldType expectedFieldType) throws IOException, InvalidRangeException {
     this.dtype = dtype;
-      this.expectedFieldType = expectedFieldType;
+    this.expectedFieldType = expectedFieldType;
     String gridOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     // This file has data that ranges from 0 to 255. It'll coerce just fine for
     // most datatypes except for BYTE, which overflows.

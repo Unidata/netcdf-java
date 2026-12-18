@@ -14,6 +14,7 @@ import java.util.Date;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Test CalendarDateUnit
  *
@@ -84,11 +85,11 @@ public class TestCalendarDateUnit {
     return Arrays.asList(data);
   }
 
-    public String category;
+  public String category;
 
-    public String calendar;
+  public String calendar;
 
-    public String datestring;
+  public String datestring;
 
   private Date getBase(String s) throws Exception {
     Unit u = format.parse(s);
@@ -101,22 +102,24 @@ public class TestCalendarDateUnit {
   @MethodSource("params")
   public void testBase(String categoryParam, String calendarParam, String datestringParam) throws Exception {
     this.category = categoryParam;
-  this.calendar = calendarParam;
-  this.datestring = datestringParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     Date base = getBase(datestring);
 
     CalendarDateUnit cdu = CalendarDateUnit.of(calendar, datestring);
 
-    Assertions.assertEquals(cdu.getBaseDate(), base, "Difference (ms): " + (base.getTime() - cdu.getBaseDate().getTime()));
-    Assertions.assertEquals(cdu.getBaseCalendarDate(), CalendarDate.of(base), "Difference (ms): " + (CalendarDate.of(base).getMillis() - cdu.getBaseCalendarDate().getMillis()));
+    Assertions.assertEquals(cdu.getBaseDate(), base,
+        "Difference (ms): " + (base.getTime() - cdu.getBaseDate().getTime()));
+    Assertions.assertEquals(cdu.getBaseCalendarDate(), CalendarDate.of(base),
+        "Difference (ms): " + (CalendarDate.of(base).getMillis() - cdu.getBaseCalendarDate().getMillis()));
   }
 
   // @ParameterizedTest(name = "{0}: {2}")
   @MethodSource("params")
   public void testCoords(String categoryParam, String calendarParam, String datestringParam) {
     this.category = categoryParam;
-  this.calendar = calendarParam;
-  this.datestring = datestringParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     boolean test = false;
     testCoords("days", test);
     testCoords("hours", test);
@@ -152,8 +155,8 @@ public class TestCalendarDateUnit {
   @MethodSource("params")
   public void testCoordsByCalendarField(String categoryParam, String calendarParam, String datestringParam) {
     this.category = categoryParam;
-  this.calendar = calendarParam;
-  this.datestring = datestringParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     boolean test = false;
     testCoordsByCalendarField("calendar days", test);
     testCoordsByCalendarField("calendar hours", test);
@@ -184,8 +187,8 @@ public class TestCalendarDateUnit {
   @MethodSource("params")
   public void testBig(String categoryParam, String calendarParam, String datestringParam) {
     this.category = categoryParam;
-  this.calendar = calendarParam;
-  this.datestring = datestringParam;
+    this.calendar = calendarParam;
+    this.datestring = datestringParam;
     CalendarDateUnit cdu = CalendarDateUnit.of(null, "years since 1970-01-01");
     long val = 50 * 1000 * 1000;
     CalendarDate cd = cdu.makeCalendarDate(val);

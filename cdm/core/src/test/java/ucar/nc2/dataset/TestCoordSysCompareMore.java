@@ -27,6 +27,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Compare CoordSysBuilder (new) and CoordSystemBuilderImpl (old) in cdmUnitTestDir */
 @NeedsCdmUnitTest
 public class TestCoordSysCompareMore {
@@ -82,7 +83,7 @@ public class TestCoordSysCompareMore {
 
   private String fileLocation;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

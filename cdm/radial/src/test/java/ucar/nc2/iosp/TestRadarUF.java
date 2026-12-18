@@ -20,6 +20,7 @@ import java.util.Collection;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Tests for the UF radar format */
 @NeedsCdmUnitTest
 public class TestRadarUF {
@@ -42,20 +43,20 @@ public class TestRadarUF {
   double lon, lat, height;
   CalendarDate start, end;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("metadata")
   public void checkMetadata(String fname, String radarName, String siteName, double lon, double lat, double height,
       CalendarDate start, CalendarDate end) throws IOException {
     this.fname = fname;
-      this.radarName = radarName;
-      this.siteName = siteName;
-      this.lon = lon;
-      this.lat = lat;
-      this.height = height;
-      this.start = start;
-      this.end = end;
+    this.radarName = radarName;
+    this.siteName = siteName;
+    this.lon = lon;
+    this.lat = lat;
+    this.height = height;
+    this.start = start;
+    this.end = end;
     String fileIn = TestDir.cdmUnitTestDir + "formats/uf/" + fname;
     try (ucar.nc2.NetcdfFile ncf = ucar.nc2.NetcdfFiles.open(fileIn)) {
       Attribute att = ncf.findGlobalAttribute("StationLongitude");

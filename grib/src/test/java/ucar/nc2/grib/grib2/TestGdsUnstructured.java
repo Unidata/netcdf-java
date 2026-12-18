@@ -122,9 +122,12 @@ public class TestGdsUnstructured {
       assertNotNull(projection, "projection should not be null");
       AttributeContainer projectionAttributes = projection.attributes();
       assertEquals(6d, projectionAttributes.findAttributeDouble("earth_shape", Double.NaN), 0, "earth_shape");
-      assertEquals(26d, projectionAttributes.findAttributeDouble("number_of_grid_used", Double.NaN), 0, "number_of_grid_used");
-      assertEquals(162d, projectionAttributes.findAttributeDouble("number_of_grid_in_reference", Double.NaN), 0, "number_of_grid_in_reference");
-      assertEquals("a27b8de6-18c4-11e4-820a-b5b098c6a5c0", projectionAttributes.findAttributeString("uuid", null), "uuid");
+      assertEquals(26d, projectionAttributes.findAttributeDouble("number_of_grid_used", Double.NaN), 0,
+          "number_of_grid_used");
+      assertEquals(162d, projectionAttributes.findAttributeDouble("number_of_grid_in_reference", Double.NaN), 0,
+          "number_of_grid_in_reference");
+      assertEquals("a27b8de6-18c4-11e4-820a-b5b098c6a5c0", projectionAttributes.findAttributeString("uuid", null),
+          "uuid");
 
       float[] heightAboveGround =
           (float[]) rootGroup.findVariableLocal("height_above_ground").read().copyToNDJavaArray();

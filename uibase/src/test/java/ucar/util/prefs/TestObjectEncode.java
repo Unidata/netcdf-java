@@ -15,6 +15,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.prefs.BackingStoreException;
 import org.junit.jupiter.api.Test;
+
 public class TestObjectEncode {
 
   public static class TesterBean {

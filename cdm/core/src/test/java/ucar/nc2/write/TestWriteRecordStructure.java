@@ -16,6 +16,7 @@ import java.io.IOException;
 import java.lang.invoke.MethodHandles;
 
 import java.io.File;
+
 /** Test create a new netCDF file with a "record structure" */
 public class TestWriteRecordStructure {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

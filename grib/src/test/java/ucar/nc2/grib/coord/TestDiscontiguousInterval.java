@@ -99,7 +99,8 @@ public class TestDiscontiguousInterval {
     for (int i = 1; i < timeDimLength; i++) {
       currentValue = timeCoordValues.getDouble(i);
       valuesSoFar.append(", ").append(currentValue);
-      Assertions.assertTrue(currentValue > prevValue, "Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]");
+      Assertions.assertTrue(currentValue > prevValue,
+          "Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]");
       prevValue = currentValue;
     }
   }
@@ -165,7 +166,8 @@ public class TestDiscontiguousInterval {
     for (int i = 1; i < timeDimLength; i++) {
       currentValue = timeCoordValues.getDouble(i);
       valuesSoFar.append(", ").append(currentValue);
-      Assertions.assertTrue(currentValue > prevValue, "Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]");
+      Assertions.assertTrue(currentValue > prevValue,
+          "Not increasing in a strictly-monotonic manner: [" + valuesSoFar + "]");
       prevValue = currentValue;
     }
   }

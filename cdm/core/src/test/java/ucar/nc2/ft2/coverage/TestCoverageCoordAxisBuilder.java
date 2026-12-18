@@ -12,6 +12,7 @@ import ucar.nc2.ft2.coverage.CoverageCoordAxis.Spacing;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestCoverageCoordAxisBuilder {
 
   public static List<Object[]> getTestParameters() {
@@ -51,16 +52,16 @@ public class TestCoverageCoordAxisBuilder {
   private boolean isInterval;
   private double[] values;
 
-  
+
 
   @ParameterizedTest
   @MethodSource("getTestParameters")
   public void shouldSetSpacingFromValues(Spacing expectedSpacing, double expectedResolution, boolean isInterval,
       double[] values) {
     this.expectedSpacing = expectedSpacing;
-      this.expectedResolution = expectedResolution;
-      this.isInterval = isInterval;
-      this.values = values;
+    this.expectedResolution = expectedResolution;
+    this.isInterval = isInterval;
+    this.values = values;
     final int nCoords = isInterval ? values.length / 2 : values.length;
     final CoverageCoordAxisBuilder coverageCoordAxisBuilder =
         new CoverageCoordAxisBuilder("name", "unit", "description", DataType.DOUBLE, AxisType.Time, null,

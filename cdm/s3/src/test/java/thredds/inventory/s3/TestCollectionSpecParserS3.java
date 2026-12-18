@@ -13,6 +13,7 @@ import org.slf4j.LoggerFactory;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestCollectionSpecParserS3 {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -83,18 +84,18 @@ public class TestCollectionSpecParserS3 {
   private String expectedFilter;
   private String expectedDateFormatMark;
 
-  
+
 
   @ParameterizedTest(name = "[{index}] {0}")
   @MethodSource("getTestParameters")
   public void shouldParseS3CollectionSpecWithDelimiter(String key, String expectedPrefix, boolean expectedWantSubDirs,
       String expectedFilter, String expectedDateFormatMark) {
     this.spec = key.isEmpty() ? BUCKET : BUCKET + "?" + key;
-      this.expectedPrefix = expectedPrefix;
-      this.expectedRootDir = expectedPrefix.isEmpty() ? BUCKET : BUCKET + "?" + expectedPrefix;
-      this.expectedWantSubDirs = expectedWantSubDirs;
-      this.expectedFilter = expectedFilter;
-      this.expectedDateFormatMark = expectedDateFormatMark;
+    this.expectedPrefix = expectedPrefix;
+    this.expectedRootDir = expectedPrefix.isEmpty() ? BUCKET : BUCKET + "?" + expectedPrefix;
+    this.expectedWantSubDirs = expectedWantSubDirs;
+    this.expectedFilter = expectedFilter;
+    this.expectedDateFormatMark = expectedDateFormatMark;
     final Formatter errlog = new Formatter();
     final CollectionSpecParserS3 specParser = CollectionSpecParserS3.create(spec + FRAGMENT, errlog);
     final String filter = (specParser.getFilter() != null) ? specParser.getFilter().toString() : null;
@@ -109,14 +110,14 @@ public class TestCollectionSpecParserS3 {
 
   @ParameterizedTest(name = "[{index}] {0}")
   @MethodSource("getTestParameters")
-  public void shouldParseS3CollectionSpecWithoutDelimiter(String key, String expectedPrefix, boolean expectedWantSubDirs,
-      String expectedFilter, String expectedDateFormatMark) {
+  public void shouldParseS3CollectionSpecWithoutDelimiter(String key, String expectedPrefix,
+      boolean expectedWantSubDirs, String expectedFilter, String expectedDateFormatMark) {
     this.spec = key.isEmpty() ? BUCKET : BUCKET + "?" + key;
-      this.expectedPrefix = expectedPrefix;
-      this.expectedRootDir = expectedPrefix.isEmpty() ? BUCKET : BUCKET + "?" + expectedPrefix;
-      this.expectedWantSubDirs = expectedWantSubDirs;
-      this.expectedFilter = expectedFilter;
-      this.expectedDateFormatMark = expectedDateFormatMark;
+    this.expectedPrefix = expectedPrefix;
+    this.expectedRootDir = expectedPrefix.isEmpty() ? BUCKET : BUCKET + "?" + expectedPrefix;
+    this.expectedWantSubDirs = expectedWantSubDirs;
+    this.expectedFilter = expectedFilter;
+    this.expectedDateFormatMark = expectedDateFormatMark;
     if (spec.contains("**")) {
       assertException();
     } else {

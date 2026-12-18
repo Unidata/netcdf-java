@@ -12,6 +12,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Describe
  *
@@ -40,14 +41,14 @@ public class TestLongitudeNormalization {
   double lon, from;
   Double expectedDiff;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void doit(double lon, double from, Double expectedDiff) {
     this.lon = lon;
-      this.from = from;
-      this.expectedDiff = expectedDiff;
+    this.from = from;
+    this.expectedDiff = expectedDiff;
     double compute = lonNormalFrom(lon, from);
 
     if (expectedDiff != null) {

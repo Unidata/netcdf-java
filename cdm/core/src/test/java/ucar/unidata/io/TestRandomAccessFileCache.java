@@ -12,6 +12,7 @@ import org.junit.jupiter.api.io.TempDir;
 import ucar.unidata.io.RandomAccessFile.CacheState;
 
 import java.io.File;
+
 public class TestRandomAccessFileCache {
 
   @TempDir
@@ -85,7 +86,8 @@ public class TestRandomAccessFileCache {
 
   @Test
   public void shouldReturnNotInCacheForNewRaf() throws IOException {
-    final RandomAccessFile raf = new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "r", 0);
+    final RandomAccessFile raf =
+        new RandomAccessFile(File.createTempFile("temp", null, tempFolder).getAbsolutePath(), "r", 0);
     assertThat(raf.getCacheState()).isEqualTo(CacheState.NOT_IN_CACHE);
   }
 }

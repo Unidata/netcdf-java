@@ -54,8 +54,8 @@ public class TestRotatedPole {
       Assertions.assertEquals(rlonDim, rlonVar.getDimensions().get(0));
       Assertions.assertEquals("grid_longitude", rlonVar.findAttribute("standard_name").getStringValue());
       Assertions.assertEquals("degrees", rlonVar.findAttribute("units").getStringValue());
-      Assertions.assertArrayEquals(new float[] {-30, -20, -10, 0, 10, 20, 30}, (float[]) rlonVar.read().copyTo1DJavaArray(),
-          (float) DELTA);
+      Assertions.assertArrayEquals(new float[] {-30, -20, -10, 0, 10, 20, 30},
+          (float[]) rlonVar.read().copyTo1DJavaArray(), (float) DELTA);
       Variable rlatVar = nc.findVariable("rlat");
       Assertions.assertNotNull(rlatVar);
       Assertions.assertEquals(1, rlatVar.getDimensions().size());
@@ -74,7 +74,8 @@ public class TestRotatedPole {
       // check projection variable
       Variable projVar = nc.findVariable("RotatedLatLon32769_Projection");
       Assertions.assertNotNull(projVar);
-      Assertions.assertEquals("rotated_latitude_longitude", projVar.findAttribute("grid_mapping_name").getStringValue());
+      Assertions.assertEquals("rotated_latitude_longitude",
+          projVar.findAttribute("grid_mapping_name").getStringValue());
       Assertions.assertEquals(74.0, projVar.findAttribute("grid_north_pole_longitude").getNumericValue().doubleValue(),
           DELTA);
       Assertions.assertEquals(36.0, projVar.findAttribute("grid_north_pole_latitude").getNumericValue().doubleValue(),
@@ -140,9 +141,10 @@ public class TestRotatedPole {
       // check projection variable
       Variable projVar = nc.findVariable("RotatedLatLon_Projection");
       Assertions.assertNotNull(projVar);
-      Assertions.assertEquals("rotated_latitude_longitude", projVar.findAttribute("grid_mapping_name").getStringValue());
-      Assertions.assertEquals(-170.0, projVar.findAttribute("grid_north_pole_longitude").getNumericValue().doubleValue(),
-          DELTA);
+      Assertions.assertEquals("rotated_latitude_longitude",
+          projVar.findAttribute("grid_mapping_name").getStringValue());
+      Assertions.assertEquals(-170.0,
+          projVar.findAttribute("grid_north_pole_longitude").getNumericValue().doubleValue(), DELTA);
       Assertions.assertEquals(40.0, projVar.findAttribute("grid_north_pole_latitude").getNumericValue().doubleValue(),
           DELTA);
       // check data variable
@@ -154,8 +156,8 @@ public class TestRotatedPole {
       Assertions.assertEquals(timeDim, dataVar.getDimensions().get(0));
       Assertions.assertEquals(rlatDim, dataVar.getDimensions().get(1));
       Assertions.assertEquals(rlonDim, dataVar.getDimensions().get(2));
-      Assertions.assertArrayEquals(new float[] {100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114,
-          115, 116, 117, 118, 119, 120, 121, 122, 123, 124}, (float[]) dataVar.read().copyTo1DJavaArray(),
+      Assertions.assertArrayEquals(new float[] {100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113,
+          114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124}, (float[]) dataVar.read().copyTo1DJavaArray(),
           (float) DELTA);
     }
   }

@@ -28,6 +28,7 @@ import ucar.unidata.util.test.TestDir;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Compare NcmlReader and NcmlReaderNew */
 public class TestNcmlReadersCompare {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -44,7 +45,7 @@ public class TestNcmlReadersCompare {
 
   private String ncmlLocation;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

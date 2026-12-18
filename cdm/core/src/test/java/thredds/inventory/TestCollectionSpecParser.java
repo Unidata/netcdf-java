@@ -19,6 +19,7 @@ import ucar.nc2.util.DiskCache2;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestCollectionSpecParser {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 
@@ -86,17 +87,17 @@ public class TestCollectionSpecParser {
   private String expectedFilter;
   private String expectedDateFormatMark;
 
-  
+
 
   @ParameterizedTest(name = "[{index}] {0}")
   @MethodSource("getTestParameters")
   public void shouldParseCollectionSpec(String spec, String expectedRootDir, boolean expectedWantSubDirs,
       String expectedFilter, String expectedDateFormatMark) {
     this.spec = spec;
-      this.expectedRootDir = expectedRootDir;
-      this.expectedWantSubDirs = expectedWantSubDirs;
-      this.expectedFilter = expectedFilter;
-      this.expectedDateFormatMark = expectedDateFormatMark;
+    this.expectedRootDir = expectedRootDir;
+    this.expectedWantSubDirs = expectedWantSubDirs;
+    this.expectedFilter = expectedFilter;
+    this.expectedDateFormatMark = expectedDateFormatMark;
     final Formatter errlog = new Formatter();
     final CollectionSpecParser specp = new CollectionSpecParser(spec, errlog);
     logger.debug("spec= " + spec + "\n" + specp);

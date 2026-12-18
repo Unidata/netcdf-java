@@ -20,6 +20,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test {@link GcdmNetcdfFile} */
 @NeedsCdmUnitTest
 public class TestGcdmNetcdfFile {
@@ -66,7 +67,7 @@ public class TestGcdmNetcdfFile {
 
   private String filename;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

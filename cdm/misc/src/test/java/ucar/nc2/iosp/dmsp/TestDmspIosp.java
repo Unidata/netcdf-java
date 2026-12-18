@@ -93,21 +93,24 @@ public class TestDmspIosp {
 
 
     // Test that alternate date/time format string is as expected.
-    assertTrue(DMSPHeader.DateFormatHandler.ALT_DATE_TIME.getDateTimeFormatString().equals(altDateTimeFormatString), "Alternate date/time format string <" + DMSPHeader.DateFormatHandler.ALT_DATE_TIME.getDateTimeFormatString()
+    assertTrue(DMSPHeader.DateFormatHandler.ALT_DATE_TIME.getDateTimeFormatString().equals(altDateTimeFormatString),
+        "Alternate date/time format string <" + DMSPHeader.DateFormatHandler.ALT_DATE_TIME.getDateTimeFormatString()
             + "> not as expected <" + altDateTimeFormatString + ">.");
 
     // Test that alternate date/time format string handler parses date/time string properly.
     try {
       testDate = DMSPHeader.DateFormatHandler.ALT_DATE_TIME.getDateFromDateTimeString(targetDate1AltDateTimeString);
     } catch (ParseException e) {
-      assertTrue(false, "Unexpected ParseException while parsing date/time string <" + targetDate1AltDateTimeString + ">: "
-          + e.getMessage());
+      assertTrue(false, "Unexpected ParseException while parsing date/time string <" + targetDate1AltDateTimeString
+          + ">: " + e.getMessage());
     }
-    assertTrue(testDate.equals(targetDate1), "Alternate date/time <" + testDate + "> not as expected <" + targetDate1.toString() + ">.");
+    assertTrue(testDate.equals(targetDate1),
+        "Alternate date/time <" + testDate + "> not as expected <" + targetDate1.toString() + ">.");
 
     // Test that alternate date/time format string handler formats date/time properly.
     testDateTimeString = DMSPHeader.DateFormatHandler.ALT_DATE_TIME.getDateTimeStringFromDate(targetDate1);
-    assertTrue(testDateTimeString.equals(targetDate1AltDateTimeString), "Date/time string <" + testDateTimeString + "> not as expected <" + targetDate1AltDateTimeString + ">.");
+    assertTrue(testDateTimeString.equals(targetDate1AltDateTimeString),
+        "Date/time string <" + testDateTimeString + "> not as expected <" + targetDate1AltDateTimeString + ">.");
   }
 
   /**
@@ -120,57 +123,61 @@ public class TestDmspIosp {
     assertTrue(meNcf != null, "Created NetcdfFile is null.");
 
     // // Test some header information not available from NetcdfFile.
-    // assertTrue(// meHeader.getRecordSizeInBytes() == this.testDataFileNumBytesPerRecordAttValue, "Number of bytes per records <" + meHeader.getRecordSizeInBytes() + "> not as expected <" +
+    // assertTrue(// meHeader.getRecordSizeInBytes() == this.testDataFileNumBytesPerRecordAttValue, "Number of bytes per
+    // records <" + meHeader.getRecordSizeInBytes() + "> not as expected <" +
     // this.testDataFileNumBytesPerRecordAttValue + ">.");
-    // assertTrue(// meHeader.getNumHeaderRecords() == this.testDataFileNumHeaderRecordsAttValue, "Number of header records <" + meHeader.getNumHeaderRecords() + "> not as expected <" +
+    // assertTrue(// meHeader.getNumHeaderRecords() == this.testDataFileNumHeaderRecordsAttValue, "Number of header
+    // records <" + meHeader.getNumHeaderRecords() + "> not as expected <" +
     // this.testDataFileNumHeaderRecordsAttValue + ">.");
 
 
     // Test for the dimensions of the NetcdfFile.
     Dimension curDim = meNcf.getRootGroup().findDimension(this.numDataRecordsDimName);
-    assertTrue(curDim.getLength() == this.testDataFileNumDataRecordsAttValue, "Number of data records <" + curDim.getLength() + "> not as expected <"
-            + this.testDataFileNumDataRecordsAttValue + ">.");
+    assertTrue(curDim.getLength() == this.testDataFileNumDataRecordsAttValue, "Number of data records <"
+        + curDim.getLength() + "> not as expected <" + this.testDataFileNumDataRecordsAttValue + ">.");
 
     curDim = meNcf.getRootGroup().findDimension(this.numSamplesPerBandDimName);
-    assertTrue(curDim.getLength() == this.testDataFileNumSamplesPerBandDimAttValue, "Number of bytes per records <" + curDim.getLength() + "> not as expected <"
-            + this.testDataFileNumSamplesPerBandDimAttValue + ">.");
+    assertTrue(curDim.getLength() == this.testDataFileNumSamplesPerBandDimAttValue, "Number of bytes per records <"
+        + curDim.getLength() + "> not as expected <" + this.testDataFileNumSamplesPerBandDimAttValue + ">.");
 
     // Test for the attributes of the NetcdfFile.
     Attribute curAtt = meNcf.getRootGroup().findAttribute(this.fileIdAttName);
-    assertTrue(curAtt.getStringValue().equals(this.testDataFileFileIdAttValue), "FileId attribute <" + curAtt.getStringValue() + "> not as expected <" + this.testDataFileFileIdAttValue + ">.");
+    assertTrue(curAtt.getStringValue().equals(this.testDataFileFileIdAttValue), "FileId attribute <"
+        + curAtt.getStringValue() + "> not as expected <" + this.testDataFileFileIdAttValue + ">.");
 
     curAtt = meNcf.getRootGroup().findAttribute(this.datasetIdAttName);
-    assertTrue(curAtt.getStringValue().equals(this.testDataFileDatasetIdAttValue), "DatasetId attribute <" + curAtt.getStringValue() + "> not as expected <"
-        + this.testDataFileDatasetIdAttValue + ">.");
+    assertTrue(curAtt.getStringValue().equals(this.testDataFileDatasetIdAttValue), "DatasetId attribute <"
+        + curAtt.getStringValue() + "> not as expected <" + this.testDataFileDatasetIdAttValue + ">.");
 
 
     curAtt = meNcf.getRootGroup().findAttribute(this.suborbitHistoryAttName);
-    assertTrue(curAtt.getStringValue().equals(this.testDataFileSuborbitHistoryAttValue), "SuborbitHistory attribute <" + curAtt.getStringValue() + "> not as expected <"
-            + this.testDataFileSuborbitHistoryAttValue + ">.");
+    assertTrue(curAtt.getStringValue().equals(this.testDataFileSuborbitHistoryAttValue), "SuborbitHistory attribute <"
+        + curAtt.getStringValue() + "> not as expected <" + this.testDataFileSuborbitHistoryAttValue + ">.");
 
     curAtt = meNcf.getRootGroup().findAttribute(this.processingSystemAttName);
-    assertTrue(curAtt.getStringValue().equals(this.testDataFileProcessingSystemAttValue), "ProcessingSystem attribute <" + curAtt.getStringValue() + "> not as expected <"
-            + this.testDataFileProcessingSystemAttValue + ">.");
+    assertTrue(curAtt.getStringValue().equals(this.testDataFileProcessingSystemAttValue), "ProcessingSystem attribute <"
+        + curAtt.getStringValue() + "> not as expected <" + this.testDataFileProcessingSystemAttValue + ">.");
 
     curAtt = meNcf.getRootGroup().findAttribute(this.processingDateAttName);
-    assertTrue(curAtt.getStringValue().equals(this.testDataFileProcessingDateAttValue), "ProcessingDate attribute <" + curAtt.getStringValue() + "> not as expected <"
-            + this.testDataFileProcessingDateAttValue + ">.");
+    assertTrue(curAtt.getStringValue().equals(this.testDataFileProcessingDateAttValue), "ProcessingDate attribute <"
+        + curAtt.getStringValue() + "> not as expected <" + this.testDataFileProcessingDateAttValue + ">.");
 
     curAtt = meNcf.getRootGroup().findAttribute(this.spacecraftIdAttName);
-    assertTrue(curAtt.getStringValue().equals(this.testDataFileSpacecraftIdAttValue), "SpacecraftId attribute <" + curAtt.getStringValue() + "> not as expected <"
-            + this.testDataFileSpacecraftIdAttValue + ">.");
+    assertTrue(curAtt.getStringValue().equals(this.testDataFileSpacecraftIdAttValue), "SpacecraftId attribute <"
+        + curAtt.getStringValue() + "> not as expected <" + this.testDataFileSpacecraftIdAttValue + ">.");
 
     curAtt = meNcf.getRootGroup().findAttribute(this.noradIdAttName);
-    assertTrue(curAtt.getStringValue().equals(this.testDataFileNoradIdAttValue), "ProcessingDate attribute <" + curAtt.getStringValue() + "> not as expected <"
-            + this.testDataFileNoradIdAttValue + ">.");
+    assertTrue(curAtt.getStringValue().equals(this.testDataFileNoradIdAttValue), "ProcessingDate attribute <"
+        + curAtt.getStringValue() + "> not as expected <" + this.testDataFileNoradIdAttValue + ">.");
 
     curAtt = meNcf.getRootGroup().findAttribute(this.ascendingNodeAttName);
-    assertTrue(curAtt.getNumericValue().doubleValue() == testDataFileAscendingNodeAttValue, "AscendingNode attribute <" + curAtt.getNumericValue().doubleValue() + "> not as expected <"
+    assertTrue(curAtt.getNumericValue().doubleValue() == testDataFileAscendingNodeAttValue,
+        "AscendingNode attribute <" + curAtt.getNumericValue().doubleValue() + "> not as expected <"
             + this.testDataFileAscendingNodeAttValue + ">.");
 
     curAtt = meNcf.getRootGroup().findAttribute(this.nodeHeadingAttName);
-    assertTrue(curAtt.getNumericValue().doubleValue() == testDataFileNodeHeadingAttValue, "NodeHeading attribute <" + curAtt.getNumericValue().doubleValue() + "> not as expected <"
-            + this.testDataFileNodeHeadingAttValue + ">.");
+    assertTrue(curAtt.getNumericValue().doubleValue() == testDataFileNodeHeadingAttValue, "NodeHeading attribute <"
+        + curAtt.getNumericValue().doubleValue() + "> not as expected <" + this.testDataFileNodeHeadingAttValue + ">.");
 
     meNcf.close();
 
@@ -233,7 +240,8 @@ public class TestDmspIosp {
             .append(curVal).append(">, [").append((timeStep - 1)).append("]=<").append(prevVal).append("> difference <")
             .append(timeInterval).append("> not within delta <").append(delta).append("> of expected <")
             .append(timeIntervalGuess).append(">.");
-        assertTrue(timeInterval >= timeIntervalGuess - delta && timeInterval <= timeIntervalGuess + delta, tmpMsg.toString());
+        assertTrue(timeInterval >= timeIntervalGuess - delta && timeInterval <= timeIntervalGuess + delta,
+            tmpMsg.toString());
         prevVal = curVal;
         timeStep++;
       }
@@ -282,10 +290,10 @@ public class TestDmspIosp {
     }
     // System.out.println( "\nBiggest Diff=" + biggestDiff);
     // System.out.println( "Smallest Diff=" + smallestDiff);
-    assertTrue(biggestDiff < 0.004, "Biggest difference in latitude between neighboring pixels of the first scan <" + biggestDiff
-        + "> bigger than expected <0.004>.");
-    assertTrue(smallestDiff > 0.002, "Smallest difference in latitude between neighboring pixels of the first scan <" + smallestDiff
-        + "> smaller than expected <0.002>.");
+    assertTrue(biggestDiff < 0.004, "Biggest difference in latitude between neighboring pixels of the first scan <"
+        + biggestDiff + "> bigger than expected <0.004>.");
+    assertTrue(smallestDiff > 0.002, "Smallest difference in latitude between neighboring pixels of the first scan <"
+        + smallestDiff + "> smaller than expected <0.002>.");
 
     // Now test that the user isn't getting the cached data.
     float lat1 = latitude.getFloat(latitude.getIndex().set(0, 0));
@@ -331,7 +339,8 @@ public class TestDmspIosp {
 
     long visSize = visVar.getSize();
     long irSize = irVar.getSize();
-    assertTrue(visSize == irSize, "Visible and infrared imagery variables are different sizes (" + visSize + " vs " + irSize + ".");
+    assertTrue(visSize == irSize,
+        "Visible and infrared imagery variables are different sizes (" + visSize + " vs " + irSize + ".");
 
     // Read in year variable with section not for single point.
     ucar.ma2.Array yearArray = null;
@@ -383,7 +392,8 @@ public class TestDmspIosp {
     try {
       meNcf = NetcdfFiles.open(testFilePath + "/" + testDataFileName);
     } catch (IOException e) {
-      assertTrue(false, "Unexpected IOException opening DMSP file <" + testFile.getAbsolutePath() + ">: " + e.getMessage());
+      assertTrue(false,
+          "Unexpected IOException opening DMSP file <" + testFile.getAbsolutePath() + ">: " + e.getMessage());
     }
   }
 

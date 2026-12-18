@@ -24,6 +24,7 @@ import ucar.unidata.util.test.TestDir;
 import java.io.File;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test {@link NcStreamWriter} */
 public class TestNcStreamWriter {
 
@@ -40,7 +41,7 @@ public class TestNcStreamWriter {
 
   private String filename;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

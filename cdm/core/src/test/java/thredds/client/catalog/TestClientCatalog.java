@@ -33,7 +33,8 @@ public class TestClientCatalog {
   @Test
   public void testResolve() throws IOException {
     Catalog cat = ClientCatalogUtil.open("testCatref.xml");
-    Assertions.assertEquals(ClientCatalogUtil.makeFilepath("test2.xml"), getCatrefURI(cat.getDatasets(), "catref"), "catrefURI");
+    Assertions.assertEquals(ClientCatalogUtil.makeFilepath("test2.xml"), getCatrefURI(cat.getDatasets(), "catref"),
+        "catrefURI");
 
     String catrefURIn = getCatrefNestedURI(cat, "top", "catref-nested");
     assert catrefURIn.equals(ClientCatalogUtil.makeFilepath("test0.xml")) : catrefURIn;

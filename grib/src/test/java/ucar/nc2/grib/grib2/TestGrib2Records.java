@@ -11,6 +11,7 @@ import ucar.unidata.io.RandomAccessFile;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestGrib2Records {
   interface Callback {
     boolean call(RandomAccessFile raf, Grib2Record gr) throws IOException;
@@ -51,17 +52,17 @@ public class TestGrib2Records {
   long datalen;
   CalendarDate refdate;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void testRead(String ds, int gdsTemplate, int param, long datalen, String refdateIso) throws IOException {
     this.filename = "../grib/src/test/data/" + ds;
-      this.gdsTemplate = gdsTemplate;
-      this.pdsTemplate = param;
-      this.datalen = datalen;
-      this.refdate = CalendarDate.parseISOformat("ISO8601", refdateIso);
-      this.check = gdsTemplate >= 0;
+    this.gdsTemplate = gdsTemplate;
+    this.pdsTemplate = param;
+    this.datalen = datalen;
+    this.refdate = CalendarDate.parseISOformat("ISO8601", refdateIso);
+    this.check = gdsTemplate >= 0;
     readFile(filename, (raf, gr) -> {
       Grib2Gds gds = gr.getGDS();
       if (check)

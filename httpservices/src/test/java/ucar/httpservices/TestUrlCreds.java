@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestUrlCreds {
 
   private static final Logger logger = LoggerFactory.getLogger(TestUrlCreds.class);
@@ -26,7 +27,7 @@ public class TestUrlCreds {
   // Every time runner triggers, it will pass the arguments
   // from parameters we defined in primeNumbers() method
 
-  
+
 
   public static Collection primeNumbers() {
     // {username, password, host}
@@ -38,9 +39,9 @@ public class TestUrlCreds {
   @MethodSource("primeNumbers")
   public void testUrlCred(String username, String password, String host) throws HTTPException {
     this.username = username;
-      this.password = password;
-      this.host = host;
-      actualConnectionsBefore = HTTPSession.getActualConnections();
+    this.password = password;
+    this.host = host;
+    actualConnectionsBefore = HTTPSession.getActualConnections();
     String url = "https://" + username + ":" + password + "@" + host + "/something/garbage.grb?query";
     logger.debug("Testing {}", url);
     try (HTTPMethod method = HTTPFactory.Get(url)) {
@@ -64,9 +65,9 @@ public class TestUrlCreds {
   @MethodSource("primeNumbers")
   public void testUrlCredDefaultProvider(String username, String password, String host) throws HTTPException {
     this.username = username;
-      this.password = password;
-      this.host = host;
-      actualConnectionsBefore = HTTPSession.getActualConnections();
+    this.password = password;
+    this.host = host;
+    actualConnectionsBefore = HTTPSession.getActualConnections();
     String url = "https://" + username + ":" + password + "@" + host + "/something/garbage.grb?query";
     logger.debug("Testing {}", url);
     try (HTTPMethod method = HTTPFactory.Get(url)) {

@@ -19,6 +19,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestPointStream {
 
   public static final String cfDocDsgExamplesDir = TestDir.cdmLocalTestDataDir + "cfDocDsgExamples/";
@@ -40,7 +41,7 @@ public class TestPointStream {
 
   String location;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")

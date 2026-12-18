@@ -31,6 +31,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * GeotiffWriter writing geotiffs
  *
@@ -76,15 +77,16 @@ public class TestGeoTiffWriter {
   private FeatureType type;
   private boolean greyscale;
 
-  
+
 
   @ParameterizedTest(name = "{0}-{3}")
   @MethodSource("getTestParameters")
-  public void testWriteCoverage(String filename, FeatureType type, String field, boolean greyscale) throws IOException, InvalidRangeException {
+  public void testWriteCoverage(String filename, FeatureType type, String field, boolean greyscale)
+      throws IOException, InvalidRangeException {
     this.filename = filename;
-      this.type = type;
-      this.field = field;
-      this.greyscale = greyscale;
+    this.type = type;
+    this.field = field;
+    this.greyscale = greyscale;
     String gridOut = File.createTempFile("temp", null, tempFolder).getAbsolutePath();
     logger.debug("geotiff read grid {} ({}) from {} write {} greyscale {}", field, type, filename, gridOut, greyscale);
 

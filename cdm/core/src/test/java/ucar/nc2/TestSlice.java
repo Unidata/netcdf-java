@@ -21,6 +21,7 @@ import ucar.nc2.write.NetcdfFormatWriter.Builder;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.io.File;
+
 /** Test writing data and reading slices of it. */
 public class TestSlice {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

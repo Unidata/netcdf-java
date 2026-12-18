@@ -51,7 +51,8 @@ public class TestRotatedPole {
   public void testProjToLatLon() {
     ProjectionPoint p = ProjectionPoint.create(0, 0);
     LatLonPoint latlonResult = proj.projToLatLon(p);
-    Assertions.assertEquals(LatLonPoints.lonNormal(254), latlonResult.getLongitude(), TOLERANCE, "Unexpected longitude");
+    Assertions.assertEquals(LatLonPoints.lonNormal(254), latlonResult.getLongitude(), TOLERANCE,
+        "Unexpected longitude");
     Assertions.assertEquals(54, latlonResult.getLatitude(), TOLERANCE, "Unexpected latitude");
   }
 

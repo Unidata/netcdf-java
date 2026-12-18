@@ -40,8 +40,8 @@ public class TestGcMFile {
     @MethodSource("getTestParameters")
     public void shouldWriteFileToStream(int expectedSize) throws IOException {
       final File file = createTemporaryFile(expectedSize);
-      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(),
-          file.lastModified(), file.length(), 0);
+      final GcMFile mFile =
+          new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(), file.lastModified(), file.length(), 0);
 
       final long length = mFile.getLength();
       assertThat(length).isEqualTo(expectedSize);
@@ -56,8 +56,8 @@ public class TestGcMFile {
     @MethodSource("getTestParameters")
     public void shouldWritePartialFileToStream(int expectedSize) throws IOException {
       final File file = createTemporaryFile(expectedSize);
-      GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(), file.lastModified(),
-          file.length(), 0);
+      GcMFile mFile =
+          new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(), file.lastModified(), file.length(), 0);
 
       final long length = mFile.getLength();
       assertThat(length).isEqualTo(expectedSize);
@@ -87,8 +87,8 @@ public class TestGcMFile {
     @Test
     public void shouldReturnTrueForExistingFile() throws IOException {
       final File file = createTemporaryFile(0);
-      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(),
-          file.lastModified(), file.length(), 0);
+      final GcMFile mFile =
+          new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(), file.lastModified(), file.length(), 0);
       assertThat(mFile.exists()).isEqualTo(true);
     }
 
@@ -101,8 +101,8 @@ public class TestGcMFile {
     @Test
     public void shouldGetInputStream() throws IOException {
       final File file = createTemporaryFile(1);
-      final GcMFile mFile = new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(),
-          file.lastModified(), file.length(), 0);
+      final GcMFile mFile =
+          new GcMFile(MFiles.create(tempFolder.getPath()), file.getName(), file.lastModified(), file.length(), 0);
       try (final InputStream inputStream = mFile.getInputStream()) {
         assertThat(inputStream.read()).isNotEqualTo(-1);
       }

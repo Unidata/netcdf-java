@@ -21,6 +21,7 @@ import java.lang.invoke.MethodHandles;
 import ucar.nc2.write.NetcdfFormatWriter;
 
 import java.io.File;
+
 /** Test writing and reading some special characters. */
 public class TestSpecialChars {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());

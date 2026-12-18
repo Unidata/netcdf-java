@@ -20,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /** Test String Attributes */
 public class TestNullStringAttr {
 
@@ -28,7 +29,7 @@ public class TestNullStringAttr {
 
   private NetcdfFile ncf;
 
-  
+
 
   public static Collection<?> netcdfFileObjects() throws IOException {
     ncfOld = NetcdfFile.open(testFile);

@@ -17,6 +17,7 @@ import ucar.unidata.io.InMemoryRandomAccessFile;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestGrib2DataReaderCcsds {
   // Unsigned, most-significant byte first, with preprocessing (GRIB2 code table 5.42).
   private static final int COMPRESSION_OPTIONS = 4 | 8;
@@ -37,14 +38,14 @@ public class TestGrib2DataReaderCcsds {
   private byte[] fullGrid;
   private byte[] withBitmap;
 
-  
+
 
   @ParameterizedTest(name = "{0} bits per sample")
   @MethodSource("parameters")
   public void decodedArrayHasOneValuePerGridPoint(int bits, String fullGrid, String withBitmap) throws IOException {
     this.bits = bits;
-      this.fullGrid = BaseEncoding.base16().decode(fullGrid);
-      this.withBitmap = BaseEncoding.base16().decode(withBitmap);
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     assertThat(read(values, null, 0)).isEqualTo(scaled(values));
   }
@@ -53,8 +54,8 @@ public class TestGrib2DataReaderCcsds {
   @MethodSource("parameters")
   public void bitmapRetainsMissingGridPoints(int bits, String fullGrid, String withBitmap) throws IOException {
     this.bits = bits;
-      this.fullGrid = BaseEncoding.base16().decode(fullGrid);
-      this.withBitmap = BaseEncoding.base16().decode(withBitmap);
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 10, 20, (1L << bits) - 1};
     float[] scaled = scaled(values);
     float[] expected = {scaled[0], Float.NaN, scaled[1], scaled[2], Float.NaN, scaled[3], scaled[4], scaled[5]};
@@ -65,8 +66,8 @@ public class TestGrib2DataReaderCcsds {
   @MethodSource("parameters")
   public void negativeXScanReversesEachRow(int bits, String fullGrid, String withBitmap) throws IOException {
     this.bits = bits;
-      this.fullGrid = BaseEncoding.base16().decode(fullGrid);
-      this.withBitmap = BaseEncoding.base16().decode(withBitmap);
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     float[] scaled = scaled(values);
     float[] expected = {scaled[3], scaled[2], scaled[1], scaled[0], scaled[7], scaled[6], scaled[5], scaled[4]};
@@ -75,10 +76,11 @@ public class TestGrib2DataReaderCcsds {
 
   @ParameterizedTest(name = "{0} bits per sample")
   @MethodSource("parameters")
-  public void alternatingScanReversesOnlyAlternateRows(int bits, String fullGrid, String withBitmap) throws IOException {
+  public void alternatingScanReversesOnlyAlternateRows(int bits, String fullGrid, String withBitmap)
+      throws IOException {
     this.bits = bits;
-      this.fullGrid = BaseEncoding.base16().decode(fullGrid);
-      this.withBitmap = BaseEncoding.base16().decode(withBitmap);
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     float[] scaled = scaled(values);
     float[] expected = {scaled[0], scaled[1], scaled[2], scaled[3], scaled[7], scaled[6], scaled[5], scaled[4]};
@@ -87,10 +89,11 @@ public class TestGrib2DataReaderCcsds {
 
   @ParameterizedTest(name = "{0} bits per sample")
   @MethodSource("parameters")
-  public void decodedValuesRemainIndependentAfterOtherReads(int bits, String fullGrid, String withBitmap) throws IOException {
+  public void decodedValuesRemainIndependentAfterOtherReads(int bits, String fullGrid, String withBitmap)
+      throws IOException {
     this.bits = bits;
-      this.fullGrid = BaseEncoding.base16().decode(fullGrid);
-      this.withBitmap = BaseEncoding.base16().decode(withBitmap);
+    this.fullGrid = BaseEncoding.base16().decode(fullGrid);
+    this.withBitmap = BaseEncoding.base16().decode(withBitmap);
     long[] values = {0, 1, 2, 3, 10, 20, 30, (1L << bits) - 1};
     float[] first = read(values, null, 0);
     for (int i = 0; i < 16; i++) {

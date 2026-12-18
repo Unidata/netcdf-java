@@ -108,7 +108,8 @@ public class TestDate {
     String isoDateTimeString = formatter.toDateTimeStringISO(d);
 
     String expectedValue = "1989-12-05T19:00:00Z";
-    assertEquals(expectedValue, isoDateTimeString, "Calculated date string [" + isoDateTimeString + "] not as expected [" + expectedValue + "].");
+    assertEquals(expectedValue, isoDateTimeString,
+        "Calculated date string [" + isoDateTimeString + "] not as expected [" + expectedValue + "].");
   }
 
   @Test

@@ -16,6 +16,7 @@ import ucar.unidata.util.test.category.NeedsCdmUnitTest;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 @NeedsCdmUnitTest
 public class TestMFileCollectionManager {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -40,14 +41,14 @@ public class TestMFileCollectionManager {
   private Pattern pattern;
   private boolean haveFiles;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void shouldGetFilteredFiles(String spec, boolean haveFiles) throws IOException {
     this.spec = spec;
-      this.pattern = Pattern.compile(spec.replace("?", Pattern.quote("?")).replace("**", ".*"));
-      this.haveFiles = haveFiles;
+    this.pattern = Pattern.compile(spec.replace("?", Pattern.quote("?")).replace("**", ".*"));
+    this.haveFiles = haveFiles;
     final CollectionManager collectionManager = MFileCollectionManager.open("TestFilteredFiles", spec, null, null);
     final List<String> fileList = collectionManager.getFilenames();
     assertThat(!fileList.isEmpty()).isEqualTo(haveFiles);

@@ -24,6 +24,7 @@ import java.util.Collection;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 @NeedsCdmUnitTest
 public class TestGini {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -54,20 +55,20 @@ public class TestGini {
   int xSize, ySize;
   double min_lon, max_lon, min_lat, max_lat;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("giniFiles")
   public void testGiniRead(String fname, String varName, int nx, int ny, double min_lon, double max_lon, double min_lat,
       double max_lat) throws IOException {
     this.fname = fname;
-      this.varName = varName;
-      this.xSize = nx;
-      this.ySize = ny;
-      this.min_lon = min_lon;
-      this.max_lon = max_lon;
-      this.min_lat = min_lat;
-      this.max_lat = max_lat;
+    this.varName = varName;
+    this.xSize = nx;
+    this.ySize = ny;
+    this.min_lon = min_lon;
+    this.max_lon = max_lon;
+    this.min_lat = min_lat;
+    this.max_lat = max_lat;
     try (NetcdfFile ncfile = NetcdfFiles.open(TestDir.cdmUnitTestDir + "formats/gini/" + fname)) {
       Variable v = ncfile.findVariable(varName);
 
@@ -89,10 +90,14 @@ public class TestGini {
       Assertions.assertEquals(xSize, v.getDimension(v.findDimensionIndex("x")).getLength());
 
       // Check projection info
-      Assertions.assertEquals(min_lon, ncfile.findAttribute("@geospatial_lon_min").getNumericValue().doubleValue(), 1e-6);
-      Assertions.assertEquals(max_lon, ncfile.findAttribute("@geospatial_lon_max").getNumericValue().doubleValue(), 1e-6);
-      Assertions.assertEquals(min_lat, ncfile.findAttribute("@geospatial_lat_min").getNumericValue().doubleValue(), 1e-6);
-      Assertions.assertEquals(max_lat, ncfile.findAttribute("@geospatial_lat_max").getNumericValue().doubleValue(), 1e-6);
+      Assertions.assertEquals(min_lon, ncfile.findAttribute("@geospatial_lon_min").getNumericValue().doubleValue(),
+          1e-6);
+      Assertions.assertEquals(max_lon, ncfile.findAttribute("@geospatial_lon_max").getNumericValue().doubleValue(),
+          1e-6);
+      Assertions.assertEquals(min_lat, ncfile.findAttribute("@geospatial_lat_min").getNumericValue().doubleValue(),
+          1e-6);
+      Assertions.assertEquals(max_lat, ncfile.findAttribute("@geospatial_lat_max").getNumericValue().doubleValue(),
+          1e-6);
 
       // Read the array and check that its size matches the variable's
       Array a = v.read();

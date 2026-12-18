@@ -13,6 +13,7 @@ import java.util.prefs.*;
 import java.io.*;
 
 import java.io.File;
+
 public class TestExtPrefs {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 

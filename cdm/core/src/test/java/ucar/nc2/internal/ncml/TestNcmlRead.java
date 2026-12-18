@@ -24,6 +24,7 @@ import ucar.unidata.util.test.TestDir;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 public class TestNcmlRead {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
   public static String topDir = TestDir.cdmLocalTestDataDir + "ncml/";
@@ -39,7 +40,7 @@ public class TestNcmlRead {
   private String ncmlLocation;
   private NetcdfFile ncfile;
 
-  
+
 
   @AfterEach
   public void tearDown() throws IOException {
@@ -50,14 +51,14 @@ public class TestNcmlRead {
   @MethodSource("getTestParameters")
   public void testStructure(String filename) {
     this.ncmlLocation = "file:" + topDir + filename;
-      try {
-        ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
-      } catch (java.net.MalformedURLException e) {
-        System.out.println("bad URL error = " + e);
-      } catch (IOException e) {
-        System.out.println("IO error = " + e);
-        e.printStackTrace();
-      }
+    try {
+      ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
+    } catch (java.net.MalformedURLException e) {
+      System.out.println("bad URL error = " + e);
+    } catch (IOException e) {
+      System.out.println("IO error = " + e);
+      e.printStackTrace();
+    }
     System.out.println("ncfile opened = " + ncmlLocation + "\n" + ncfile);
 
     Attribute att = ncfile.findGlobalAttribute("title");
@@ -95,14 +96,14 @@ public class TestNcmlRead {
   @MethodSource("getTestParameters")
   public void testReadCoordvar(String filename) {
     this.ncmlLocation = "file:" + topDir + filename;
-      try {
-        ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
-      } catch (java.net.MalformedURLException e) {
-        System.out.println("bad URL error = " + e);
-      } catch (IOException e) {
-        System.out.println("IO error = " + e);
-        e.printStackTrace();
-      }
+    try {
+      ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
+    } catch (java.net.MalformedURLException e) {
+      System.out.println("bad URL error = " + e);
+    } catch (IOException e) {
+      System.out.println("IO error = " + e);
+      e.printStackTrace();
+    }
     Variable lat = ncfile.findVariable("lat");
     assert null != lat;
     assert lat.getShortName().equals("lat");
@@ -144,14 +145,14 @@ public class TestNcmlRead {
   @MethodSource("getTestParameters")
   public void testReadData(String filename) throws Exception {
     this.ncmlLocation = "file:" + topDir + filename;
-      try {
-        ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
-      } catch (java.net.MalformedURLException e) {
-        System.out.println("bad URL error = " + e);
-      } catch (IOException e) {
-        System.out.println("IO error = " + e);
-        e.printStackTrace();
-      }
+    try {
+      ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
+    } catch (java.net.MalformedURLException e) {
+      System.out.println("bad URL error = " + e);
+    } catch (IOException e) {
+      System.out.println("IO error = " + e);
+      e.printStackTrace();
+    }
     Variable v = ncfile.findVariable("rh");
     assert null != v;
     assert v.getShortName().equals("rh");
@@ -198,14 +199,14 @@ public class TestNcmlRead {
   @MethodSource("getTestParameters")
   public void testReadSlice(String filename) throws Exception {
     this.ncmlLocation = "file:" + topDir + filename;
-      try {
-        ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
-      } catch (java.net.MalformedURLException e) {
-        System.out.println("bad URL error = " + e);
-      } catch (IOException e) {
-        System.out.println("IO error = " + e);
-        e.printStackTrace();
-      }
+    try {
+      ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
+    } catch (java.net.MalformedURLException e) {
+      System.out.println("bad URL error = " + e);
+    } catch (IOException e) {
+      System.out.println("IO error = " + e);
+      e.printStackTrace();
+    }
     Variable v = ncfile.findVariable("rh");
     int[] origin = new int[3];
     int[] shape = {2, 3, 1};
@@ -231,14 +232,14 @@ public class TestNcmlRead {
   @MethodSource("getTestParameters")
   public void testReadSlice2(String filename) throws Exception {
     this.ncmlLocation = "file:" + topDir + filename;
-      try {
-        ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
-      } catch (java.net.MalformedURLException e) {
-        System.out.println("bad URL error = " + e);
-      } catch (IOException e) {
-        System.out.println("IO error = " + e);
-        e.printStackTrace();
-      }
+    try {
+      ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
+    } catch (java.net.MalformedURLException e) {
+      System.out.println("bad URL error = " + e);
+    } catch (IOException e) {
+      System.out.println("IO error = " + e);
+      e.printStackTrace();
+    }
     Variable v = ncfile.findVariable("rh");
     int[] origin = new int[3];
     int[] shape = {2, 1, 3};
@@ -264,14 +265,14 @@ public class TestNcmlRead {
   @MethodSource("getTestParameters")
   public void testReadDataAlias(String filename) throws Exception {
     this.ncmlLocation = "file:" + topDir + filename;
-      try {
-        ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
-      } catch (java.net.MalformedURLException e) {
-        System.out.println("bad URL error = " + e);
-      } catch (IOException e) {
-        System.out.println("IO error = " + e);
-        e.printStackTrace();
-      }
+    try {
+      ncfile = NcmlReader.readNcml(ncmlLocation, null, null).build();
+    } catch (java.net.MalformedURLException e) {
+      System.out.println("bad URL error = " + e);
+    } catch (IOException e) {
+      System.out.println("IO error = " + e);
+      e.printStackTrace();
+    }
     Variable v = ncfile.findVariable("T");
     assert null != v;
     assert v.getShortName().equals("T");

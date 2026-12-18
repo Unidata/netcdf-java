@@ -25,6 +25,7 @@ import ucar.nc2.Variable;
 import ucar.nc2.constants.CDM;
 
 import java.io.File;
+
 /** Test NetcdfFormatWriter */
 @TestMethodOrder(MethodOrderer.MethodName.class)
 public class TestWrite {

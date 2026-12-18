@@ -14,6 +14,7 @@ import java.util.List;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.MethodSource;
+
 /**
  * Test can read both proto2 and proto3 gbx9.
  * Also test failure mode for invalid proto.
@@ -39,14 +40,14 @@ public class TestGribIndexProto {
   boolean isGrib1;
   boolean expectedResult;
 
-  
+
 
   @ParameterizedTest(name = "{0}")
   @MethodSource("getTestParameters")
   public void testOpen(String ds, boolean isGrib1, boolean expectedResult) {
     this.filename = "../grib/src/test/data/index/" + ds;
-      this.isGrib1 = isGrib1;
-      this.expectedResult = expectedResult;
+    this.isGrib1 = isGrib1;
+    this.expectedResult = expectedResult;
     try {
       if (isGrib1) {
         Grib1Index reader = new Grib1Index();

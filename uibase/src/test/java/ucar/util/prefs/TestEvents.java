@@ -47,9 +47,11 @@ public class TestEvents {
     node.addPreferenceChangeListener(new PreferenceChangeListener() {
       public void preferenceChange(PreferenceChangeEvent evt) {
         if (evt.getKey().equals("love")) {
-          Assertions.assertEquals("ok", evt.getNewValue(), " node " + evt.getNode().name() + " key = <" + evt.getKey() + "> val= <" + evt.getNewValue() + ">");
+          Assertions.assertEquals("ok", evt.getNewValue(),
+              " node " + evt.getNode().name() + " key = <" + evt.getKey() + "> val= <" + evt.getNewValue() + ">");
         } else if (evt.getKey().equals("love2")) {
-          Assertions.assertEquals("not ok", evt.getNewValue(), " node " + evt.getNode().name() + " key = <" + evt.getKey() + "> val= <" + evt.getNewValue() + ">");
+          Assertions.assertEquals("not ok", evt.getNewValue(),
+              " node " + evt.getNode().name() + " key = <" + evt.getKey() + "> val= <" + evt.getNewValue() + ">");
         }
       }
     });

@@ -16,6 +16,7 @@ import java.lang.invoke.MethodHandles;
 import java.util.*;
 
 import java.io.File;
+
 /** simulate a bean that might look like a DB row, say 20 fields */
 public class TestDBBean {
   private static final Logger logger = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
@@ -88,7 +89,8 @@ public class TestDBBean {
   void writeDirect(int nbeans) {
     XMLEncoder en = null;
     try {
-      en = new XMLEncoder(new BufferedOutputStream(new FileOutputStream(File.createTempFile("temp", null, tempFolder))));
+      en = new XMLEncoder(
+          new BufferedOutputStream(new FileOutputStream(File.createTempFile("temp", null, tempFolder))));
     } catch (IOException e) {
       System.out.println("XMLEncoder Creation failed " + e);
       System.exit(1);
