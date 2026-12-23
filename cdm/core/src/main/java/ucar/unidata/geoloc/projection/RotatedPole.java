@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 1998-2019 University Corporation for Atmospheric Research/Unidata
+ * Copyright (c) 1998-2026 University Corporation for Atmospheric Research/Unidata
  * See LICENSE for license information.
  */
 /*
@@ -35,7 +35,7 @@ public class RotatedPole extends ProjectionImpl {
   private static final double DEG_PER_RAD = 1. / RAD_PER_DEG;
 
   /* Coordinates of north pole for rotated pole. */
-  private final ProjectionPoint northPole;
+  private ProjectionPoint northPole;
 
   /* Y-axis rotation matrix. */
   private final double[][] rotY = new double[3][3];
@@ -204,16 +204,42 @@ public class RotatedPole extends ProjectionImpl {
     }
   }
 
-  /**
-   *
-   */
   public boolean crossSeam(ProjectionPoint pt1, ProjectionPoint pt2) {
     return Math.abs(pt1.getX() - pt2.getX()) > 270.0;
   }
 
+  //////////////////////////////////////////////
+  // setters for IDV serialization
+  public double getNorthPoleLatitude() {
+    return northPole.getY();
+  }
+
   /**
+   * Set North Pole Latitude (IDV Serialization only)
    *
+   * @param lat latitude of North Pole
    */
+  @Deprecated
+  public void setNorthPoleLatitude(double lat) {
+    this.northPole = ProjectionPoint.create(northPole.getX(), lat);
+    buildRotationMatrices();
+  }
+
+  public double getNorthPoleLongitude() {
+    return northPole.getX();
+  }
+
+  /**
+   * Set North Pole Longitude (IDV Serialization only)
+   *
+   * @param lon longitude of North Pole
+   */
+  @Deprecated
+  public void setNorthPoleLongitude(double lon) {
+    this.northPole = ProjectionPoint.create(lon, northPole.getY());
+    buildRotationMatrices();
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -228,9 +254,6 @@ public class RotatedPole extends ProjectionImpl {
     return northPole.equals(that.northPole);
   }
 
-  /**
-   *
-   */
   @Override
   public int hashCode() {
     return northPole.hashCode();
