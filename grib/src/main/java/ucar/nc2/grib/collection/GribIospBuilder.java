@@ -249,7 +249,8 @@ class GribIospBuilder {
             // case MRSTP: // PC: Multiple Runtime Single Time Partition [nruns, 1] (run, 2D) ignore the run, its
             // generated from the 2D in
             dimNames.format("%s ", timeDimName);
-            coordinateAtt.format("ref%s %s ", timeDimName, timeDimName);
+            String runtimeName = isRunScaler ? run.getName() : "ref" + timeDimName;
+            coordinateAtt.format("%s %s ", runtimeName, timeDimName);
             break;
 
           case MRC: // GC: Multiple Runtime Collection [nruns, ntimes] (run, 2D) use Both
