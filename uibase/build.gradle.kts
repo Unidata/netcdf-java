@@ -19,7 +19,6 @@ dependencies {
   implementation(ncjLibs.jfree.jfreechart)
   implementation(ncjLibs.jgoodies.forms)
   implementation(ncjLibs.jdom2)
-  implementation(ncjLibs.lgooddatepicker)
   implementation(ncjLibs.protobuf)
   implementation(ncjLibs.slf4j.api)
 

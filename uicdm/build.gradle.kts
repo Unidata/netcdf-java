@@ -35,7 +35,6 @@ dependencies {
   implementation(ncjLibs.jgoodies.forms)
   implementation(ncjLibs.jfree.jfreechart)
   implementation(ncjLibs.findbugs.jsr305)
-  implementation(ncjLibs.lgooddatepicker)
   implementation(ncjLibs.protobuf)
   implementation(ncjLibs.re2j)
   implementation(ncjLibs.slf4j.api)

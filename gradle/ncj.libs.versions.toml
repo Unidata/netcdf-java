@@ -21,7 +21,6 @@ jj2000 = "5.4"
 joda-time = "2.15.2"
 jsr305 = "3.0.2"
 jna = "5.19.1"
-lgooddatepicker = "11.2.1"
 mcidas = "20231121"
 protobuf = "4.37.0"
 re2j = "1.8"
@@ -79,8 +78,6 @@ jj2000 = { module = "edu.ucar:jj2000", version.ref = "jj2000" }
 jodaTime = { module = "joda-time:joda-time", version.ref = "joda-time" }
 jna = { module = "net.java.dev.jna:jna", version.ref = "jna" }
 jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
-# LGoodDatePicker - swing calendar widget used in TdsMonitor
-lgooddatepicker = { module = "com.github.lgooddatepicker:LGoodDatePicker", version.ref = "lgooddatepicker" }
 protobuf = { module = "com.google.protobuf:protobuf-java", version.ref = "protobuf" }
 protobuf-protoc = { module = "com.google.protobuf:protoc", version.ref = "protobuf" }
 re2j = { module = "com.google.re2j:re2j", version.ref = "re2j" }
