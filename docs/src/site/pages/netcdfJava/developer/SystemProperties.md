@@ -24,7 +24,6 @@ The netcdf-Java library defines several Java System Properties for runtime confi
 | "httpservices.urlencode" | Encode the url passed to the HTTPMethod constructor | True | ucar.httpservices.HTTPMethod
 | "store" | Key store path | None | ucar.httpservices.HTTPSession
 | "storepassword" | Key store password | None | ucar.httpservices.HTTPSession
-| "tdsmonitor.datadir" | Path to local log storage | user.home | thredds.ui.monitor.LocalManager.java
 
 ### S3 specific properties
 
